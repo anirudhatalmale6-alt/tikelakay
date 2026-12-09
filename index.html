@@ -242,7 +242,7 @@ footer small{font-size:.75rem;color:#7F8BB0}
       <h1 id="heroH">Mond Evènman ak Eksperyans Ou</h1>
       <p class="tagline">Dekouvri. Aprann. Konekte. Viv eksperyans lan.</p>
       <p class="born">Fèt ann Ayiti. N ap konekte kominote atravè lemond.</p>
-      <div class="ctas"><a class="btn red" href="#evenman">Wè evènman yo</a><a class="btn ghost" href="create-event.html">+ Kreye evènman</a></div>
+      <div class="ctas"><a class="btn red" href="#evenman">ACHTE TIKÈ</a><a class="btn ghost" href="create-event.html">KREYE EVÈNMAN GRATIS</a></div>
     </div>
   </section>
 
@@ -537,6 +537,8 @@ var TR = {
  /* Dec 2026 premium layout */
  'Chèche evènman, fòmasyon…':{fr:'Trouvez des événements, formations et expériences',en:'Find events, training & experiences',es:'Encuentra eventos, formación y experiencias',pt:'Encontre eventos, formação e experiências'},
  'Mond Evènman ak Eksperyans Ou':{fr:'Votre univers d’événements et d’expériences',en:'Your World of Events & Experiences',es:'Tu mundo de eventos y experiencias',pt:'Seu mundo de eventos e experiências'},
+ 'ACHTE TIKÈ':{fr:'ACHETER DES BILLETS',en:'BUY TICKETS',es:'COMPRAR BOLETOS',pt:'COMPRAR INGRESSOS'},
+ 'KREYE EVÈNMAN GRATIS':{fr:'CRÉER UN ÉVÉNEMENT GRATUIT',en:'CREATE AN EVENT FREE',es:'CREAR EVENTO GRATIS',pt:'CRIAR EVENTO GRÁTIS'},
  'Wè evènman yo':{fr:'Explorer les événements',en:'Explore Events',es:'Explorar eventos',pt:'Explorar eventos'},
  '+ Kreye evènman':{fr:'+ Créer un événement',en:'+ Create Event',es:'+ Crear evento',pt:'+ Criar evento'},
  'Eksplore kategori yo':{fr:'Explorer les catégories',en:'Explore Categories',es:'Explorar categorías',pt:'Explorar categorias'},
@@ -568,6 +570,8 @@ var TR = {
  'Evènman, vwayaj ak plis':{fr:'Événements, voyages et plus',en:'Events, travel & more',es:'Eventos, viajes y más',pt:'Eventos, viagens e mais'},
  'Otèl, transpò, restoran ak eksperyans, nan yon sèl kote.':{fr:'Hôtels, transport, restaurants et expériences, au même endroit.',en:'Hotels, rides, restaurants and experiences, all in one place.',es:'Hoteles, transporte, restaurantes y experiencias, en un solo lugar.',pt:'Hotéis, transporte, restaurantes e experiências, num só lugar.'},
  'Kreye evènman ou gratis':{fr:'Créez votre événement gratuitement',en:'Create your event free',es:'Crea tu evento gratis',pt:'Crie seu evento grátis'},
+ 'Transpò ak livrezon':{fr:'Transport et livraison',en:'Rides & deliveries',es:'Transporte y entregas',pt:'Transporte e entregas'},
+ 'Restoran ak makèt':{fr:'Restaurants et boutiques',en:'Restaurants & shops',es:'Restaurantes y tiendas',pt:'Restaurantes e lojas'},
  'Sou':{fr:'Sur',en:'On',es:'En',pt:'No'},
  'Lyen afilye: ou rezève dirèkteman sou sit patnè a. Tikè Lakay ka touche yon komisyon, san okenn frè anplis pou ou.':{fr:'Liens affiliés : vous réservez directement sur le site du partenaire. Tikè Lakay peut toucher une commission, sans frais supplémentaires pour vous.',en:'Affiliate links: you book directly on the partner’s site. Tikè Lakay may earn a commission, at no extra cost to you.',es:'Enlaces de afiliado: reservas directamente en el sitio del socio. Tikè Lakay puede recibir una comisión, sin costo adicional para ti.',pt:'Links de afiliado: você reserva diretamente no site do parceiro. O Tikè Lakay pode receber uma comissão, sem custo extra para você.'},
  'Wè tout kategori yo ›':{fr:'Voir toutes les catégories ›',en:'See all categories ›',es:'Ver todas las categorías ›',pt:'Ver todas as categorias ›'},
@@ -1016,6 +1020,14 @@ function drawTiles(){
      an affiliate link, not an official integration. A photo for the first partner of a kind, varied colours after. */
   var cards=[], usedImg={}, k=0, SHORT={hotels:'Otèl',travel:'Vwayaj',rides:'Transpò',dining:'Restoran',experiences:'Aktivite & Vizit',entertainment:'Konsè & Espò',car_rental:'Lwe machin',training:'Kou sou entènèt',shopping:'Fè makèt'};
   var IMG={hotels:'p-hotels',travel:'p-travel'}, GR=['#0B1F5C,#00209F','#B00D2B,#D21034','#0F5E5A,#14897F','#5B3A00,#B7791F','#3B1F5C,#6B3FA0'];
+  /* HaitiBiznis services in Haiti (Jeffery 9 Dec): rides/deliveries on MsouWout, restaurants and shops on MyPlopPlop */
+  if(COUNTRY==='HT'){
+    [['https://msouwout.com/?from=tikelakay','Transpò ak livrezon','MsouWout','rides','#D21034,#00209F'],
+     ['https://myplopplop.com/?from=tikelakay','Restoran ak makèt','MyPlopPlop','dining','#1B8C3D,#0F5E28']].forEach(function(e){
+      cards.push('<a class="pc" href="'+e[0]+'"><div class="ph" style="background:linear-gradient(135deg,'+e[4]+')">'+IC[e[3]]+'</div><div class="bd"><b>'+esc(tr(e[1]))+'</b><small>'+esc(tr('Sou'))+' '+e[2]+' ↗</small></div></a>');
+    });
+  }
+  var nEco=cards.length;
   if(window.TLPartners)(PARTNERS||[]).forEach(function(pt){
     var cs=(pt.categories||[]).filter(function(c){return SHORT[c];}); if(!cs.length)return;
     var title=cs.slice(0,2).map(function(c){return tr(SHORT[c]);}).join(' & ');
@@ -1027,6 +1039,7 @@ function drawTiles(){
   });
   document.getElementById('pgrid').innerHTML=cards.join('');
   document.getElementById('travel').hidden=!cards.length;
+  document.getElementById('pdisc').hidden=cards.length===nEco;          /* the affiliate notice only when affiliate links show */
 }
 function loadPartners(){
   if(!window.TLPartners)return;

@@ -29,7 +29,7 @@
   --dark:#0A0E1A;--text:#1A2A4A;--text-light:#5A6B8A;--text-muted:#8A95AA;
   --border:#E2E8F0;--border-light:#F0F3F7;
   --body:'Plus Jakarta Sans',system-ui,sans-serif;
-  --display:'DM Serif Display',Georgia,serif;
+  --display:'Plus Jakarta Sans',system-ui,sans-serif;  /* Dec 2026: one modern font throughout */
   --shadow-sm:0 1px 3px rgba(10,14,26,.06);
   --shadow-md:0 4px 16px rgba(10,14,26,.08);
   --radius:12px;--radius-lg:16px;
@@ -49,7 +49,7 @@ img{max-width:100%;display:block}
 }
 .header-left{display:flex;align-items:center;gap:10px}
 .header-left img{height:28px;border-radius:4px}
-.header-left span{font-family:var(--display);font-size:1rem;color:var(--dark)}
+.header-left span{font-family:var(--display);font-size:1rem;color:var(--dark);font-weight:800;letter-spacing:-.01em}
 .header-left span em{color:var(--red);font-style:italic}
 .header-back{
   width:36px;height:36px;border-radius:10px;border:1px solid var(--border);
@@ -90,7 +90,7 @@ img{max-width:100%;display:block}
 
 /* FORM */
 .form-card{background:var(--white);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:16px}
-.form-card-title{font-family:var(--display);font-size:1.15rem;color:var(--dark);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.form-card-title{font-family:var(--display);font-size:1.15rem;color:var(--dark);margin-bottom:16px;display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:-.01em}
 .form-card-title .icon{font-size:1.2rem}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:0}
 .form-group{margin-bottom:14px}
@@ -231,7 +231,7 @@ img{max-width:100%;display:block}
   background:linear-gradient(135deg,var(--dark),var(--blue-deep));
   border-radius:var(--radius-lg);padding:20px;color:#fff;margin-bottom:16px;
 }
-.summary-card h4{font-family:var(--display);font-size:1.1rem;margin-bottom:14px;color:var(--gold-light)}
+.summary-card h4{font-family:var(--display);font-size:1.1rem;margin-bottom:14px;color:var(--gold-light);font-weight:800;letter-spacing:-.01em}
 .summary-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:.85rem}
 .summary-row .label{color:rgba(255,255,255,.6)}
 .summary-row .val{font-weight:700}
@@ -277,7 +277,7 @@ img{max-width:100%;display:block}
   display:flex;align-items:center;justify-content:center;margin:0 auto 16px;
   font-size:1.8rem;
 }
-.success-modal h2{font-family:var(--display);font-size:1.4rem;color:var(--dark);margin-bottom:8px}
+.success-modal h2{font-family:var(--display);font-size:1.4rem;color:var(--dark);margin-bottom:8px;font-weight:800;letter-spacing:-.01em}
 .success-modal p{font-size:.88rem;color:var(--text-light);margin-bottom:20px;line-height:1.5}
 .share-row{display:flex;gap:10px;justify-content:center;margin-bottom:16px}
 .share-btn{
@@ -471,6 +471,30 @@ img{max-width:100%;display:block}
     <div class="form-group">
       <label data-i18n="location">Kote (Lokasyon)</label>
       <input type="text" id="evLocation" data-i18n-ph="ph_location" placeholder="Eks: Karibe Hotel, Port-au-Prince">
+    </div>
+    <!-- Dec 2026 (Tikè Lakay USA): the event's COUNTRY decides how it is paid (Haiti = MonCash/NatCash/card in HTG,
+         anywhere else = card only, in USD - the server applies the same rule, Event.applyMarket), and the CITY is
+         what the homepage filters by. -->
+    <div class="form-group">
+      <label id="countryLbl">Peyi evènman an</label>
+      <select id="evCountry" onchange="applyCountry()">
+        <option value="HT">🇭🇹 Ayiti / Haïti / Haiti</option>
+        <option value="US">🇺🇸 USA (Etazini / États-Unis)</option>
+        <option value="CA">🇨🇦 Canada (Kanada)</option>
+        <option value="FR">🇫🇷 France (Lafrans)</option>
+        <option value="DO">🇩🇴 República Dominicana</option>
+        <option value="BS">🇧🇸 Bahamas</option>
+        <option value="TC">🇹🇨 Turks &amp; Caicos</option>
+        <option value="CL">🇨🇱 Chile</option>
+        <option value="BR">🇧🇷 Brasil</option>
+        <option value="ZZ">🌎 Lòt peyi / Autre pays / Other</option>
+      </select>
+      <div id="countryHint" style="display:none;margin-top:8px;padding:10px 12px;border-radius:10px;background:#EEF4FF;border:1px solid #C7D7F5;font-size:.84rem;font-weight:600;line-height:1.45"></div>
+    </div>
+    <div class="form-group">
+      <label id="cityLbl">Vil</label>
+      <input type="text" id="evCity" list="cityList" maxlength="60" autocomplete="off" placeholder="Pòtoprens">
+      <datalist id="cityList"></datalist>
     </div>
     <div class="form-group">
       <label data-i18n="online_link">Lyen Evènman Anliy <span class="opt">(opsyonèl)</span></label>
@@ -1493,7 +1517,58 @@ Object.keys(i18nMore).forEach(function(l) {
 });
 
 /* ═══ LANGUAGE SWITCHER ═══ */
+/* ═══ Dec 2026 (Tikè Lakay USA): event country → payment methods + currency; city suggestions ═══ */
+var CTRY_T = {
+  ht: { lbl: 'Peyi evènman an', city: 'Vil', hint: '🌎 Andeyò Ayiti: pri tikè yo an dola ameriken (USD), epi moun peye ak kat kredi/debi SÈLMAN. MonCash ak NatCash pa disponib pou evènman sa a.' },
+  fr: { lbl: 'Pays de l’événement', city: 'Ville', hint: '🌎 Hors d’Haïti : les prix des billets sont en dollars américains (USD) et le paiement se fait UNIQUEMENT par carte. MonCash et NatCash ne sont pas disponibles pour cet événement.' },
+  en: { lbl: 'Event country', city: 'City', hint: '🌎 Outside Haiti: ticket prices are in US dollars (USD) and buyers pay by credit/debit card ONLY. MonCash and NatCash are not available for this event.' },
+  es: { lbl: 'País del evento', city: 'Ciudad', hint: '🌎 Fuera de Haití: los precios de los boletos están en dólares (USD) y se paga SOLO con tarjeta. MonCash y NatCash no están disponibles para este evento.' },
+  pt: { lbl: 'País do evento', city: 'Cidade', hint: '🌎 Fora do Haiti: os preços dos ingressos são em dólares (USD) e o pagamento é SOMENTE com cartão. MonCash e NatCash não estão disponíveis para este evento.' }
+};
+/* suggestions only - any city can be typed */
+var CITY_SUGGEST = {
+  HT: ['Pòtoprens', 'Petyonvil', 'Delma', 'Kap Ayisyen', 'Jakmèl', 'Okay', 'Gonayiv', 'Sen Mak', 'Jeremi', 'Pòdepè', 'Fò Libète', 'Ench', 'Mibalè', 'Leyogàn', 'Kwadèbouke', 'Tabarr'],
+  US: ['Miami', 'North Miami', 'Fort Lauderdale', 'West Palm Beach', 'Orlando', 'Tampa', 'Naples', 'New York', 'Brooklyn', 'Queens', 'Newark', 'Elizabeth', 'Boston', 'Brockton', 'Philadelphia', 'Atlanta', 'Chicago', 'Washington DC', 'Houston', 'Los Angeles'],
+  CA: ['Montréal', 'Laval', 'Ottawa', 'Toronto'], FR: ['Paris', 'Lyon', 'Marseille'], DO: ['Santo Domingo', 'Santiago de los Caballeros', 'Punta Cana'],
+  BS: ['Nassau', 'Freeport'], TC: ['Providenciales'], CL: ['Santiago'], BR: ['São Paulo', 'Curitiba', 'Rio de Janeiro']
+};
+function evCountry() { var el = document.getElementById('evCountry'); return el ? el.value : 'HT'; }
+function applyCountry() {
+  var intl = evCountry() !== 'HT', T = CTRY_T[curLang] || CTRY_T.ht, cur = intl ? 'USD' : 'HTG';
+  var lbl = document.getElementById('countryLbl'); if (lbl) lbl.textContent = T.lbl;
+  var cl = document.getElementById('cityLbl'); if (cl) cl.textContent = T.city;
+  var dl = document.getElementById('cityList');
+  var ci = document.getElementById('evCity'); if (ci) ci.placeholder = (CITY_SUGGEST[evCountry()] || [''])[0] || '';
+  if (dl && dl.getAttribute('data-c') !== evCountry()) { dl.setAttribute('data-c', evCountry()); dl.innerHTML = (CITY_SUGGEST[evCountry()] || []).map(function (c) { return '<option value="' + c.replace(/"/g, '&quot;') + '">'; }).join(''); }
+  var h = document.getElementById('countryHint'); if (h) { h.textContent = T.hint; h.style.display = intl ? '' : 'none'; }
+  document.querySelectorAll('.pay-check input[type="checkbox"]').forEach(function (cb) {
+    var row = cb.closest('.pay-check');
+    if (cb.value === 'moncash' || cb.value === 'natcash' || cb.value === 'manual') {
+      if (row) row.style.display = intl ? 'none' : '';
+      if (intl) cb.checked = false;
+      var sub = document.getElementById(cb.value + 'Input'); if (sub && intl) sub.classList.remove('visible');
+    }
+    if (cb.value === 'card' && intl) { cb.checked = true; if (row) row.classList.add('checked'); }
+  });
+  document.querySelectorAll('#step3 *').forEach(function (el) {
+    if (el.children.length === 0 && /\((HTG|USD)\)/.test(el.textContent)) {
+      var nt = el.textContent.replace(/\((HTG|USD)\)/, '(' + cur + ')');
+      if (nt !== el.textContent) el.textContent = nt;        /* only when it changes: the observer below must not loop */
+    }
+  });
+  document.querySelectorAll('#step3 input[type="number"]').forEach(function (inp) { var st = intl ? '0.01' : '1'; if (inp.step !== st) inp.step = st; });
+}
+/* ticket rows are added on the fly: keep their "(HTG)/(USD)" labels in step with the country */
+document.addEventListener('DOMContentLoaded', function () {
+  var s3 = document.getElementById('step3');
+  if (s3 && window.MutationObserver) new MutationObserver(function () { try { applyCountry(); } catch (e) {} }).observe(s3, { childList: true, subtree: true });
+  /* a new event starts in the country the visitor chose on the homepage (Tikè Lakay USA) */
+  try { var tc = localStorage.getItem('tl_country'); var sel = document.getElementById('evCountry');
+    if (sel && tc && !new URLSearchParams(location.search).get('edit') && sel.querySelector('option[value="' + tc + '"]')) sel.value = tc; } catch (e) {}
+  try { applyCountry(); } catch (e) {}
+});
 function setLang(lang) {
+  setTimeout(function () { try { applyCountry(); } catch (e) {} }, 0);
   curLang = lang;
   var t = i18n[lang];
   if (!t) return;
@@ -2377,12 +2452,15 @@ function enterEditMode(ev) {
 
   if (ev.typeCustom) setVal('evTypeCustom', ev.typeCustom);
   if (typeof onTypeChange === 'function') { try { onTypeChange(); } catch (e) {} }
+  if (ev.country && document.getElementById('evCountry')) document.getElementById('evCountry').value = ev.country;
+  if (ev.city) setVal('evCity', ev.city);
 
   (ev.paymentMethods ? Object.keys(ev.paymentMethods) : []).forEach(function (k) {
     document.querySelectorAll('.pay-check input[type="checkbox"]').forEach(function (cb) {
       if (cb.value === k) cb.checked = !!ev.paymentMethods[k];
     });
   });
+  try { applyCountry(); } catch (e) {}
   SPONSORS = (ev.sponsors || []).filter(function (sp) { return sp && sp.logo; })
     .map(function (sp) { return { name: sp.name || '', logo: sp.logo, link: sp.link || '', tier: sp.tier || '' }; });
   renderSponsors();
@@ -2455,6 +2533,9 @@ function slBanner(id, html) {
       (ev.paymentMethods ? Object.keys(ev.paymentMethods) : []).forEach(function (k) {
         document.querySelectorAll('.pay-check input[type="checkbox"]').forEach(function (cb) { if (cb.value === k) cb.checked = !!ev.paymentMethods[k]; });
       });
+      if (ev.country && document.getElementById('evCountry')) document.getElementById('evCountry').value = ev.country;
+      if (ev.city) setVal('evCity', ev.city);
+      try { applyCountry(); } catch (e) {}
       setVal('evDate', '');
       slBanner('copyBanner', '📋 ' + slEsc(slT('copy')) + ': ' + slEsc(ev.title || '') + (ev.storeName ? ' · 🏪 ' + slEsc(ev.storeName) : '') + '<br>➡️ ' + slEsc(slT('newdate')));
     }).catch(function () {});
@@ -2655,6 +2736,8 @@ function publishEvent() {
     startTime: document.getElementById('evStart').value || '',
     endTime: document.getElementById('evEnd').value || '',
     location: document.getElementById('evLocation').value || '',
+    country: evCountry(),
+    city: (document.getElementById('evCity') || {}).value || '',
     onlineLink: document.getElementById('evOnline').value || '',
     description: document.getElementById('evDesc').value || '',
     organizer: document.getElementById('evOrgName').value || '',

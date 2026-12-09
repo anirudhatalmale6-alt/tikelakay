@@ -17,7 +17,7 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -29,7 +29,7 @@
   --dark:#0A0E1A;--text:#1A2A4A;--text-light:#5A6B8A;--text-muted:#8A95AA;
   --border:#E2E8F0;--border-light:#F0F3F7;
   --body:'Plus Jakarta Sans',system-ui,sans-serif;
-  --display:'DM Serif Display',Georgia,serif;
+  --display:'Plus Jakarta Sans',system-ui,sans-serif;  /* Dec 2026: one modern font throughout */
   --mono:'JetBrains Mono',monospace;
   --shadow-sm:0 1px 3px rgba(10,14,26,.06);
   --shadow-md:0 4px 16px rgba(10,14,26,.08);
@@ -53,7 +53,7 @@ img{max-width:100%;display:block}
 }
 .header-left{display:flex;align-items:center;gap:10px}
 .header-left img{height:30px;border-radius:5px}
-.header-left span{font-family:var(--display);font-size:1rem;color:var(--dark)}
+.header-left span{font-family:var(--display);font-size:1rem;color:var(--dark);font-weight:800;letter-spacing:-.01em}
 .header-left span em{color:var(--red);font-style:italic}
 .header-back{
   display:flex;align-items:center;gap:6px;
@@ -115,7 +115,7 @@ img{max-width:100%;display:block}
   pointer-events:none;
 }
 .ticket-emoji{font-size:1.8rem;margin-bottom:6px;display:block}
-.ticket-title{font-family:var(--display);font-size:1.35rem;line-height:1.2;color:var(--dark);margin-bottom:14px}
+.ticket-title{font-family:var(--display);font-size:1.35rem;line-height:1.2;color:var(--dark);margin-bottom:14px;font-weight:800;letter-spacing:-.01em}
 .ticket-meta{display:flex;flex-direction:column;gap:10px}
 .ticket-meta-row{display:flex;align-items:center;gap:10px}
 .meta-icon{
@@ -243,7 +243,7 @@ img{max-width:100%;display:block}
 .msw-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .msw-icon{font-size:1.5rem}
 .msw-label{font-size:.62rem;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em}
-.msw-title{font-family:var(--display);font-size:1.05rem;color:var(--white);margin-bottom:4px;line-height:1.3}
+.msw-title{font-family:var(--display);font-size:1.05rem;color:var(--white);margin-bottom:4px;line-height:1.3;font-weight:800;letter-spacing:-.01em}
 .msw-desc{font-size:.75rem;color:rgba(255,255,255,.5);margin-bottom:14px;line-height:1.4;font-weight:500}
 .msw-btn{
   display:inline-flex;align-items:center;gap:6px;
@@ -299,7 +299,7 @@ img{max-width:100%;display:block}
   font-family:var(--display);font-size:.55rem;
   color:rgba(0,32,159,.08);letter-spacing:.1em;
   text-transform:uppercase;pointer-events:none;
-}
+font-weight:800;letter-spacing:-.01em}
 
 .lang-bar{
   background:var(--dark, #0A0E1A);padding:6px 20px;
@@ -440,6 +440,8 @@ img{max-width:100%;display:block}
     </div>
   </div>
 
+  <!-- PARTNERS (Tikè Lakay USA): affiliate links Jennifer manages, events outside Haiti only - js/partners.js -->
+  <div id="partnersCard" style="display:none;background:#fff;border:1px solid #E2E8F0;border-radius:20px;padding:18px;margin:16px 0"></div>
   <div class="actions-wrap">
     <div class="action-row">
       <button class="action-btn download" onclick="downloadTicket()">
@@ -586,8 +588,12 @@ function formatTime(t) {
   return h + ':' + m + ' ' + ampm;
 }
 
+/* Dec 2026 (Tikè Lakay USA): a ticket for an event outside Haiti is in USD (2 decimals) */
+function tkUSD() { return !!((ticketData && ticketData.currency === 'USD') || (eventData && (eventData.currency === 'USD' || (eventData.country && eventData.country !== 'HT')))); }
+function tkMoney(n) { return (tkUSD() ? '$' : 'HTG ') + formatPrice(n); }
 function formatPrice(n) {
-  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  var s = tkUSD() ? (Math.round(Number(n) * 100) / 100).toFixed(2) : n.toString();
+  return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
 (function loadTicket() {
@@ -678,11 +684,12 @@ function renderTicket(data, qrData) {
   document.getElementById('tTime').textContent = timeStr;
   document.getElementById('tLocation').textContent = eventData.location || '';
   loadTicketSponsors(eventData._id);
+  try { if (window.TLPartners) TLPartners.render(document.getElementById('partnersCard'), { event: eventData, context: 'ticket', lang: curLang, api: API_URL }); } catch (e) {}
   document.getElementById('tRef').textContent = data.referenceId;
   document.getElementById('tTicketName').textContent = data.ticketName;
   document.getElementById('tQty').textContent = data.qty;
   document.getElementById('tBuyer').textContent = data.buyerName || data.buyerPhone || '—';
-  document.getElementById('tTotal').textContent = data.totalAmount > 0 ? 'HTG ' + formatPrice(data.totalAmount) : t('free');
+  document.getElementById('tTotal').textContent = data.totalAmount > 0 ? tkMoney(data.totalAmount) : t('free');
 
   if (eventData.gradient) {
     document.querySelector('.ticket-header').style.background = eventData.gradient;
@@ -918,7 +925,7 @@ function copyTicketRef() {
         else st.textContent=t('pending');
         /* Re-apply total (free label may change) */
         var totalEl=document.getElementById('tTotal');
-        if(totalEl) totalEl.textContent=ticketData.totalAmount>0?'HTG '+formatPrice(ticketData.totalAmount):t('free');
+        if(totalEl) totalEl.textContent=ticketData.totalAmount>0?tkMoney(ticketData.totalAmount):t('free');
         /* Re-format date for new locale */
         if(eventData && eventData.date){
           document.getElementById('tDate').textContent=formatDate(eventData.date);
@@ -932,5 +939,6 @@ applyI18n();
 </script>
 <script src="js/msw-return.js?v=1" defer></script>
 <script src="js/pwa.js" defer></script>
+<script src="js/partners.js?v=2"></script>
 </body>
 </html>

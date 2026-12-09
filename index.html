@@ -13,163 +13,185 @@
 <link rel="canonical" href="https://tikelakay.com/">
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/home/b-culture.webp" fetchpriority="high">
 <style>
-:root{--blue:#00209F;--blue-deep:#001566;--red:#D21034;--gold:#D4A017;--gold-soft:#FDF3D7;--green:#1B8C3D;--dark:#0A0E1A;--text:#1A2A4A;--light:#5A6B8A;--muted:#8A95AA;--line:#E2E8F0;--bg:#F5F7FA;--card:#fff}
+/* ═══ Tikè Lakay - premium layout (Dec 2026). One font, navy / red / white. Light: no framework, photos in WebP. ═══ */
+:root{--navy:#0B1F5C;--blue:#00209F;--red:#D21034;--red-d:#B00D2B;--ink:#0E1630;--text:#1F2A44;--light:#5B6782;--muted:#8A94AA;--line:#E4E8F0;--bg:#F6F7FA;--card:#fff;--green:#1B8C3D;--r:16px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--text);padding-bottom:64px}
-a{color:inherit}
-.note{background:#FFF4D6;color:#6B4E00;font-size:.78rem;font-weight:700;text-align:center;padding:8px 16px;border-bottom:1px solid #F0DC9C}
-.wrap{max-width:1040px;margin:0 auto;padding:0 16px}
-/* 1 HEADER */
-.lang{background:var(--dark);display:flex;justify-content:center;gap:4px;padding:6px 8px;overflow-x:auto}
-.lang a{cursor:pointer;color:#9AA6BF;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;text-decoration:none;white-space:nowrap}
-.lang a.on{color:var(--gold);background:rgba(212,160,23,.15)}
-.stripe{height:3px;background:linear-gradient(90deg,var(--blue) 50%,var(--red) 50%)}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
-header .wrap{display:flex;align-items:center;gap:8px;height:52px}
-header img{height:36px}
-header .brand{font-family:'DM Serif Display',serif;font-size:1.12rem;color:var(--dark);flex:1}
-header .brand em{color:var(--red)}
-header .brand small{display:block;font-family:'Plus Jakarta Sans';font-size:.62rem;font-weight:700;color:var(--muted);letter-spacing:.06em;margin-top:-3px}
-.btn-create{background:var(--red);color:#fff;text-decoration:none;font-weight:800;font-size:.78rem;padding:9px 12px;border-radius:12px;white-space:nowrap;box-shadow:0 6px 16px -6px rgba(210,16,52,.6)}
-nav.top{display:none;gap:18px;font-weight:700;font-size:.88rem}
-nav.top a{text-decoration:none;color:var(--light)}
-@media(min-width:820px){nav.top{display:flex}}
-/* 2 HERO */
-.hero{background:radial-gradient(120% 90% at 85% 0%,#1d3fd6 0%,var(--blue) 40%,var(--blue-deep) 100%);color:#fff;padding:20px 0 18px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(212,160,23,.18)}
-.hero .wrap{position:relative;z-index:1}
-.hero .kick{font-size:.8rem;font-weight:800;letter-spacing:.12em;color:var(--gold)}
-.hero h1{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.5rem,6vw,2.6rem);line-height:1.08;margin:4px 0 6px}
-.hero p{color:#C9D6FF;font-size:.95rem;max-width:34em}
-.hero .ctas{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px;max-width:560px}
-.cta{display:flex;align-items:center;justify-content:center;gap:6px;padding:13px 12px;border-radius:13px;font-weight:800;font-size:.9rem;text-align:center;text-decoration:none;color:#fff;border:0;cursor:pointer;font-family:inherit}
-.cta.g{background:var(--green);box-shadow:0 10px 22px -10px rgba(27,140,61,.8)}
-.cta.b{background:#fff;color:var(--blue)}
-.cta.r{background:var(--red);box-shadow:0 10px 22px -10px rgba(210,16,52,.7)}
-.chips-line{margin-top:12px;font-size:.82rem;color:#C9D6FF;font-weight:600;line-height:1.7}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--text);padding-bottom:70px;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,select,input{font-family:inherit}
+svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+[hidden]{display:none!important}
+/* header */
+.hd{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.hd .wrap{display:flex;align-items:center;gap:10px;height:60px}
+.logo{display:flex;align-items:center;gap:8px;flex:1;min-width:0}
+.logo img{height:44px;width:auto}
+.brand{font-weight:800;font-size:1.22rem;color:var(--blue);letter-spacing:-.01em;line-height:1}
+.brand em{color:var(--red);font-style:italic}
+.brand small{display:block;font-size:.6rem;font-weight:700;color:var(--muted);letter-spacing:.12em;margin-top:3px;font-style:normal}
+.dnav{display:none;gap:22px;align-items:center;font-weight:700;font-size:.9rem;color:var(--light)}
+.dnav a:hover{color:var(--blue)}
+.dcreate{background:var(--red);color:#fff!important;padding:9px 14px;border-radius:10px}
+.langdd{display:flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:999px;padding:0 4px 0 9px;height:36px;color:var(--ink)}
+.langdd svg{width:18px;height:18px}
+.langdd select{border:0;background:transparent;font-weight:800;font-size:.85rem;color:var(--ink);padding:6px 4px;cursor:pointer;-webkit-appearance:none;appearance:none}
+.acct{width:36px;height:36px;display:grid;place-items:center;color:var(--ink)}
+.acct svg{width:28px;height:28px}
+@media(min-width:900px){.dnav{display:flex}}
+/* country / city / search */
+.mkt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.sel{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 12px;height:46px;position:relative}
+.sel select{flex:1;min-width:0;border:0;background:transparent;font-weight:700;font-size:.92rem;color:var(--ink);height:100%;cursor:pointer;-webkit-appearance:none;appearance:none;padding-right:18px}
+.sel:after{content:"";position:absolute;right:14px;top:50%;width:7px;height:7px;border-right:2px solid var(--light);border-bottom:2px solid var(--light);transform:translateY(-70%) rotate(45deg);pointer-events:none}
+.mkt.one{grid-template-columns:1fr}
+.search{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:0 18px;height:52px;margin-top:10px;box-shadow:0 6px 18px -14px rgba(14,22,48,.5)}
+.search svg{width:20px;height:20px;color:var(--light);flex:none}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-size:.98rem;font-weight:500;color:var(--ink)}
+.search:focus-within{border-color:var(--blue)}
+/* hero */
+.hero{margin-top:14px;border-radius:20px;overflow:hidden;background:var(--navy);color:#fff;box-shadow:0 18px 40px -26px rgba(11,31,92,.8)}
+.hero-img{aspect-ratio:16/6;background:#1a2450}
+.hero-img img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-body{padding:16px 18px 18px}
+.hero h1{font-weight:800;font-size:clamp(1.4rem,5.8vw,2.2rem);line-height:1.1;letter-spacing:-.02em}
+.tagline{margin-top:6px;color:#C9D3F2;font-weight:500;font-size:.95rem}
+.born{margin-top:4px;color:#fff;font-weight:700;font-size:.82rem;letter-spacing:.01em;opacity:.92}
+.hero-img{position:relative;overflow:hidden}
+.hero-img img{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.hero-img img.on{opacity:1}
+.btn.outline{border:1.5px solid var(--blue);color:var(--blue);background:#fff;width:100%;margin-top:14px}
+@media(min-width:760px){.btn.outline{width:auto;min-width:240px}}
+.why{background:linear-gradient(160deg,#fff 0%,#FFF5F6 100%);border:1px solid #F4D3D9;border-radius:20px;padding:18px 16px}
+.why .sec-h{font-size:1.35rem}.why .btn{margin-top:14px;width:100%}
+@media(min-width:760px){.why{padding:26px 28px}.why .btn{width:auto;min-width:260px}}
+.adv{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(min-width:760px){.adv{grid-template-columns:repeat(3,1fr)}}
+.adv div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px}
+.adv svg{width:26px;height:26px;color:var(--red)}
+.adv b{display:block;margin-top:6px;font-size:.9rem;color:var(--ink);line-height:1.25}
+.adv span{display:block;margin-top:3px;font-size:.78rem;color:var(--light);line-height:1.4}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 10px;border-radius:12px;font-weight:800;font-size:.9rem;white-space:nowrap;border:0;cursor:pointer;text-align:center;line-height:1.15}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red-d)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.8);color:#fff;background:transparent}
+.btn.navy{background:var(--navy);color:#fff}
+.btn.full{width:100%}
+@media(min-width:820px){.hero{display:grid;grid-template-columns:1.15fr 1fr;height:300px}.hero-img{aspect-ratio:auto;height:100%}.hero-body{padding:34px 32px;display:flex;flex-direction:column;justify-content:center}.ctas{max-width:420px}}
 /* sections */
-section{padding:18px 0;scroll-margin-top:58px}
-.sec-h{font-family:'DM Serif Display',serif;font-weight:400;font-size:clamp(1.2rem,5vw,1.5rem);line-height:1.15;color:var(--dark)}
-.sec-sub{color:var(--light);font-size:.92rem;margin-top:4px}
-/* 3 EVENTS */
-.grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:16px}
-@media(min-width:640px){.grid{grid-template-columns:1fr 1fr}}
-@media(min-width:960px){.grid{grid-template-columns:1fr 1fr 1fr}}
-.ev{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 10px 26px -18px rgba(10,14,26,.45)}
-.ev .fl{aspect-ratio:1/1;background:#ddd center/cover no-repeat;position:relative;display:grid;place-items:center;font-size:4rem}
-.ev .fl img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0A0E1A}
-.ev .badge{position:absolute;left:12px;top:12px;z-index:2;background:rgba(10,14,26,.78);color:#fff;font-size:.7rem;font-weight:800;padding:5px 10px;border-radius:999px;letter-spacing:.04em}
-.ev .st{position:absolute;right:12px;top:12px;z-index:2;font-size:.7rem;font-weight:800;padding:5px 10px;border-radius:999px}
-.st.ok{background:#E9F7EE;color:var(--green)}
-.st.out{background:var(--red);color:#fff}
-.ev .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
-.ev h3{font-size:1.08rem;font-weight:800;line-height:1.3}
-.ev .m{font-size:.85rem;color:var(--light);display:flex;gap:6px}
-.ev .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;gap:10px}
-.ev .pr{font-weight:900;font-size:1.1rem}
+.sec{padding-top:26px;scroll-margin-top:70px}
+.sec-h{font-weight:800;font-size:1.22rem;color:var(--ink);letter-spacing:-.01em}
+.sec-sub{color:var(--light);font-size:.9rem;margin-top:4px}
+.sec-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.link{background:none;border:0;color:var(--blue);font-weight:700;font-size:.9rem;cursor:pointer;padding:4px 0;display:inline-block;margin-top:12px}
+.sec-row .link{margin-top:0}
+/* category tiles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(6,1fr)}}
+.tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:700;font-size:.76rem;line-height:1.2;color:var(--ink);cursor:pointer;min-height:76px;transition:border-color .15s,transform .15s}
+.tile svg{width:24px;height:24px;color:var(--blue)}
+.tile:hover{border-color:var(--blue)}
+.tile.on{border-color:var(--blue);background:#EEF2FF;color:var(--blue)}
+/* event cards */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(min-width:760px){.grid{grid-template-columns:repeat(3,1fr);gap:16px}}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(4,1fr)}}
+.ev{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:box-shadow .15s,transform .15s}
+.ev:hover{box-shadow:0 14px 30px -20px rgba(14,22,48,.6);transform:translateY(-2px)}
+.ev .ph{position:relative;aspect-ratio:4/3;background:#1a2450;overflow:hidden}
+.ev .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ev .ph img.blur{filter:blur(16px) brightness(.75);transform:scale(1.15)}
+.ev .ph img.fit{object-fit:contain}
+.ev .tag{position:absolute;left:8px;bottom:8px;background:rgba(14,22,48,.72);color:#fff;font-size:.66rem;font-weight:700;padding:4px 8px;border-radius:999px;z-index:2;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .out{position:absolute;right:8px;top:8px;background:var(--red);color:#fff;font-size:.66rem;font-weight:800;padding:4px 8px;border-radius:999px;z-index:2}
+.ev .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.ev .dt{color:var(--red);font-weight:800;font-size:.72rem;letter-spacing:.02em;text-transform:uppercase}
+.ev h3{font-size:.98rem;font-weight:800;line-height:1.25;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ev .pl{font-size:.8rem;color:var(--light);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ev .pr{margin-top:auto;padding-top:6px;font-weight:800;font-size:.98rem;color:var(--ink)}
 .ev .pr.free{color:var(--green)}
-.ev .buy{background:var(--green);color:#fff;text-decoration:none;font-weight:800;font-size:.9rem;padding:11px 14px;border-radius:12px;white-space:nowrap}
-.ev .buy.off{background:#CBD2DE;pointer-events:none}
-.empty{background:linear-gradient(135deg,#fff,#FDF3D7);border:2px dashed #E8C766;border-radius:20px;padding:18px 16px;text-align:center;margin-top:16px}
-.empty b{display:block;font-size:1.25rem;font-weight:900;color:var(--dark)}
-.empty p{color:var(--light);margin:6px 0 16px}
-.empty a.lnk{color:var(--red);font-weight:800;text-decoration:none}
-.small-link{display:inline-block;margin-top:12px;color:var(--blue);font-weight:800;font-size:.9rem;text-decoration:none}
-.tut-link{display:inline-block;margin-top:14px;color:#fff;font-weight:800;font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
-.share-site{display:inline-flex;align-items:center;gap:6px;margin:12px 0 0 0;background:#25D366;color:#fff;border:0;border-radius:99px;padding:10px 16px;font-weight:800;font-size:.92rem;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-.help.tut{background:#00209F}
-.help{display:inline-flex;align-items:center;gap:6px;margin-top:10px;background:#25D366;color:#fff;font-weight:800;font-size:.85rem;padding:9px 14px;border-radius:999px;text-decoration:none}
-.loading{color:var(--light);font-size:.9rem;margin-top:16px;display:flex;align-items:center;gap:10px}
+.ev .pr small{font-size:.66rem;font-weight:700;color:var(--light)}
+.empty{background:#fff;border:1px dashed #C9D2E6;border-radius:var(--r);padding:18px 16px;text-align:center;margin-top:12px}
+.empty b{display:block;font-size:1.05rem;font-weight:800;color:var(--ink)}
+.empty p{color:var(--light);margin:6px 0 0;font-size:.9rem}
+.empty a.lnk{color:var(--red);font-weight:800}
+.loading{color:var(--light);font-size:.9rem;margin-top:14px;display:flex;align-items:center;gap:10px}
 .spin{width:18px;height:18px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--blue);animation:sp 1s linear infinite}
 @keyframes sp{to{transform:rotate(360deg)}}
-/* 4 SEARCH */
-.search{display:flex;gap:8px;margin-top:14px}
-.search input{flex:1;min-width:0;border:2px solid var(--line);border-radius:14px;padding:13px 14px;font:600 .95rem 'Plus Jakarta Sans',sans-serif;background:#fff}
-.search input:focus{outline:0;border-color:var(--blue)}
-.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-@media(min-width:640px){.cats{grid-template-columns:repeat(6,1fr)}}
-.cat{background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-weight:800;font-size:.86rem;cursor:pointer;font-family:inherit;color:var(--text)}
-.cat i{display:block;font-style:normal;font-size:1.45rem;margin-bottom:2px}
-.cat.on{border-color:var(--blue);background:#EEF1FB;color:var(--blue)}
-.allcats{display:none;flex-wrap:wrap;gap:8px;margin-top:12px}
+.results-note{margin-top:8px;font-size:.86rem;color:var(--light)}
+.results-note:empty{display:none}
+.allcats{display:none;flex-wrap:wrap;gap:8px;margin-top:10px}
 .allcats.show{display:flex}
-.allcats button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font:700 .8rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;color:var(--text)}
+.allcats button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;font-weight:700;font-size:.8rem;cursor:pointer;color:var(--text)}
 .allcats button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
-.link-btn{display:inline-block;margin-top:12px;background:none;border:0;color:var(--blue);font:800 .88rem 'Plus Jakarta Sans',sans-serif;cursor:pointer;padding:4px 0}
-.results-note{margin-top:12px;font-size:.88rem;color:var(--light)}
-/* 5 ORGANIZERS */
-.org{background:var(--dark);color:#fff;border-radius:22px;padding:20px 16px;margin-top:0}
-.org .sec-h{color:#fff}
-.org .sec-h em{font-style:normal;color:var(--gold)}
-.org .sec-sub{color:#AFBAD3}
-.ben{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-@media(min-width:760px){.ben{grid-template-columns:repeat(4,1fr)}}
-.ben div{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:14px;padding:11px}
-.ben i{font-style:normal;font-size:1.6rem}
-.ben b{display:block;margin-top:6px;font-size:.95rem}
-.ben span{display:block;font-size:.8rem;color:#AFBAD3;margin-top:2px;line-height:1.4}
-.org .cta{margin-top:20px;max-width:420px}
-/* 29 Oct 2026: the AI flyer, where an organiser looks for it */
-.aifly{margin-top:16px;border-radius:16px;padding:14px;background:linear-gradient(135deg,#00209F,#7B2FF7 60%,#D21034);max-width:420px}
-.aifly b{display:block;font-size:1rem;margin-bottom:4px}.aifly span{display:block;font-size:.85rem;opacity:.92;line-height:1.45}
-.aifly .cta{margin-top:10px;background:#fff;color:#2b1a7a}
-.fee{font-size:.8rem;color:#AFBAD3;margin-top:10px;line-height:1.5;max-width:40em}
-.fee b{color:#fff}
-/* 6 INVITES */
-.inv{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.past-ev{margin:16px 0 0;background:#fff;border:1px solid var(--line);border-radius:14px;padding:4px 12px}
+.past-ev summary{cursor:pointer;font-weight:800;padding:12px 2px;color:var(--ink);list-style:revert}
+.past-ev a{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid #F1F4F9}
+.past-ev .pd{flex:none;font-size:.78rem;color:var(--light);font-weight:700;width:84px}.past-ev .pt{flex:1;font-weight:700;font-size:.9rem}
+.past-ev .pt small{display:block;font-weight:500;color:var(--light);font-size:.78rem}
+/* travel & lifestyle (partners) */
+.pgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(min-width:760px){.pgrid{grid-template-columns:repeat(4,1fr)}}
+.pc{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.pc .ph{aspect-ratio:16/10;background:linear-gradient(135deg,var(--navy),var(--blue));display:grid;place-items:center;color:#fff;position:relative;overflow:hidden}
+.pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pc .ph svg{width:40px;height:40px;stroke-width:1.5}
+.pc .bd{padding:10px 12px 12px}
+.pc b{display:block;font-weight:800;font-size:.95rem;color:var(--ink)}
+.pc small{display:block;color:var(--light);font-size:.78rem;margin-top:2px}
+.disc{font-size:.76rem;color:var(--light);margin-top:10px}
+/* organizers */
+.org{background:var(--navy);color:#fff;border-radius:20px;padding:22px 18px}
+.org h2{font-weight:800;font-size:1.35rem;letter-spacing:-.01em}
+.org p{color:#C9D3F2;font-size:.94rem;margin:6px 0 16px;line-height:1.5}
+.org .fee{font-size:.78rem;color:#AEB9DA;margin:14px 0 0}.org .fee b{color:#fff}
+.org-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px}
+.org-links a{color:#fff;font-weight:700;font-size:.86rem;text-decoration:underline;text-underline-offset:3px}
+@media(min-width:820px){.org{padding:30px 32px}.org .btn{width:auto;min-width:260px}}
+/* invitations / how / ajan / trust */
+.inv{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:12px}
 @media(min-width:760px){.inv{grid-template-columns:repeat(4,1fr)}}
-.inv a{border-radius:16px;padding:14px 10px;text-decoration:none;text-align:center;font-weight:800;color:#3a2a10;min-height:76px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-shadow:0 8px 20px -14px rgba(0,0,0,.5)}
-.inv a i{font-style:normal;font-size:1.8rem}
-.inv .w{background:linear-gradient(135deg,#F5E6D0,#E8C9A0)}
-.inv .bd{background:linear-gradient(135deg,#FFE0EA,#FFB8CC)}
-.inv .gr{background:linear-gradient(135deg,#DCE6FF,#AFC4FF);color:#10204a}
-.inv .bp{background:linear-gradient(135deg,#DDF1F8,#A9D6EA);color:#0e3346}
-.center{text-align:center;margin-top:18px}
-.cta.o{background:#fff;color:var(--blue);border:2px solid var(--blue);display:inline-flex}
-/* 7 HOW */
-.how{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.inv a{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;align-items:center;gap:10px;padding:8px;font-weight:800;color:var(--ink);font-size:.9rem}
+.inv img{width:52px;height:52px;border-radius:10px;object-fit:cover;flex:none}
+.inv a:hover{border-color:var(--red);color:var(--red)}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
 @media(min-width:760px){.how{grid-template-columns:repeat(4,1fr)}}
-.how div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px}
-.how .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:9px;background:var(--blue);color:#fff;font-weight:900;font-size:.9rem}
-.how b{display:block;margin-top:5px;font-size:.95rem;letter-spacing:.03em}
-.how span{display:block;font-size:.82rem;color:var(--light);margin-top:2px;line-height:1.4}
-/* 8 AJAN */
-.ajan{background:linear-gradient(135deg,#FDF3D7,#FBE6A6);border-radius:20px;padding:18px 16px}
-.ajan ul{list-style:none;margin-top:10px;display:grid;gap:4px}
-.ajan li{font-weight:700;font-size:.92rem}
-.ajan .cta{margin-top:12px;display:inline-flex;background:var(--dark)}
-/* 9 TRUST */
-.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.85rem}
-/* 10 FOOTER */
-footer{background:var(--dark);color:#AFBAD3;padding:20px 0 16px;margin-top:12px}
-footer b{color:#fff;font-family:'DM Serif Display',serif;font-weight:400;font-size:1.3rem}
-footer .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0}
-footer .links a{color:#D6DEF0;font-size:.85rem;font-weight:600;text-decoration:none}
-footer small{font-size:.75rem;color:#6F7C99}
-/* bottom nav */
-.bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:30}
-.bnav a{flex:1;text-align:center;padding:6px 0 8px;font-size:.66rem;font-weight:800;color:var(--muted);text-decoration:none}
-.bnav a i{display:block;font-style:normal;font-size:1.1rem}
-.bnav a.on{color:var(--blue)}
-@media(min-width:820px){.bnav{display:none}body{padding-bottom:0}}
-/* KONT: this phone's own events (the old "Evènman Ou Kreye") */
-#kont{display:none}#kont.show{display:block}
+.how div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px}
+.how .n{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:8px;background:var(--navy);color:#fff;font-weight:800;font-size:.82rem}
+.how b{display:block;margin-top:6px;font-size:.9rem;letter-spacing:.03em;color:var(--ink)}
+.how span{display:block;font-size:.8rem;color:var(--light);margin-top:2px;line-height:1.4}
+.ajan{background:#fff;border:1px solid var(--line);border-left:4px solid var(--red);border-radius:16px;padding:16px}
+.ajan .btn{margin-top:12px}
+.trust{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-weight:700;font-size:.82rem}
+body.intl .ht-only{display:none!important}
+/* account */
+#kont{display:none;padding-top:26px;scroll-margin-top:70px}#kont.show{display:block}
 .mine{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
 .mine b{display:block;font-size:.98rem}.mine small{color:var(--light);font-size:.8rem}
 .mine .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
-.mine .acts a,.mine .acts button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font:700 .78rem 'Plus Jakarta Sans',sans-serif;color:var(--text);cursor:pointer;text-decoration:none}
-/* preview-only sample */
-.sample{border:2px dashed #E8C766;border-radius:22px;padding:16px;background:#FFFBEF;margin-top:10px}
-.sample .lbl{font-size:.75rem;font-weight:800;color:#7A4B00;margin-bottom:10px}
-.past-ev{margin:18px 0 4px;background:#fff;border:1px solid #E5E7EB;border-radius:14px;padding:4px 12px}
-.past-ev summary{cursor:pointer;font-weight:800;padding:12px 2px;color:#0B1340;list-style:revert}
-.past-ev a{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid #F1F5F9;color:#0F172A;text-decoration:none}
-.past-ev .pd{flex:none;font-size:.78rem;color:#64748B;font-weight:700;width:84px}.past-ev .pt{flex:1;font-weight:700;font-size:.9rem}
-.past-ev .pt small{display:block;font-weight:500;color:#64748B;font-size:.78rem}
+.mine .acts a,.mine .acts button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 11px;font-weight:700;font-size:.78rem;color:var(--text);cursor:pointer}
+/* partner chooser sheet */
+.psheet{position:fixed;inset:0;background:rgba(14,22,48,.55);z-index:60;display:flex;align-items:flex-end;justify-content:center}
+.psheet>div{background:#fff;border-radius:22px 22px 0 0;padding:18px 16px 26px;width:100%;max-width:520px}
+.psheet b.h{display:block;font-weight:800;font-size:1.2rem;color:var(--ink)}
+.psheet .row{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-top:10px;font-weight:700}
+.psheet .x{float:right;background:none;border:0;font-size:1.5rem;cursor:pointer;color:var(--light)}
+/* footer + bottom nav */
+footer{background:var(--navy);color:#AEB9DA;padding:22px 0 18px;margin-top:30px}
+footer b{color:#fff;font-weight:800;font-size:1.15rem}
+footer .links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0}
+footer .links a{color:#DCE3F5;font-size:.85rem;font-weight:600}
+footer small{font-size:.75rem;color:#7F8BB0}
+.bnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;z-index:40;padding-bottom:env(safe-area-inset-bottom)}
+.bnav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:7px 0 8px;font-size:.68rem;font-weight:700;color:var(--light)}
+.bnav svg{width:23px;height:23px}
+.bnav a.on{color:var(--red)}
+@media(min-width:900px){.bnav{display:none}body{padding-bottom:0}}
 </style><link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -187,141 +209,162 @@ footer small{font-size:.75rem;color:#6F7C99}
 </head>
 <body>
 
-<!-- 1 HEADER -->
-<div class="lang" id="langBar"><a data-l="ht">Kreyòl</a><a data-l="fr">Français</a><a data-l="en">English</a><a data-l="es">Español</a><a data-l="pt">Português</a></div>
-<div class="stripe"></div>
-<header><div class="wrap">
-  <img src="assets/tike-lakay-logo.png" alt="Tikè Lakay">
-  <div class="brand">Tikè <em>Lakay</em><small>PA HAITIBIZNIS</small></div>
-  <nav class="top"><a href="#">Akèy</a><a href="#evenman">Evènman</a><a href="my-tickets.html">Tikè Mwen</a></nav>
-  <a class="btn-create" href="create-event.html">➕ Kreye Evènman</a>
+<!-- ═══ PREMIUM LAYOUT (Dec 2026, Jeffery's mockup). Same functions as before: search (#q), country/city, the five
+     languages, partners, account, organizer tools. Layout and presentation only. ═══ -->
+<!-- the old five-language bar: kept hidden, the language dropdown drives it -->
+<div class="lang" id="langBar" hidden><a data-l="ht">Kreyòl</a><a data-l="fr">Français</a><a data-l="en">English</a><a data-l="es">Español</a><a data-l="pt">Português</a></div>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="#" aria-label="Tikè Lakay"><img src="assets/tike-lakay-logo.png" alt="Tikè Lakay" width="44" height="44"><span class="brand">Tikè <em>Lakay</em><small>PA HAITIBIZNIS</small></span></a>
+  <nav class="dnav"><a href="#evenman">Evènman</a><a href="my-tickets.html">Tikè Mwen</a><a class="dcreate" href="create-event.html">+ Kreye evènman</a></nav>
+  <label class="langdd" aria-label="Language"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><select id="langSel"><option value="ht">KR</option><option value="en">EN</option><option value="fr">FR</option><option value="es">ES</option><option value="pt">PT</option></select></label>
+  <a class="acct" href="#kont" id="acctLink" aria-label="Kont"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="10" r="3.2"/><path d="M6.2 18.4c1.3-2.2 3.4-3.4 5.8-3.4s4.5 1.2 5.8 3.4"/></svg></a>
 </div></header>
 
-<!-- 2 HERO -->
-<div class="hero"><div class="wrap">
-  <div class="kick">🎟️ TIKÈ LAKAY</div>
-  <h1>TOUT EVÈNMAN AYITI NAN MEN OU!</h1>
-  <p>Dekouvri evènman. Achte tikè. Kreye pwòp evènman pa w.</p>
-  <div class="ctas">
-    <a class="cta g" href="#evenman">🎟️ ACHTE TIKÈ</a>
-    <a class="cta b" href="create-event.html">➕ KREYE EVÈNMAN GRATIS</a>
+<div class="wrap">
+  <!-- country + city, directly under the header -->
+  <div class="mkt">
+    <label class="sel"><span id="ctryFlag">🇭🇹</span><select id="ctrySel" aria-label="Country"></select></label>
+    <label class="sel" id="cityWrap" style="display:none"><select id="citySel" aria-label="City"></select></label>
   </div>
-  <a class="tut-link" href="tutorials/">🎓 Kijan sa mache? Gade videyo yo ›</a><br>
-  <!-- 5 Nov 2026, Jeffery: "i cant share tike lakay" - the site itself had no share button (only each event) -->
-  <button type="button" class="share-site" onclick="tlShareSite()">📤 Pataje Tikè Lakay</button>
-  <div class="chips-line">🎵 Konsè • 🎓 Fòmasyon • 🎉 Fèt • 💼 Konferans • ⛪ Legliz</div>
-</div></div>
+  <!-- the existing search, made prominent -->
+  <div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg><input id="q" type="search" placeholder="Chèche evènman, fòmasyon…" autocomplete="off"></div>
 
-<!-- 3 UPCOMING -->
-<section id="evenman"><span id="events"></span><div class="wrap">
-  <h2 class="sec-h">🔥 EVÈNMAN K AP VINI</h2>
-  <div id="evArea"><div class="loading"><span class="spin"></span>Ap chaje evènman yo… (sa ka pran yon ti moman)</div></div>
-</div></section>
+  <!-- intro: shorter, with photography -->
+  <section class="hero">
+    <!-- banner: Haitian culture, entertainment, business networking, Haiti - the first loads at once, the others after the page -->
+    <div class="hero-img" id="slides">
+      <img class="on" src="assets/home/b-culture.webp" alt="" width="960" height="640" fetchpriority="high">
+      <img data-src="assets/home/hero-b.webp" alt="" width="1200" height="800">
+      <img data-src="assets/home/b-network.webp" alt="" width="1100" height="733">
+      <img data-src="assets/home/b-haiti.webp" alt="" width="900" height="600">
+    </div>
+    <div class="hero-body">
+      <h1 id="heroH">Mond Evènman ak Eksperyans Ou</h1>
+      <p class="tagline">Dekouvri. Aprann. Konekte. Viv eksperyans lan.</p>
+      <p class="born">Fèt ann Ayiti. N ap konekte kominote atravè lemond.</p>
+      <div class="ctas"><a class="btn red" href="#evenman">Wè evènman yo</a><a class="btn ghost" href="create-event.html">+ Kreye evènman</a></div>
+    </div>
+  </section>
 
-<!-- 4 SEARCH + CATEGORIES -->
-<section style="padding-top:6px"><div class="wrap">
-  <h2 class="sec-h">🔎 KI EVÈNMAN W AP CHÈCHE?</h2>
-  <div class="search"><input id="q" type="search" placeholder="Non evènman, kote, òganizatè…" autocomplete="off"></div>
-  <div class="cats" id="cats"></div>
-  <button class="link-btn" id="allBtn">WÈ TOUT KATEGORI YO ›</button>
-  <div class="allcats" id="allcats"></div>
-  <div class="results-note" id="resNote"></div>
-</div></section>
+  <!-- six main categories: small, consistent -->
+  <section class="sec">
+    <h2 class="sec-h">Eksplore kategori yo</h2>
+    <div class="tiles" id="tiles9"></div>
+  </section>
 
-<!-- 5 ORGANIZERS -->
-<section><div class="wrap"><div class="org">
-  <h2 class="sec-h">🎤 OU GEN YON EVÈNMAN?<br><em>KREYE L GRATIS SOU TIKÈ LAKAY!</em></h2>
-  <p class="sec-sub">Vann tikè, envite moun, epi jere evènman ou fasil.</p>
-  <div class="ben">
-    <div><i>🎟️</i><b>Vann Tikè</b><span>Vann tikè sou entènèt fasil.</span></div>
-    <div><i>💳</i><b>Resevwa Peman</b><span>MonCash, NatCash ak kat kredi.</span></div>
-    <div><i>📱</i><b>QR Code</b><span>Verifye tikè lè envite yo rive.</span></div>
-    <div><i>📊</i><b>Swiv Lavant Ou</b><span>Gade kantite tikè ou vann.</span></div>
-  </div>
-  <a class="cta r" href="create-event.html">🚀 KREYE EVÈNMAN GRATIS</a>
-  <div class="aifly"><b>🎨 FLYER AK AI</b><span>AI a fè 3 flyer pwofesyonèl pou evènman ou, ak QR code pou moun achte tikè. 500 HTG.</span>
-    <a class="cta" href="flyer-ai.html">🎨 KREYE FLYER AK AI</a></div>
-  <div><a class="help" href="https://wa.me/50946859702?text=Bonjou%20Tik%C3%A8%20Lakay%2C%20mwen%20bezwen%20%C3%A8d%20pou%20evenman%20mwen.">💬 Bezwen Èd?</a> <a class="help tut" href="tutorials/">🎓 Gade videyo tutoryèl yo</a></div>
-  <p class="fee"><b>Pa gen frè pou kreye evènman ou.</b> Evènman gratis: pa gen okenn frè. Evènman peye: moun k ap achte a peye yon frè sèvis 7.5% anplis pri tikè a, epi ou resevwa tout pri tikè ou mete a.</p>
-</div></div></section>
+  <!-- upcoming / featured events, high on the page -->
+  <section class="sec" id="evenman"><span id="events"></span>
+    <div class="sec-row"><h2 class="sec-h" id="evH">Evènman k ap vini</h2><button class="link" id="viewAll" type="button" hidden>Wè tout</button></div>
+    <div class="results-note" id="resNote"></div>
+    <div id="evArea"><div class="loading"><span class="spin"></span>Ap chaje evènman yo… (sa ka pran yon ti moman)</div></div>
+    <div class="cats" id="cats" hidden></div>
+    <button class="btn outline" id="allEvBtn" type="button">Wè tout evènman yo</button>
+    <button id="allBtn" type="button" hidden></button><div class="allcats" id="allcats" hidden></div>
+  </section>
 
-<!-- 6 INVITATIONS -->
-<section style="padding-top:4px"><div class="wrap">
-  <h2 class="sec-h">💌 ENVITASYON POU TOUT OKAZYON</h2>
-  <p class="sec-sub">Ou pa bezwen vann tikè pou itilize Tikè Lakay.</p>
-  <div class="inv">
-    <a class="w" href="create-event.html"><i>💍</i>Maryaj</a>
-    <a class="bd" href="create-event.html"><i>🎂</i>Anivèsè</a>
-    <a class="gr" href="create-event.html"><i>🎓</i>Gradyasyon</a>
-    <a class="bp" href="create-event.html"><i>⛪</i>Batèm</a>
-  </div>
-  <div class="center"><a class="small-link" href="create-event.html">🎨 Kreye envitasyon ›</a></div>
-</div></section>
+  <!-- WHY TIKÈ LAKAY (Jeffery 9 Dec: prominent, his points first) -->
+  <section class="sec">
+    <div class="why">
+      <h2 class="sec-h">Poukisa Tikè Lakay?</h2>
+      <p class="sec-sub">Plis pase tikè: zouti pou òganizatè, ak tout sa w bezwen pou soti.</p>
+      <div class="adv">
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.7 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6.5v11"/></svg><b>$0 frè pou òganizatè</b><span>Kreye evènman ou gratis epi kenbe tout pri tikè a.</span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/></svg><b>Pwomosyon sponsò gratis</b><span>Logo sponsò ou yo sou paj evènman an ak sou chak tikè.</span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><b>Tikè QR sekirize</b><span>QR la rete flou jiska 2 èdtan anvan evènman an, epi chak tikè verifye nan pòt la.</span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M12 3l1.8 4.6L18 9l-4.2 1.4L12 15l-1.8-4.6L6 9l4.2-1.4z"/><path d="M19 15l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg><b>Zouti flyer ak envitasyon</b><span>Flyer AI ak bèl envitasyon an kèk minit.</span></div>
+        <div><svg viewBox="0 0 24 24"><path d="M3 18V8M21 18v-5a3 3 0 0 0-3-3H3M3 14h18"/></svg><b>Evènman, vwayaj ak plis</b><span>Otèl, transpò, restoran ak eksperyans, nan yon sèl kote.</span></div>
+        <div><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><b>Rive lwen atravè lemond</b><span>Ayiti, Etazini ak plis ankò, nan 5 lang.</span></div>
+      </div>
+      <a class="btn red" href="create-event.html">Kreye evènman ou gratis</a>
+    </div>
+  </section>
 
-<!-- 7 HOW -->
-<section style="padding-top:4px"><div class="wrap">
-  <h2 class="sec-h">⚡ KIJAN TIKÈ LAKAY FONKSYONE?</h2>
-  <div class="how">
-    <div><span class="n">1</span><b>KREYE</b><span>Kreye evènman ou gratis.</span></div>
-    <div><span class="n">2</span><b>PATAJE</b><span>Pataje evènman an sou WhatsApp ak Facebook.</span></div>
-    <div><span class="n">3</span><b>VANN</b><span>Kliyan yo achte tikè epi peye sou entènèt.</span></div>
-    <div><span class="n">4</span><b>VERIFYE</b><span>Eskane QR Code tikè yo lè envite yo rive.</span></div>
-  </div>
+  <!-- affiliate partners: only the ones Jennifer has switched ON -->
+  <section class="sec" id="travel" hidden>
+    <h2 class="sec-h">Vwayaj & Lavi</h2>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="disc" id="pdisc">Lyen afilye: ou rezève dirèkteman sou sit patnè a. Tikè Lakay ka touche yon komisyon, san okenn frè anplis pou ou.</p>
+  </section>
 
-</div></section>
+  <!-- organizers -->
+  <section class="sec">
+    <div class="org">
+      <h2>Ou ap òganize yon evènman?</h2>
+      <p>Kreye evènman ou gratis. Vann tikè sou entènèt epi jere envite ou yo.</p>
+      <a class="btn red full" href="create-event.html">Vin yon òganizatè</a>
+      <p class="fee"><b>Pa gen frè pou kreye evènman ou.</b> Evènman gratis: pa gen okenn frè. Evènman peye: moun k ap achte a peye yon frè sèvis 7.5% anplis pri tikè a, epi ou resevwa tout pri tikè ou mete a.</p>
+      <div class="org-links"><a href="flyer-ai.html">Flyer ak AI</a><a href="tutorials/">Tutoryèl</a><a href="https://wa.me/50946859702?text=Bonjou%20Tik%C3%A8%20Lakay%2C%20mwen%20bezwen%20%C3%A8d%20pou%20evenman%20mwen.">Bezwen Èd?</a></div>
+    </div>
+  </section>
 
-<!-- 8 AJAN -->
-<section style="padding-top:4px"><div class="wrap"><div class="ajan">
-  <h2 class="sec-h">💰 FÈ LAJAN AK TIKÈ LAKAY</h2>
-  <p class="sec-sub" style="color:#5a4a1a">Vin yon Ajan LajanMaker. Ede òganizatè mete evènman yo sou Tikè Lakay.</p>
-  <ul><li>🤝 Rekrite òganizatè.</li><li>📲 Pataje evènman.</li><li>💰 Touche komisyon sou tranzaksyon ki kalifye.</li></ul>
-  <a class="cta" href="https://haitibiznis.com/koutye.html">VIN YON AJAN LAJANMAKER</a>
-</div></div></section>
+  <!-- invitations -->
+  <section class="sec">
+    <h2 class="sec-h">Envitasyon pou tout okazyon</h2>
+    <p class="sec-sub">Ou pa bezwen vann tikè pou itilize Tikè Lakay.</p>
+    <div class="inv">
+      <a href="create-event.html"><img src="assets/home/i-wedding.webp" alt="" loading="lazy" width="300" height="300"><span>Maryaj</span></a>
+      <a href="create-event.html"><img src="assets/home/i-birthday.webp" alt="" loading="lazy" width="300" height="300"><span>Anivèsè</span></a>
+      <a href="create-event.html"><img src="assets/home/i-graduation.webp" alt="" loading="lazy" width="300" height="300"><span>Gradyasyon</span></a>
+      <a href="create-event.html"><img src="assets/home/i-baptism.webp" alt="" loading="lazy" width="300" height="300"><span>Batèm</span></a>
+    </div>
+  </section>
 
-<!-- 9 TRUST -->
-<section style="padding-top:4px"><div class="wrap">
-  <h2 class="sec-h" style="font-size:1.25rem">🔒 ACHTE TIKÈ OU AK KONFYANS</h2>
-  <div class="trust"><span>🟠 MonCash</span><span>🔵 NatCash</span><span>💳 Kat kredi</span><span>🎟️ Tikè ak QR Code</span></div>
-</div></section>
+  <!-- how it works -->
+  <section class="sec">
+    <h2 class="sec-h">Kijan Tikè Lakay fonksyone</h2>
+    <div class="how">
+      <div><span class="n">1</span><b>KREYE</b><span>Kreye evènman ou gratis.</span></div>
+      <div><span class="n">2</span><b>PATAJE</b><span>Pataje evènman an sou WhatsApp ak Facebook.</span></div>
+      <div><span class="n">3</span><b>VANN</b><span>Kliyan yo achte tikè epi peye sou entènèt.</span></div>
+      <div><span class="n">4</span><b>VERIFYE</b><span>Eskane QR Code tikè yo lè envite yo rive.</span></div>
+    </div>
+  </section>
 
+  <!-- Ajan: Haiti only (Jeffery 8 Dec: no Ajan outside Haiti) -->
+  <section class="sec ht-only">
+    <div class="ajan">
+      <h2 class="sec-h">Fè lajan ak Tikè Lakay</h2>
+      <p class="sec-sub">Vin yon Ajan LajanMaker. Ede òganizatè mete evènman yo sou Tikè Lakay.</p>
+      <a class="btn navy" href="https://haitibiznis.com/koutye.html">VIN YON AJAN LAJANMAKER</a>
+    </div>
+  </section>
 
-<!-- KONT (bottom nav): Tikè mwen + the events THIS phone created, with
-     the manage buttons the old page had - edit, who is coming, delete.
-     An organiser's only way back to their own event must not disappear with
-     the redesign. Hidden until "Kont" is tapped. -->
-<section id="kont"><div class="wrap">
-  <h2 class="sec-h">👤 Kont mwen</h2>
-  <div class="trust" style="margin-top:10px"><a class="small-link" style="margin:0" href="my-tickets.html">🎫 Tikè mwen ›</a></div>
-  <h3 style="margin-top:16px;font-size:1rem">📋 Evènman mwen kreye</h3>
-  <div id="mineList"><p class="sec-sub">Evènman ou kreye sou telefòn sa a ap parèt isit la.</p></div>
-  <!-- 30 Oct 2026, Jeffery: "make sure organizers can access their events from
-       another phone". The event link + the event code shown when it was
-       published is all it takes; the server checks the code. -->
-  <div class="mine" id="addOther" style="margin-top:14px">
-    <b id="aoT"></b><small id="aoS"></small>
-    <input id="aoLink" type="text" autocomplete="off" style="width:100%;margin-top:10px;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit">
-    <input id="aoCode" type="text" autocomplete="off" autocapitalize="characters" maxlength="12" style="width:100%;margin-top:8px;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;letter-spacing:3px;font-weight:800">
-    <button id="aoBtn" class="cta" style="margin-top:10px;width:100%;background:var(--blue);color:#fff"></button>
-    <div id="aoMsg" style="font-size:.85rem;font-weight:700;margin-top:8px"></div>
-  </div>
-</div></section>
+  <!-- KONT (bottom nav): Tikè mwen + the events THIS phone created, with the manage buttons
+       (edit, who is coming, delete). Hidden until "Kont" is tapped. -->
+  <section id="kont">
+    <h2 class="sec-h">Kont mwen</h2>
+    <div class="trust" style="margin-top:10px"><a class="link" style="margin:0" href="my-tickets.html">Tikè mwen ›</a></div>
+    <h3 style="margin-top:16px;font-size:1rem">Evènman mwen kreye</h3>
+    <div id="mineList"><p class="sec-sub">Evènman ou kreye sou telefòn sa a ap parèt isit la.</p></div>
+    <div class="mine" id="addOther" style="margin-top:14px">
+      <b id="aoT"></b><small id="aoS"></small>
+      <input id="aoLink" type="text" autocomplete="off" style="width:100%;margin-top:10px;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit">
+      <input id="aoCode" type="text" autocomplete="off" autocapitalize="characters" maxlength="12" style="width:100%;margin-top:8px;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;letter-spacing:3px;font-weight:800">
+      <button id="aoBtn" class="btn navy full" style="margin-top:10px"></button>
+      <div id="aoMsg" style="font-size:.85rem;font-weight:700;margin-top:8px"></div>
+    </div>
+  </section>
+</div>
 
-<!-- 10 FOOTER -->
 <footer><div class="wrap">
-  <b>TIKÈ LAKAY</b>
+  <b>Tikè Lakay</b>
   <div>Yon platfòm HaitiBiznis Technologies.</div>
   <div class="links">
-    <a href="#">Akèy</a><a href="#evenman">Evènman</a><a href="create-event.html">Kreye Evènman</a>
-    <a href="my-tickets.html">Tikè Mwen</a><a href="tutorials/">🎓 Tutoryèl</a><a href="https://wa.me/50946859702">💬 Bezwen Èd? / Kontakte Nou</a>  </div>
+    <a href="#evenman">Evènman</a><a href="create-event.html">Kreye Evènman</a><a href="my-tickets.html">Tikè Mwen</a>
+    <a href="tutorials/">Tutoryèl</a><a href="#" onclick="tlShareSite();return false">Pataje Tikè Lakay</a><a href="https://wa.me/50946859702">Kontakte Nou</a>
+  </div>
   <small>© 2026 HaitiBiznis Technologies.</small>
 </div></footer>
 
 <nav class="bnav">
-  <a class="on" href="#"><i>🏠</i>Akèy</a><a href="#evenman"><i>🔎</i>Evènman</a>
-  <a href="my-tickets.html"><i>🎫</i>Tikè Mwen</a><a href="#kont" id="kontLink"><i>👤</i>Kont</a>
+  <a class="on" href="#"><svg viewBox="0 0 24 24"><path d="M4 10.5L12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg>Akèy</a>
+  <a href="#evenman"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Eksplore</a>
+  <a href="my-tickets.html"><svg viewBox="0 0 24 24"><path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9a3 3 0 0 0 0 6v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V15a3 3 0 0 0 0-6z"/><path d="M12 8v1.5M12 11.25v1.5M12 14.5V16"/></svg>Tikè Mwen</a>
+  <a href="#kont" id="kontLink"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1.4-3.3 4.2-5 7.5-5s6.1 1.7 7.5 5"/></svg>Kont</a>
 </nav>
 
 <script src="event-types.js"></script>
+<script src="js/partners.js?v=2"></script>
 <script>
 /* ═══ LANGUAGES (27 Oct 2026) ═══════════════════════════════════════════════
    Kreyòl is written in the page. Each other language is looked up by the
@@ -341,7 +384,31 @@ function tlShareSite() {
   if (navigator.share) { navigator.share({ title: 'Tikè Lakay', text: text, url: url }).catch(function () {}); return; }
   window.open('https://wa.me/?text=' + encodeURIComponent(text + '\n' + url), '_blank');
 }
-try { LANG = localStorage.getItem('tl_lang') || 'ht'; } catch (e) {}
+/* ═══ Dec 2026 (Tikè Lakay USA): the visitor's COUNTRY. Their choice is kept (tl_country); otherwise the phone's
+   time zone tells (Haiti, USA, Canada...), then its language region; anything else sees all countries.
+   Jeffery: "English by default in the USA, Kreyòl in Haiti" - a first visit with no saved language follows the country. */
+var TL_COUNTRIES = [['HT','🇭🇹','Ayiti'],['US','🇺🇸','Etazini'],['CA','🇨🇦','Kanada'],['FR','🇫🇷','Lafrans'],['DO','🇩🇴','Repiblik Dominikèn'],
+  ['BS','🇧🇸','Bahamas'],['TC','🇹🇨','Tik ak Kayik'],['CL','🇨🇱','Chili'],['BR','🇧🇷','Brezil'],['ALL','🌎','Tout peyi']];
+function tlDetectCountry() {
+  try { var c = localStorage.getItem('tl_country'); if (c && TL_COUNTRIES.some(function (x) { return x[0] === c; })) return c; } catch (e) {}
+  var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  if (tz === 'America/Port-au-Prince') return 'HT';
+  if (/^America\/(New_York|Chicago|Denver|Los_Angeles|Phoenix|Anchorage|Detroit|Boise|Indiana|Kentucky|Juneau|Menominee|Nome|Sitka|Yakutat|North_Dakota|Adak|Metlakatla)|^Pacific\/Honolulu$|^America\/Puerto_Rico$/.test(tz)) return 'US';
+  if (/^America\/(Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns|Moncton|Iqaluit|Whitehorse|Yellowknife)/.test(tz)) return 'CA';
+  var TZ = { 'Europe/Paris': 'FR', 'America/Martinique': 'FR', 'America/Guadeloupe': 'FR', 'America/Cayenne': 'FR', 'America/Santo_Domingo': 'DO', 'America/Nassau': 'BS',
+    'America/Grand_Turk': 'TC', 'America/Santiago': 'CL', 'America/Sao_Paulo': 'BR', 'America/Fortaleza': 'BR', 'America/Recife': 'BR', 'America/Manaus': 'BR' };
+  if (TZ[tz]) return TZ[tz];
+  var reg = ((navigator.language || '').split('-')[1] || '').toUpperCase();
+  if (TL_COUNTRIES.some(function (x) { return x[0] === reg && reg !== 'ALL'; })) return reg;
+  return 'ALL';
+}
+var COUNTRY = tlDetectCountry();
+try { if (COUNTRY !== 'ALL') localStorage.setItem('tl_country', COUNTRY); } catch (e) {}
+try { LANG = localStorage.getItem('tl_lang') || ''; } catch (e) {}
+if (!LANG) {
+  LANG = { HT: 'ht', FR: 'fr', DO: 'es', CL: 'es', BR: 'pt' }[COUNTRY] || 'en';
+  try { localStorage.setItem('tl_lang', LANG); } catch (e) {}
+}
 if (['ht','fr','en','es','pt'].indexOf(LANG) === -1) LANG = 'ht';
 var TR = {
  'Akèy':{fr:'Accueil',en:'Home',es:'Inicio',pt:'Início'},
@@ -435,7 +502,107 @@ var TR = {
  'Fòmasyon':{fr:'Formation',en:'Training',es:'Formación',pt:'Formação'},
  'Biznis':{fr:'Affaires',en:'Business',es:'Negocios',pt:'Negócios'},
  'Legliz':{fr:'Église',en:'Church',es:'Iglesia',pt:'Igreja'},
- 'Espò':{fr:'Sport',en:'Sports',es:'Deportes',pt:'Esportes'}
+ 'Espò':{fr:'Sport',en:'Sports',es:'Deportes',pt:'Esportes'},
+ /* Dec 2026 (Tikè Lakay USA) */
+ 'Dekouvri. Aprann. Konekte. Viv eksperyans lan.':{fr:'Découvrir. Apprendre. Se connecter. Vivre.',en:'Discover. Learn. Connect. Experience.',es:'Descubre. Aprende. Conecta. Vive.',pt:'Descubra. Aprenda. Conecte-se. Viva.'},
+ 'EVÈNMAN, FÒMASYON AK EKSPERYANS POU KOMINOTE AYISYEN AN':{fr:'ÉVÉNEMENTS, FORMATIONS ET EXPÉRIENCES POUR LA COMMUNAUTÉ HAÏTIENNE',en:'EVENTS, TRAINING & EXPERIENCES FOR THE HAITIAN COMMUNITY',es:'EVENTOS, FORMACIÓN Y EXPERIENCIAS PARA LA COMUNIDAD HAITIANA',pt:'EVENTOS, FORMAÇÃO E EXPERIÊNCIAS PARA A COMUNIDADE HAITIANA'},
+ 'Biznis & Rezo':{fr:'Affaires & Réseautage',en:'Business & Networking',es:'Negocios y Networking',pt:'Negócios e Networking'},
+ 'Lavi lannwit':{fr:'Vie nocturne',en:'Nightlife',es:'Vida nocturna',pt:'Vida noturna'},
+ 'Kominote & Kilti':{fr:'Communauté & Culture',en:'Community & Culture',es:'Comunidad y Cultura',pt:'Comunidade e Cultura'},
+ 'Eksperyans VIP':{fr:'Expériences VIP',en:'VIP Experiences',es:'Experiencias VIP',pt:'Experiências VIP'},
+ 'Otèl':{fr:'Hôtels',en:'Hotels',es:'Hoteles',pt:'Hotéis'},
+ 'Vwayaj':{fr:'Voyages',en:'Travel',es:'Viajes',pt:'Viagens'},
+ 'Kreye yon evènman':{fr:'Créer un événement',en:'Create an Event',es:'Crear un evento',pt:'Criar um evento'},
+ 'Tout peyi':{fr:'Tous les pays',en:'All countries',es:'Todos los países',pt:'Todos os países'},
+ 'Tout vil':{fr:'Toutes les villes',en:'All cities',es:'Todas las ciudades',pt:'Todas as cidades'},
+ 'Ayiti':{fr:'Haïti',en:'Haiti',es:'Haití',pt:'Haiti'},
+ 'Etazini':{fr:'États-Unis',en:'United States',es:'Estados Unidos',pt:'Estados Unidos'},
+ 'Kanada':{fr:'Canada',en:'Canada',es:'Canadá',pt:'Canadá'},
+ 'Lafrans':{fr:'France',en:'France',es:'Francia',pt:'França'},
+ 'Repiblik Dominikèn':{fr:'République dominicaine',en:'Dominican Republic',es:'República Dominicana',pt:'República Dominicana'},
+ 'Bahamas':{fr:'Bahamas',en:'Bahamas',es:'Bahamas',pt:'Bahamas'},
+ 'Tik ak Kayik':{fr:'Turks-et-Caïcos',en:'Turks & Caicos',es:'Turcas y Caicos',pt:'Turks e Caicos'},
+ 'Chili':{fr:'Chili',en:'Chile',es:'Chile',pt:'Chile'},
+ 'Brezil':{fr:'Brésil',en:'Brazil',es:'Brasil',pt:'Brasil'},
+ 'Pa gen evènman k ap vini nan peyi sa a pou kounye a.':{fr:'Aucun événement à venir dans ce pays pour l’instant.',en:'No upcoming events in this country yet.',es:'Aún no hay próximos eventos en este país.',pt:'Ainda não há eventos próximos neste país.'},
+ 'Tikè Lakay ka touche yon komisyon sou lyen patnè yo. Sa pa koute w anyen anplis.':{fr:'Tikè Lakay peut toucher une commission sur les liens partenaires, sans frais supplémentaires pour vous.',en:'Tikè Lakay may earn a commission from partner links, at no extra cost to you.',es:'Tikè Lakay puede recibir una comisión por los enlaces de socios, sin costo adicional para ti.',pt:'O Tikè Lakay pode receber uma comissão pelos links de parceiros, sem custo extra para você.'},
+ 'Louvri':{fr:'Ouvrir',en:'Open',es:'Abrir',pt:'Abrir'},
+ 'Transpò':{fr:'Transport',en:'Rides',es:'Transporte',pt:'Transporte'},
+ 'Restoran':{fr:'Restaurants',en:'Dining',es:'Restaurantes',pt:'Restaurantes'},
+ 'Aktivite & Vizit':{fr:'Activités & visites',en:'Tours & Activities',es:'Tours y actividades',pt:'Passeios e atividades'},
+ 'Konsè & Espò':{fr:'Concerts & sports',en:'Concerts & Sports',es:'Conciertos y deportes',pt:'Shows e esportes'},
+ 'Kou sou entènèt':{fr:'Cours en ligne',en:'Online Courses',es:'Cursos en línea',pt:'Cursos online'},
+ 'Fè makèt':{fr:'Shopping',en:'Shopping',es:'Compras',pt:'Compras'},
+ 'Lwe machin':{fr:'Location de voiture',en:'Car Rental',es:'Alquiler de autos',pt:'Aluguel de carros'},
+ /* Dec 2026 premium layout */
+ 'Chèche evènman, fòmasyon…':{fr:'Trouvez des événements, formations et expériences',en:'Find events, training & experiences',es:'Encuentra eventos, formación y experiencias',pt:'Encontre eventos, formação e experiências'},
+ 'Mond Evènman ak Eksperyans Ou':{fr:'Votre univers d’événements et d’expériences',en:'Your World of Events & Experiences',es:'Tu mundo de eventos y experiencias',pt:'Seu mundo de eventos e experiências'},
+ 'Wè evènman yo':{fr:'Explorer les événements',en:'Explore Events',es:'Explorar eventos',pt:'Explorar eventos'},
+ '+ Kreye evènman':{fr:'+ Créer un événement',en:'+ Create Event',es:'+ Crear evento',pt:'+ Criar evento'},
+ 'Eksplore kategori yo':{fr:'Explorer les catégories',en:'Explore Categories',es:'Explorar categorías',pt:'Explorar categorias'},
+ 'Evènman k ap vini':{fr:'Événements à venir',en:'Upcoming Events',es:'Próximos eventos',pt:'Próximos eventos'},
+ 'Fèt ann Ayiti. N ap konekte kominote atravè lemond.':{fr:'Né en Haïti. Nous connectons les communautés du monde entier.',en:'Born in Haiti. Connecting Communities Worldwide.',es:'Nacido en Haití. Conectando comunidades en todo el mundo.',pt:'Nascido no Haiti. Conectando comunidades no mundo todo.'},
+ 'Wè tout evènman yo':{fr:'Voir tous les événements',en:'View all events',es:'Ver todos los eventos',pt:'Ver todos os eventos'},
+ 'frè yo enkli':{fr:'frais inclus',en:'incl. fees',es:'cargos incluidos',pt:'taxas incluídas'},
+ 'Poukisa Tikè Lakay?':{fr:'Pourquoi Tikè Lakay ?',en:'Why Tikè Lakay?',es:'¿Por qué Tikè Lakay?',pt:'Por que o Tikè Lakay?'},
+ 'Kreye evènman gratis':{fr:'Création d’événement gratuite',en:'Free event creation',es:'Crea eventos gratis',pt:'Criação de eventos grátis'},
+ 'Pa gen frè pou òganizatè yo.':{fr:'Aucun frais pour les organisateurs.',en:'No fees for organizers.',es:'Sin cargos para los organizadores.',pt:'Sem taxas para os organizadores.'},
+ 'Flyer ak envitasyon AI':{fr:'Flyers et invitations IA',en:'AI flyers & invitations',es:'Flyers e invitaciones con IA',pt:'Flyers e convites com IA'},
+ 'Bèl flyer ak envitasyon an kèk minit.':{fr:'De beaux flyers et invitations en quelques minutes.',en:'Beautiful flyers and invitations in minutes.',es:'Flyers e invitaciones bonitos en minutos.',pt:'Flyers e convites bonitos em minutos.'},
+ 'Tikè QR sekirize':{fr:'Billets QR sécurisés',en:'Secure QR tickets',es:'Boletos QR seguros',pt:'Ingressos QR seguros'},
+ 'Chak tikè verifye nan pòt la.':{fr:'Chaque billet est vérifié à l’entrée.',en:'Every ticket is checked at the door.',es:'Cada boleto se verifica en la entrada.',pt:'Cada ingresso é verificado na entrada.'},
+ 'Òganizatè kenbe tout pri tikè a':{fr:'L’organisateur garde le prix complet',en:'Organizers keep the full ticket price',es:'El organizador recibe el precio completo',pt:'O organizador recebe o preço integral'},
+ 'Frè 7.5% la se achtè a ki peye l.':{fr:'Les frais de 7,5 % sont payés par l’acheteur.',en:'The 7.5% fee is paid by the buyer.',es:'La tarifa del 7,5 % la paga el comprador.',pt:'A taxa de 7,5% é paga pelo comprador.'},
+ 'Vizibilite pou sponsò':{fr:'Visibilité pour les sponsors',en:'Sponsor visibility',es:'Visibilidad para patrocinadores',pt:'Visibilidade para patrocinadores'},
+ 'Logo sponsò yo sou paj evènman an ak sou tikè yo.':{fr:'Les logos des sponsors sur la page de l’événement et sur les billets.',en:'Sponsor logos on the event page and on the tickets.',es:'Logos de patrocinadores en la página del evento y en los boletos.',pt:'Logos dos patrocinadores na página do evento e nos ingressos.'},
+ 'Rive lwen atravè lemond':{fr:'Une portée internationale',en:'International reach',es:'Alcance internacional',pt:'Alcance internacional'},
+ 'Ayiti, Etazini ak plis ankò, nan 5 lang.':{fr:'Haïti, les États-Unis et plus encore, en 5 langues.',en:'Haiti, the USA and beyond, in 5 languages.',es:'Haití, Estados Unidos y más, en 5 idiomas.',pt:'Haiti, Estados Unidos e além, em 5 idiomas.'},
+ 'Plis pase tikè: zouti pou òganizatè, ak tout sa w bezwen pou soti.':{fr:'Plus que des billets : des outils pour les organisateurs, et tout pour sortir.',en:'More than tickets: tools for organizers, and everything you need for a night out.',es:'Más que boletos: herramientas para organizadores y todo para salir.',pt:'Mais que ingressos: ferramentas para organizadores e tudo para sair.'},
+ '$0 frè pou òganizatè':{fr:'0 $ de frais pour les organisateurs',en:'$0 organizer fees',es:'$0 de cargos para organizadores',pt:'$0 de taxas para organizadores'},
+ 'Kreye evènman ou gratis epi kenbe tout pri tikè a.':{fr:'Créez votre événement gratuitement et gardez le prix complet du billet.',en:'Create your event free and keep the full ticket price.',es:'Crea tu evento gratis y recibe el precio completo del boleto.',pt:'Crie seu evento grátis e receba o preço integral do ingresso.'},
+ 'Pwomosyon sponsò gratis':{fr:'Promotion gratuite des sponsors',en:'Free sponsor promotion',es:'Promoción gratuita de patrocinadores',pt:'Promoção gratuita de patrocinadores'},
+ 'Logo sponsò ou yo sou paj evènman an ak sou chak tikè.':{fr:'Les logos de vos sponsors sur la page de l’événement et sur chaque billet.',en:'Your sponsors’ logos on the event page and on every ticket.',es:'Los logos de tus patrocinadores en la página del evento y en cada boleto.',pt:'Os logos dos seus patrocinadores na página do evento e em cada ingresso.'},
+ 'QR la rete flou jiska 2 èdtan anvan evènman an, epi chak tikè verifye nan pòt la.':{fr:'Le QR reste flou jusqu’à 2 heures avant l’événement, et chaque billet est vérifié à l’entrée.',en:'The QR stays blurred until 2 hours before the event, and every ticket is checked at the door.',es:'El QR permanece borroso hasta 2 horas antes del evento y cada boleto se verifica en la entrada.',pt:'O QR fica desfocado até 2 horas antes do evento, e cada ingresso é verificado na entrada.'},
+ 'Zouti flyer ak envitasyon':{fr:'Outils de flyers et d’invitations',en:'Flyer & invitation tools',es:'Herramientas de flyers e invitaciones',pt:'Ferramentas de flyers e convites'},
+ 'Flyer AI ak bèl envitasyon an kèk minit.':{fr:'Flyers IA et belles invitations en quelques minutes.',en:'AI flyers and beautiful invitations in minutes.',es:'Flyers con IA e invitaciones bonitas en minutos.',pt:'Flyers com IA e convites bonitos em minutos.'},
+ 'Evènman, vwayaj ak plis':{fr:'Événements, voyages et plus',en:'Events, travel & more',es:'Eventos, viajes y más',pt:'Eventos, viagens e mais'},
+ 'Otèl, transpò, restoran ak eksperyans, nan yon sèl kote.':{fr:'Hôtels, transport, restaurants et expériences, au même endroit.',en:'Hotels, rides, restaurants and experiences, all in one place.',es:'Hoteles, transporte, restaurantes y experiencias, en un solo lugar.',pt:'Hotéis, transporte, restaurantes e experiências, num só lugar.'},
+ 'Kreye evènman ou gratis':{fr:'Créez votre événement gratuitement',en:'Create your event free',es:'Crea tu evento gratis',pt:'Crie seu evento grátis'},
+ 'Sou':{fr:'Sur',en:'On',es:'En',pt:'No'},
+ 'Lyen afilye: ou rezève dirèkteman sou sit patnè a. Tikè Lakay ka touche yon komisyon, san okenn frè anplis pou ou.':{fr:'Liens affiliés : vous réservez directement sur le site du partenaire. Tikè Lakay peut toucher une commission, sans frais supplémentaires pour vous.',en:'Affiliate links: you book directly on the partner’s site. Tikè Lakay may earn a commission, at no extra cost to you.',es:'Enlaces de afiliado: reservas directamente en el sitio del socio. Tikè Lakay puede recibir una comisión, sin costo adicional para ti.',pt:'Links de afiliado: você reserva diretamente no site do parceiro. O Tikè Lakay pode receber uma comissão, sem custo extra para você.'},
+ 'Wè tout kategori yo ›':{fr:'Voir toutes les catégories ›',en:'See all categories ›',es:'Ver todas las categorías ›',pt:'Ver todas as categorias ›'},
+ 'Wè tout':{fr:'Voir tout',en:'View all',es:'Ver todo',pt:'Ver tudo'},
+ 'Apati':{fr:'Dès',en:'From',es:'Desde',pt:'A partir de'},
+ 'Vwayaj & Lavi':{fr:'Voyage & Style de vie',en:'Travel & Lifestyle',es:'Viajes y Estilo de vida',pt:'Viagem e Estilo de vida'},
+ 'Rezève yon otèl':{fr:'Réserver un hôtel',en:'Book a Hotel',es:'Reservar un hotel',pt:'Reservar um hotel'},
+ 'Planifye vwayaj ou':{fr:'Réserver votre voyage',en:'Book Your Travel',es:'Reserva tu viaje',pt:'Reserve sua viagem'},
+ 'Pran yon machin':{fr:'Commander une course',en:'Get a Ride',es:'Pide un viaje',pt:'Peça uma corrida'},
+ 'Rezève yon restoran':{fr:'Réserver un restaurant',en:'Reserve a Table',es:'Reservar mesa',pt:'Reservar mesa'},
+ 'Aktivite & vizit':{fr:'Activités & visites',en:'Tours & Activities',es:'Tours y actividades',pt:'Passeios e atividades'},
+ 'Konsè & espò':{fr:'Concerts & sports',en:'Concerts & Sports',es:'Conciertos y deportes',pt:'Shows e esportes'},
+ 'Lwe yon machin':{fr:'Louer une voiture',en:'Rent a Car',es:'Alquilar un auto',pt:'Alugar um carro'},
+ 'Avèk':{fr:'Avec',en:'Powered by',es:'Con',pt:'Com'},
+ 'Ou ap òganize yon evènman?':{fr:'Vous organisez un événement ?',en:'Organizing an event?',es:'¿Organizas un evento?',pt:'Organizando um evento?'},
+ 'Kreye evènman ou gratis. Vann tikè sou entènèt epi jere envite ou yo.':{fr:'Créez votre événement gratuitement. Vendez vos billets en ligne et gérez vos invités.',en:'Create your event for free. Sell tickets online and manage your guests.',es:'Crea tu evento gratis. Vende boletos en línea y gestiona tus invitados.',pt:'Crie seu evento grátis. Venda ingressos online e gerencie seus convidados.'},
+ 'Vin yon òganizatè':{fr:'Devenir organisateur',en:'Become an Organizer',es:'Hazte organizador',pt:'Seja organizador'},
+ 'Flyer ak AI':{fr:'Flyers avec l’IA',en:'AI flyers',es:'Flyers con IA',pt:'Flyers com IA'},
+ 'Tutoryèl':{fr:'Tutoriels',en:'Tutorials',es:'Tutoriales',pt:'Tutoriais'},
+ 'Bezwen Èd?':{fr:'Besoin d’aide ?',en:'Need help?',es:'¿Necesitas ayuda?',pt:'Precisa de ajuda?'},
+ 'Envitasyon pou tout okazyon':{fr:'Invitations pour toutes les occasions',en:'Invitations for every occasion',es:'Invitaciones para toda ocasión',pt:'Convites para todas as ocasiões'},
+ 'Kijan Tikè Lakay fonksyone':{fr:'Comment fonctionne Tikè Lakay',en:'How Tikè Lakay works',es:'Cómo funciona Tikè Lakay',pt:'Como funciona o Tikè Lakay'},
+ 'Fè lajan ak Tikè Lakay':{fr:'Gagnez de l’argent avec Tikè Lakay',en:'Earn money with Tikè Lakay',es:'Gana dinero con Tikè Lakay',pt:'Ganhe dinheiro com o Tikè Lakay'},
+ 'Achte tikè ou ak konfyans':{fr:'Achetez vos billets en confiance',en:'Buy your tickets with confidence',es:'Compra tus boletos con confianza',pt:'Compre seus ingressos com confiança'},
+ 'Kat kredi':{fr:'Carte bancaire',en:'Credit card',es:'Tarjeta',pt:'Cartão'},
+ 'Tikè ak QR Code':{fr:'Billets avec QR code',en:'Tickets with QR code',es:'Boletos con código QR',pt:'Ingressos com QR code'},
+ 'Kont mwen':{fr:'Mon compte',en:'My account',es:'Mi cuenta',pt:'Minha conta'},
+ 'Tikè mwen ›':{fr:'Mes billets ›',en:'My tickets ›',es:'Mis boletos ›',pt:'Meus ingressos ›'},
+ 'Evènman mwen kreye':{fr:'Mes événements créés',en:'Events I created',es:'Eventos que creé',pt:'Eventos que criei'},
+ 'Eksplore':{fr:'Explorer',en:'Explore',es:'Explorar',pt:'Explorar'},
+ '+ Kreye evènman ':{fr:'+ Créer un événement',en:'+ Create event',es:'+ Crear evento',pt:'+ Criar evento'},
+ 'Kreye Evènman':{fr:'Créer un événement',en:'Create event',es:'Crear evento',pt:'Criar evento'},
+ 'Pataje Tikè Lakay':{fr:'Partager Tikè Lakay',en:'Share Tikè Lakay',es:'Compartir Tikè Lakay',pt:'Compartilhar Tikè Lakay'},
+ 'Kontakte Nou':{fr:'Nous contacter',en:'Contact us',es:'Contáctanos',pt:'Fale conosco'},
+ 'BYENTO SOU TIKÈ LAKAY!':{fr:'BIENTÔT SUR TIKÈ LAKAY !',en:'COMING SOON TO TIKÈ LAKAY!',es:'¡PRONTO EN TIKÈ LAKAY!',pt:'EM BREVE NO TIKÈ LAKAY!'}
 };
 function tr(k) { if (LANG === 'ht') return k; var e = TR[k]; return (e && e[LANG]) || k; }
 var MONS = { ht:['Jan','Fev','Mas','Avr','Me','Jen','Jiy','Out','Sep','Okt','Nov','Des'], fr:['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],
@@ -456,6 +623,7 @@ function applyLang() {
   var q = document.getElementById('q');
   if (q) { if (!q.__ht) q.__ht = q.placeholder; q.placeholder = tr(q.__ht); }
   document.querySelectorAll('.lang a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('data-l') === LANG); });
+  var ls = document.getElementById('langSel'); if (ls) ls.value = LANG;
 }
 
 var EVENTS_API_URL = 'https://haitibiznis-api.onrender.com';
@@ -629,6 +797,7 @@ document.getElementById('aoBtn').addEventListener('click',function(){
   }).catch(function(e){btn.disabled=false;say(TL_TXT(e.message==='bad'?'addBad':e.message==='noid'?'addNoId':'addFail'),false);});
 });
 document.getElementById('kontLink').addEventListener('click',function(e){e.preventDefault();showKont();});
+document.getElementById('acctLink').addEventListener('click',function(e){e.preventDefault();showKont();});
 if(location.hash==='#kont') setTimeout(showKont,50);
 
 (function(){
@@ -664,49 +833,79 @@ function priceInfo(e){
   return {free:!paid.length,min:paid.length?Math.min.apply(null,paid):0,out:out};
 }
 function groupOf(type){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].t.indexOf(type)>=0)return GROUPS[i];return null;}
+/* Dec 2026 premium cards: the event's own flyer when it has one, else a photo for its kind of event (never an emoji) */
+var PHOTO={concert:['konsè','bàl','bal','concert'],party:['party','kanaval','nouvel-ane','valentinn','nwèl','fèt-manman','fèt-papa','jounen_nasyonal','foutbòl','baskètbòl','volebòl','tenis','badmintonn','bòks','karate','spò'],
+  gala:['gala','maryaj'],training:['fòmasyon','seminè','gradyasyon'],business:['biznis','konferans'],church:['legliz','batèm','kominyon','jmj']};
+function photoFor(type){for(var k in PHOTO)if(PHOTO[k].indexOf(type)>=0)return 'assets/home/c-'+k+'.webp';return 'assets/home/c-concert.webp';}
+/* $45 / $25.50 in the USA (Jeffery: "$ symbol"), HTG 1,500 in Haiti */
+function money(e,n){return evUSD(e)?'$'+(n%1?n.toFixed(2):String(n)).replace(/\B(?=(\d{3})+(?!\d))/g,','):'HTG '+Number(n).toLocaleString('en-US');}
+/* USA (and every USD event): the advertised price INCLUDES the 7.5% buyer fee - the US FTC fee rule for live-event
+   tickets (May 2025) requires the total price upfront. Same rounding as the server, so the price shown = the charge. */
+function c2(n){return Math.round(n*100)/100;}
+function allIn(e,n){return evUSD(e)?c2(c2(n)+c2(n*0.075)):n;}
+/* US events: US date + 12-hour time ("SAT, DEC 19 · 9 PM"); elsewhere the visitor's language */
+function cardDate(e){
+  var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(e.date||''); if(!m)return '';
+  var dt=new Date(+m[1],+m[2]-1,+m[3]), t=/^(\d{1,2}):(\d{2})/.exec(e.startTime||'');
+  if(evCountryOf(e)==='US'){
+    /* US events: US order + 12-hour time, in the visitor's language */
+    var s=LANG==='en'?dt.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'}):DAY()[dt.getDay()]+' '+MON()[+m[2]-1]+' '+(+m[3]);
+    if(t){var h=+t[1],ap=h<12?'AM':'PM';h=h%12||12;s+=' · '+h+(t[2]!=='00'?':'+t[2]:'')+' '+ap;}
+    return s;
+  }
+  return DAY()[dt.getDay()]+' '+(+m[3])+' '+MON()[+m[2]-1]+(t?' · '+t[1]+':'+t[2]:'');
+}
 function card(e){
   var p=priceInfo(e), id=e._id||e.id;
   var label=window.EventTypes?EventTypes.label(e,LANG):(e.typeCustom||e.typeLabel||'');
-  return '<article class="ev"><div class="fl" style="background:'+esc(e.gradient||(window.EventTypes?EventTypes.style(e.type).gradient:'linear-gradient(135deg,#00209F,#D21034)'))+'" data-flyer="'+esc(id)+'">'
-   +(label?'<span class="badge">'+esc((window.EventTypes?EventTypes.emoji(e):(e.typeEmoji||''))+' '+label)+'</span>':'')
-   +'<span class="st '+(p.out?'out':'ok')+'">'+(p.out?tr('SOLD OUT'):tr('✓ Disponib'))+'</span>'
-   +'<span>'+esc(window.EventTypes?EventTypes.emoji(e):(e.typeEmoji||'🎟️'))+'</span></div>'
-   +'<div class="bd"><h3>'+esc(e.title)+'</h3>'
-   +'<div class="m">📅 <span>'+esc(fmtDate(e.date,e.startTime))+'</span></div>'
-   +(e.location?'<div class="m">📍 <span>'+esc(e.location)+'</span></div>':'')
-   +'<div class="row"><span class="pr'+(p.free?' free':'')+'">'+(p.free?tr('GRATIS'):'HTG '+p.min.toLocaleString('en-US'))+'</span>'
-   +'<a class="buy'+(p.out?' off':'')+'" href="'+EV+encodeURIComponent(id)+'">'+(p.out?tr('Fini'):(p.free?tr('🎟️ PRAN PLAS'):tr('🎟️ ACHTE TIKÈ')))+'</a></div></div></article>';
+  var where=e.city&&(e.location||'').toLowerCase().indexOf(String(e.city).toLowerCase())<0?(e.location?e.location+', ':'')+e.city:(e.location||e.city||'');
+  return '<a class="ev" href="'+EV+encodeURIComponent(id)+'"><div class="ph" data-flyer="'+esc(id)+'"><img src="'+photoFor(e.type)+'" alt="" loading="lazy" width="640" height="480">'
+   +(label?'<span class="tag">'+esc(label)+'</span>':'')+(p.out?'<span class="out">'+tr('SOLD OUT')+'</span>':'')+'</div>'
+   +'<div class="bd"><div class="dt">'+esc(cardDate(e))+'</div><h3>'+esc(e.title)+'</h3>'
+   +(where?'<div class="pl">'+esc(where)+'</div>':'')
+   +'<div class="pr'+(p.free?' free':'')+'">'+(p.free?tr('GRATIS'):tr('Apati')+' '+money(e,allIn(e,p.min))+(evUSD(e)?' <small>'+tr('frè yo enkli')+'</small>':''))+'</div></div></a>';
 }
-/* The list endpoint leaves the flyer out (it is a big image). Fetch it per card, only for the few that are shown. */
+/* The list endpoint leaves the flyer out (it is a big image). Fetch it per card, only for the cards shown.
+   A flyer is shown whole (never cropped) over a blurred copy of itself. */
 function loadFlyers(root){
   root.querySelectorAll('[data-flyer]').forEach(function(box){
     var id=box.getAttribute('data-flyer');
     fetch(API+'/api/events/'+encodeURIComponent(id)).then(function(r){return r.json();}).then(function(d){
       var e=d.event||d, img=e.inviteImage||e.flyer||'';
-      if(img&&/^(data:image\/|https:)/.test(img)){var i=new Image();i.alt='';i.src=img;box.appendChild(i);}
+      if(!img||!/^(data:image\/|https:)/.test(img))return;
+      var base=box.querySelector('img'); if(base){base.src=img;base.className='blur';}
+      var f=new Image();f.alt='';f.className='fit';f.src=img;box.insertBefore(f,box.querySelector('.tag'));
     }).catch(function(){});
   });
 }
-var upcoming=[], past=[], all=[], activeTypes=null, activeName='';
+var upcoming=[], past=[], all=[], activeTypes=null, activeName='', SHOW_ALL=false;
 function render(){
   var area=document.getElementById('evArea');
   var q=(document.getElementById('q').value||'').trim().toLowerCase();
   var list=upcoming.filter(function(e){
+    if(!inCity(e))return false;
+    if(activeVip&&!isVip(e))return false;
     if(activeTypes&&activeTypes.indexOf(e.type)<0)return false;
-    if(q&&((e.title||'')+' '+(e.location||'')+' '+(e.organizer||'')).toLowerCase().indexOf(q)<0)return false;
+    if(q&&((e.title||'')+' '+(e.location||'')+' '+(e.city||'')+' '+(e.organizer||'')).toLowerCase().indexOf(q)<0)return false;
     return true;
   });
   var note=document.getElementById('resNote');
-  note.textContent=(q||activeTypes)?(list.length?list.length+' '+tr('evènman k ap vini')+(activeName?' · '+activeName:''):tr('Pa gen evènman k ap vini pou sa kounye a.')):'';
+  note.textContent=(q||activeTypes||activeVip)?(list.length?list.length+' '+tr('evènman k ap vini')+(activeName?' · '+activeName:''):tr('Pa gen evènman k ap vini pou sa kounye a.')):'';
   if(!upcoming.length){
-    area.innerHTML='<div class="empty"><b>'+tr('🎉 BYENTO SOU TIKÈ LAKAY!')+'</b><p style="margin-bottom:0">'+tr('Nouvo konsè, fòmasyon ak lòt evènman ap vini. Ou gen yon evènman?')+' <a class="lnk" href="'+CREATE+'">'+tr('Pibliye l gratis!')+'</a></p></div>';
+    document.getElementById('viewAll').hidden=true;
+    area.innerHTML='<div class="empty"><b>'+tr('BYENTO SOU TIKÈ LAKAY!')+'</b><p style="margin-bottom:0">'+(COUNTRY!=='HT'&&COUNTRY!=='ALL'?tr('Pa gen evènman k ap vini nan peyi sa a pou kounye a.')+' ':'')+tr('Nouvo konsè, fòmasyon ak lòt evènman ap vini. Ou gen yon evènman?')+' <a class="lnk" href="'+CREATE+'">'+tr('Pibliye l gratis!')+'</a></p></div>'+pastHtml(q);
     return;
   }
-  area.innerHTML='<div class="grid">'+(list.length?list.map(card).join(''):'')+'</div>'+(list.length?'':'<p class="results-note">'+tr('Pa gen evènman k ap vini pou rechèch sa a.')+'</p>')+pastHtml(q);
+  /* first 8 on the homepage (light for Haiti's connections); "View all" shows the rest */
+  var shown=SHOW_ALL||q||activeTypes||activeVip?list:list.slice(0,8), va=document.getElementById('viewAll');
+  va.hidden=shown.length>=list.length; va.textContent=tr('Wè tout')+' ('+list.length+')';
+  area.innerHTML='<div class="grid">'+shown.map(card).join('')+'</div>'+(list.length?'':'<p class="results-note">'+tr('Pa gen evènman k ap vini pou rechèch sa a.')+'</p>')+pastHtml(q);
   loadFlyers(area);
 }
 function pastHtml(q){
   var l=past.filter(function(e){
+    if(!inCity(e))return false;
+    if(activeVip&&!isVip(e))return false;
     if(activeTypes&&activeTypes.indexOf(e.type)<0)return false;
     if(q&&((e.title||'')+' '+(e.location||'')+' '+(e.organizer||'')).toLowerCase().indexOf(q)<0)return false;
     return true;
@@ -720,8 +919,8 @@ function pastHtml(q){
 }
 function load(){
   var area=document.getElementById('evArea');
-  fetch(API+'/api/events?limit=100').then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
-    all=(d.events||[]).filter(function(e){return !e.status||e.status==='published';});
+  fetch(API+'/api/events?limit=100'+(COUNTRY!=='ALL'?'&country='+COUNTRY:'')).then(function(r){if(!r.ok)throw 0;return r.json();}).then(function(d){
+    all=(d.events||[]).filter(function(e){return (!e.status||e.status==='published')&&inCountry(e);});
     var today=haitiToday();
     /* Upcoming = today or later, in Haiti's date. Nothing past is ever shown as upcoming. */
     upcoming=all.filter(function(e){return /^\d{4}-\d{2}-\d{2}$/.test(e.date||'')&&e.date>=today;})
@@ -731,12 +930,135 @@ function load(){
     var since=new Date(Date.now()-183*864e5).toISOString().slice(0,10);
     past=all.filter(function(e){return /^\d{4}-\d{2}-\d{2}$/.test(e.date||'')&&e.date<today&&e.date>=since;})
       .sort(function(a,b){return (b.date+(b.startTime||'')).localeCompare(a.date+(a.startTime||''));});
+    drawCities();
     render();
   }).catch(function(){
     area.innerHTML='<div class="empty"><b>'+tr('Nou pa ka chaje evènman yo kounye a.')+'</b><p>'+tr('Koneksyon an ka fèb. Eseye ankò.')+'</p><button class="cta r" id="retry" style="display:inline-flex">'+tr('Eseye ankò')+'</button></div>';
     document.getElementById('retry').onclick=function(){area.innerHTML='<div class="loading"><span class="spin"></span>'+tr('Ap chaje…')+'</div>';load();};
   });
 }
+/* ═══ Dec 2026 (Tikè Lakay USA): country, city, VIP, USD and the category tiles ═══ */
+var CITY='', activeVip=false, PARTNERS=[];
+function evCountryOf(e){return (e&&e.country)||'HT';}
+function evUSD(e){return !!(e&&(e.currency==='USD'||(e.country&&e.country!=='HT')));}
+function inCountry(e){return COUNTRY==='ALL'||evCountryOf(e)===COUNTRY;}
+function normC(v){return String(v||'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().trim();}
+function inCity(e){return !CITY||normC(e.city)===normC(CITY);}
+/* a "VIP experience": an event selling a VIP / premium ticket, or a gala */
+function isVip(e){return e.type==='gala'||(e.tickets||[]).some(function(t){return /\b(v?vip|premium|platinum|platin|exclusive|ekskliziv)\b/i.test(String(t&&t.name||''));});}
+var ctrySel=document.getElementById('ctrySel'), citySel=document.getElementById('citySel');
+function drawCountry(){
+  ctrySel.innerHTML=TL_COUNTRIES.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===COUNTRY?' selected':'')+'>'+esc(tr(c[2]))+'</option>';}).join('');
+  var f=TL_COUNTRIES.filter(function(c){return c[0]===COUNTRY;})[0]; document.getElementById('ctryFlag').textContent=f?f[1]:'🌎';
+}
+/* the cities of this country's events (most events first) - shown only when events carry a city */
+function drawCities(){
+  var n={},label={};
+  upcoming.concat(past).forEach(function(e){var k=normC(e.city);if(!k)return;n[k]=(n[k]||0)+1;if(!label[k])label[k]=String(e.city).trim();});
+  var keys=Object.keys(n).sort(function(a,b){return n[b]-n[a]||a.localeCompare(b);});
+  if(CITY&&!n[normC(CITY)])CITY='';
+  document.getElementById('cityWrap').style.display=keys.length?'':'none';
+  document.querySelector('.mkt').classList.toggle('one',!keys.length);
+  citySel.innerHTML='<option value="">'+esc(tr('Tout vil'))+'</option>'+keys.map(function(k){return '<option value="'+esc(label[k])+'"'+(normC(CITY)===k?' selected':'')+'>'+esc(label[k])+'</option>';}).join('');
+}
+function setHero(){
+  var h=document.getElementById('heroH'); if(h)h.textContent=tr('Mond Evènman ak Eksperyans Ou');
+  document.body.classList.toggle('intl',COUNTRY!=='HT');           /* MonCash / NatCash / Ajan: Haiti only */
+}
+ctrySel.addEventListener('change',function(){
+  COUNTRY=ctrySel.value; CITY=''; try{localStorage.setItem('tl_country',COUNTRY);}catch(e){}
+  drawCountry(); setHero(); loadPartners();
+  document.getElementById('evArea').innerHTML='<div class="loading"><span class="spin"></span>'+tr('Ap chaje…')+'</div>'; load();
+});
+citySel.addEventListener('change',function(){CITY=citySel.value;render();});
+document.getElementById('langSel').addEventListener('change',function(){
+  var a=document.querySelector('#langBar a[data-l="'+this.value+'"]'); if(a)a.click();
+});
+/* line icons drawn like the mockup */
+var IC={
+ events:'<svg viewBox="0 0 24 24"><path d="M3 9V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5V9a3 3 0 0 0 0 6v2.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5V15a3 3 0 0 0 0-6z"/><path d="M12 8v1.5M12 11.25v1.5M12 14.5V16"/></svg>',
+ training:'<svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v4.5c0 1.5 2.7 3 6 3s6-1.5 6-3V11"/><path d="M22 9v5"/></svg>',
+ business:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg>',
+ nightlife:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
+ community:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.3c.6-.2 1.3-.3 2-.3 2.8 0 5 2.2 5 5"/></svg>',
+ vip:'<svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 5l4.5 6L21 7l-2 10H5z"/><path d="M5 20h14"/></svg>',
+ hotels:'<svg viewBox="0 0 24 24"><path d="M3 18V8"/><path d="M21 18v-5a3 3 0 0 0-3-3H3"/><path d="M3 14h18"/><path d="M6.5 10V8.5A1.5 1.5 0 0 1 8 7h3a1.5 1.5 0 0 1 1.5 1.5V10"/></svg>',
+ travel:'<svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
+ rides:'<svg viewBox="0 0 24 24"><path d="M5 17h14v-4.5l-2-5A1.5 1.5 0 0 0 15.6 6.5H8.4A1.5 1.5 0 0 0 7 7.5l-2 5z"/><circle cx="8" cy="17" r="2"/><circle cx="16" cy="17" r="2"/><path d="M5 12.5h14"/></svg>',
+ dining:'<svg viewBox="0 0 24 24"><path d="M7 3v8M4 3v5a3 3 0 0 0 6 0V3M7 11v10"/><path d="M17 21V3c-2 1-3.5 3.5-3.5 7v3H17"/></svg>',
+ experiences:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>',
+ entertainment:'<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg>',
+ courses:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M10 8l4 2-4 2z"/></svg>',
+ shopping:'<svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+ car_rental:'<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 13l9-9M17 7l2 2M15 9l2 2"/></svg>',
+ create:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M12 13v5M9.5 15.5h5"/></svg>'
+};
+/* the six main categories filter the events below */
+var TILES=[
+ {k:'events',n:'Evènman',all:true},
+ {k:'training',n:'Fòmasyon',t:['fòmasyon','seminè','gradyasyon']},
+ {k:'business',n:'Biznis & Rezo',t:['biznis','konferans']},
+ {k:'nightlife',n:'Lavi lannwit',t:['konsè','bàl','bal','concert','party','gala','kanaval','nouvel-ane','valentinn']},
+ {k:'community',n:'Kominote & Kilti',t:['legliz','batèm','kominyon','maryaj','jmj','jounen_nasyonal','fèt-manman','fèt-papa','nwèl','kanaval','foutbòl','baskètbòl','volebòl','tenis','badmintonn','bòks','karate','spò','futbol','volibòl','badminton']},
+ {k:'vip',n:'Eksperyans VIP',vip:true}
+];
+/* Travel & Lifestyle: one card per active partner per category (Expedia = hotels + travel). Inactive = not shown. */
+var PCATS=[['hotels','Rezève yon otèl','p-hotels'],['travel','Planifye vwayaj ou','p-travel'],['rides','Pran yon machin',''],['dining','Rezève yon restoran',''],
+  ['experiences','Aktivite & vizit',''],['entertainment','Konsè & espò',''],['car_rental','Lwe yon machin',''],['training','Kou sou entènèt',''],['shopping','Fè makèt','']];
+var PICON={training:'courses'};
+var activeTile='';
+function drawTiles(){
+  var box=document.getElementById('tiles9'); if(!box)return;
+  box.innerHTML=TILES.map(function(t){
+    return '<button type="button" class="tile'+(activeTile===t.k?' on':'')+'" data-tile="'+t.k+'">'+(IC[t.k]||IC.events)+'<span>'+esc(tr(t.n))+'</span></button>';
+  }).join('');
+  /* one card per partner (Jeffery 9 Dec: no duplicate hotel cards). Title = what it is for; "On Expedia ↗" =
+     an affiliate link, not an official integration. A photo for the first partner of a kind, varied colours after. */
+  var cards=[], usedImg={}, k=0, SHORT={hotels:'Otèl',travel:'Vwayaj',rides:'Transpò',dining:'Restoran',experiences:'Aktivite & Vizit',entertainment:'Konsè & Espò',car_rental:'Lwe machin',training:'Kou sou entènèt',shopping:'Fè makèt'};
+  var IMG={hotels:'p-hotels',travel:'p-travel'}, GR=['#0B1F5C,#00209F','#B00D2B,#D21034','#0F5E5A,#14897F','#5B3A00,#B7791F','#3B1F5C,#6B3FA0'];
+  if(window.TLPartners)(PARTNERS||[]).forEach(function(pt){
+    var cs=(pt.categories||[]).filter(function(c){return SHORT[c];}); if(!cs.length)return;
+    var title=cs.slice(0,2).map(function(c){return tr(SHORT[c]);}).join(' & ');
+    var img=null; cs.forEach(function(c){ if(!img&&IMG[c]&&!usedImg[IMG[c]]){img=IMG[c];} }); if(img)usedImg[img]=1;
+    var g=GR[(k++)%GR.length];
+    cards.push('<a class="pc" data-p="'+esc(pt.key)+'" data-cat="'+cs[0]+'" href="'+esc(TLPartners.linkFor(pt,CITY))+'" target="_blank" rel="sponsored noopener"><div class="ph"'+(img?'':' style="background:linear-gradient(135deg,'+g+')"')+'>'
+      +(img?'<img src="assets/home/'+img+'.webp" alt="" loading="lazy" width="640" height="400">':(IC[PICON[cs[0]]||cs[0]]||IC.travel))+'</div>'
+      +'<div class="bd"><b>'+esc(title)+'</b><small>'+esc(tr('Sou'))+' '+esc(pt.name)+' ↗</small></div></a>');
+  });
+  document.getElementById('pgrid').innerHTML=cards.join('');
+  document.getElementById('travel').hidden=!cards.length;
+}
+function loadPartners(){
+  if(!window.TLPartners)return;
+  TLPartners.load(API,COUNTRY==='ALL'?'':COUNTRY).then(function(l){PARTNERS=l||[];drawTiles();});
+}
+document.getElementById('pgrid').addEventListener('click',function(ev){
+  var pa=ev.target.closest('a[data-p]'); if(pa)TLPartners.beacon(API,pa.getAttribute('data-p'),{context:'home',category:pa.getAttribute('data-cat')});
+});
+document.getElementById('tiles9').addEventListener('click',function(ev){
+  var b=ev.target.closest('[data-tile]'); if(!b)return;
+  var t=TILES.filter(function(x){return x.k===b.getAttribute('data-tile');})[0];
+  document.querySelectorAll('.cat.on,.allcats button.on').forEach(function(x){x.classList.remove('on');});
+  var on=activeTile!==t.k&&!t.all;
+  activeTile=on?t.k:''; activeTypes=on&&t.t?t.t:null; activeVip=!!(on&&t.vip); activeName=on?tr(t.n):''; SHOW_ALL=!!t.all;
+  drawTiles(); render(); document.getElementById('evenman').scrollIntoView();
+});
+document.getElementById('viewAll').addEventListener('click',function(){SHOW_ALL=true;render();});
+/* "View all events" (Jeffery 8 Dec): every upcoming event, filters cleared */
+document.getElementById('allEvBtn').addEventListener('click',function(){
+  SHOW_ALL=true; activeTile=''; activeTypes=null; activeVip=false; activeName=''; document.getElementById('q').value='';
+  document.querySelectorAll('.cat.on,.allcats button.on').forEach(function(x){x.classList.remove('on');});
+  drawTiles(); render(); document.getElementById('evenman').scrollIntoView();
+});
+/* banner: the first photo loads with the page; the other three only after it has loaded, then a soft rotation
+   (none for "reduce motion", paused when the tab is hidden) */
+window.addEventListener('load',function(){
+  var box=document.getElementById('slides'); if(!box)return;
+  var im=box.querySelectorAll('img'); im.forEach(function(x){var d=x.getAttribute('data-src');if(d){x.src=d;x.removeAttribute('data-src');}});
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var i=0; setInterval(function(){ if(document.hidden)return; im[i].classList.remove('on'); i=(i+1)%im.length; im[i].classList.add('on'); },5000);
+});
+
 /* categories */
 var cats=document.getElementById('cats');
 function drawCats(){cats.innerHTML=GROUPS.map(function(g){return '<button class="cat" data-g="'+g.k+'"><i>'+g.e+'</i>'+tr(g.n)+'</button>';}).join('');}
@@ -746,6 +1068,7 @@ cats.addEventListener('click',function(ev){
   var g=GROUPS.filter(function(x){return x.k===b.dataset.g;})[0];
   var on=!b.classList.contains('on');
   document.querySelectorAll('.cat.on,.allcats button.on').forEach(function(x){x.classList.remove('on');});
+  activeTile='';activeVip=false;drawTiles();
   if(on){b.classList.add('on');activeTypes=g.t;activeName=tr(g.n);}else{activeTypes=null;activeName='';}
   render(); document.getElementById('evenman').scrollIntoView();
 });
@@ -757,6 +1080,7 @@ allc.addEventListener('click',function(ev){
   var b=ev.target.closest('button');if(!b)return;
   var on=!b.classList.contains('on');
   document.querySelectorAll('.cat.on,.allcats button.on').forEach(function(x){x.classList.remove('on');});
+  activeTile='';activeVip=false;drawTiles();
   if(on){b.classList.add('on');activeTypes=[b.dataset.t];activeName=b.textContent;}else{activeTypes=null;activeName='';}
   render(); document.getElementById('evenman').scrollIntoView();
 });
@@ -765,10 +1089,11 @@ document.getElementById('q').addEventListener('input',render);
 document.getElementById('langBar').addEventListener('click',function(ev){
   var a=ev.target.closest('a[data-l]'); if(!a) return;
   LANG=a.getAttribute('data-l'); try{localStorage.setItem('tl_lang',LANG);}catch(e){}
-  activeTypes=null; activeName='';
-  applyLang(); drawCats(); drawAll(); if(all.length||upcoming.length) render(); renderMine();
+  activeTypes=null; activeName=''; activeTile=''; activeVip=false;
+  applyLang(); setHero(); drawCountry(); drawCities(); drawTiles(); drawCats(); drawAll(); if(all.length||upcoming.length) render(); renderMine();
 });
 applyLang();
+setHero(); drawCountry(); drawTiles(); loadPartners();
 load();
 })();
 </script>

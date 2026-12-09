@@ -10,7 +10,7 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -19,7 +19,7 @@
   --dark:#0A0E1A;--text:#1A2A4A;--text-light:#5A6B8A;--text-muted:#8A95AA;
   --border:#E2E8F0;
   --body:'Plus Jakarta Sans',system-ui,sans-serif;
-  --display:'DM Serif Display',Georgia,serif;
+  --display:'Plus Jakarta Sans',system-ui,sans-serif;  /* Dec 2026: one modern font throughout */
   --mono:'JetBrains Mono',monospace;
   --radius:14px;
 }
@@ -30,7 +30,7 @@ button,input{font-family:var(--body)}
 .flag-stripe{height:4px;background:linear-gradient(90deg,var(--blue) 50%,var(--red) 50%)}
 .topbar{background:var(--white);border-bottom:1px solid var(--border);
   padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-.brand{font-family:var(--display);font-size:1rem;color:var(--dark)}
+.brand{font-family:var(--display);font-size:1rem;color:var(--dark);font-weight:800;letter-spacing:-.01em}
 .brand em{color:var(--red);font-style:italic}
 .langs{display:flex;gap:4px}
 .langs button{border:1px solid var(--border);background:var(--white);color:var(--text-light);
@@ -248,13 +248,15 @@ function formatDate(d) {
 }
 
 var events = [], chosen = null, fresh = null, pin = '';
+/* Dec 2026 (Tikè Lakay USA): an event outside Haiti is priced in USD, to the cent */
+function evCur(e) { return e && (e.currency === 'USD' || (e.country && e.country !== 'HT')) ? 'USD' : 'HTG'; }
 
 function renderList() {
   var box = document.getElementById('list');
   if (!events.length) { box.innerHTML = '<div class="empty">' + t('none') + '</div>'; return; }
   box.innerHTML = events.map(function(e, i) {
     var prices = (e.tickets || []).map(function(tk) {
-      return tk.price === 0 ? 'GRATIS' : 'HTG ' + tk.price;
+      return tk.price === 0 ? 'GRATIS' : evCur(e) + ' ' + tk.price;
     }).join(' · ');
     return '<button class="ev" onclick="pick(' + i + ')">' +
       '<span><span class="t">' + esc(e.title) + '</span>' +
@@ -330,12 +332,12 @@ function renderTickets() {
     var isFree = Number(tk.price) === 0;
     return '<div class="tk' + (isFree ? ' isfree' : '') + '" id="tk' + i + '">' +
       '<div class="n">' + esc(tk.name) + '</div>' +
-      '<div class="was">' + t('was') + ': ' + (isFree ? 'GRATIS' : 'HTG ' + esc(tk.price)) +
+      '<div class="was">' + t('was') + ': ' + (isFree ? 'GRATIS' : evCur(fresh) + ' ' + esc(tk.price)) +
         ' &middot; ' + esc(tk.sold || 0) + ' ' + t('sold') + '</div>' +
       '<div class="row">' +
-        '<input type="number" min="0" step="1" id="p' + i + '" value="' + esc(tk.price) +
+        '<input type="number" min="0" step="' + (evCur(fresh) === 'USD' ? '0.01' : '1') + '" id="p' + i + '" value="' + esc(tk.price) +
           '" oninput="markFree(' + i + ')">' +
-        '<span class="htg">' + t('htg') + '</span>' +
+        '<span class="htg">' + evCur(fresh) + '</span>' +
         '<button class="freebtn" onclick="makeFree(' + i + ')">' + t('makeFree') + '</button>' +
       '</div>' +
       '<div class="freetag">' + t('isFree') + '</div>' +
@@ -365,7 +367,7 @@ function save() {
        the sold count, which is what tells the page how many places are left. */
     var copy = {};
     Object.keys(tk).forEach(function(k) { copy[k] = tk[k]; });
-    copy.price = Math.round(n);
+    copy.price = evCur(fresh) === 'USD' ? Math.round(n * 100) / 100 : Math.round(n);   /* USD keeps its cents */
     if (copy.price === 0) anyFree = true;
     out.push(copy);
   });
@@ -398,7 +400,7 @@ function save() {
       document.getElementById('doneBig').textContent =
         (free === saved.length && saved.length) ? t('doneFree') : t('doneBig');
       document.getElementById('doneSub').textContent = saved.map(function(x) {
-        return x.name + ': ' + (Number(x.price) === 0 ? 'GRATIS' : 'HTG ' + x.price);
+        return x.name + ': ' + (Number(x.price) === 0 ? 'GRATIS' : evCur(fresh) + ' ' + x.price);
       }).join(' · ') + ' — ' + t('doneSub');
       var link = document.getElementById('doneLink');
       link.href = 'event.html?id=' + encodeURIComponent(fresh._id);

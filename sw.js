@@ -4,7 +4,7 @@
  * Pictures, icons, scripts of this site: the saved copy first, refreshed behind.
  * ⛔ Never anything from another site: the API (tickets, payments, the QR) is
  * always asked live - a cached "valid" at the door would be a lie. */
-const CACHE = 'tl-app-v3';
+const CACHE = 'tl-app-v4';   /* Dec 2026: new homepage + USA */
 const SHELL = ['./', 'index.html', 'my-tickets.html', 'check.html', 'manifest.webmanifest',
   'assets/icon-192.png', 'assets/tike-lakay-logo.png', 'event-types.js', 'js/pwa.js'];
 self.addEventListener('install', (e) => {

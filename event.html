@@ -17,7 +17,7 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -29,7 +29,7 @@
   --dark:#0A0E1A;--text:#1A2A4A;--text-light:#5A6B8A;--text-muted:#8A95AA;
   --border:#E2E8F0;--border-light:#F0F3F7;
   --body:'Plus Jakarta Sans',system-ui,sans-serif;
-  --display:'DM Serif Display',Georgia,serif;
+  --display:'Plus Jakarta Sans',system-ui,sans-serif;  /* Dec 2026: one modern font throughout */
   --shadow-sm:0 1px 3px rgba(10,14,26,.06);
   --shadow-md:0 4px 16px rgba(10,14,26,.08);
   --shadow-lg:0 12px 40px rgba(10,14,26,.12);
@@ -53,7 +53,7 @@ img{max-width:100%;display:block}
 }
 .header-left{display:flex;align-items:center;gap:10px}
 .header-left img{height:30px;border-radius:5px}
-.header-left span{font-family:var(--display);font-size:1rem;color:var(--dark)}
+.header-left span{font-family:var(--display);font-size:1rem;color:var(--dark);font-weight:800;letter-spacing:-.01em}
 .header-left span em{color:var(--red);font-style:italic}
 .header-back{
   display:flex;align-items:center;gap:6px;
@@ -112,7 +112,7 @@ img{max-width:100%;display:block}
 .hero-title{
   font-family:var(--display);font-size:clamp(1.5rem,5vw,2.2rem);
   line-height:1.15;margin-bottom:8px;text-shadow:0 2px 12px rgba(0,0,0,.4);
-}
+font-weight:800;letter-spacing:-.01em}
 .hero-date-loc{
   display:flex;flex-direction:column;gap:4px;font-size:.82rem;
   color:rgba(255,255,255,.8);
@@ -138,7 +138,7 @@ img{max-width:100%;display:block}
 .card-title{
   font-family:var(--display);font-size:1.15rem;color:var(--dark);
   margin-bottom:14px;display:flex;align-items:center;gap:8px;
-}
+font-weight:800;letter-spacing:-.01em}
 .card-title .icon{font-size:1.15rem}
 
 /* EVENT INFO */
@@ -565,6 +565,9 @@ img{max-width:100%;display:block}
 </div>
 
 <!-- SPONSORS (29 Oct 2026) - shown exactly as the organiser uploaded them -->
+<!-- PARTNERS (Tikè Lakay USA): affiliate links managed by Jennifer (js/partners.js), events outside Haiti -->
+<div class="card reveal reveal-d3" id="partnersCard" style="display:none"></div>
+
 <div class="card reveal reveal-d3" id="sponsorsCard" style="display:none">
   <div class="card-title"><span class="icon">🤝</span> <span id="sponsorsTitle">Sponsò</span></div>
   <div id="sponsorsRow" style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center"></div>
@@ -849,7 +852,7 @@ var translations = {
     emailWhyTicket: 'Si w mete imèl ou, n ap voye tikè a ba ou tou.',
     findTicketLater: '📌 Apre ou peye, ou ka toujou jwenn tikè ou sou tikelakay.com/my-tickets.html ak nimewo telefòn ou.',
     finalSale: '☑️ Mwen konprann tout acha tikè se VANT FINAL, san ranbousman, sof si evènman an anile.', finalNeed: 'Tanpri tcheke bwat \"vant final\" la anvan ou peye.', askCode: 'Kòd Ajan ou (egz: KB-ABC12):', badCode: 'Kòd sa a pa valab oswa pa aktif.', myLink: '🔗 Lyen pa ou pou evènman sa a (kopye l, pataje l):',
-    creditCard: 'Kat Kredi',
+    creditCard: 'Kat Kredi', inclFees: 'frè yo enkli', intlSoon: 'Lavant tikè pou evènman sa a ap louvri byento.',
     freeTitle: 'Enskripsyon Gratis',
     freeConfirm: 'Konfime Enskripsyon Mwen',
     needNamePhone: 'Mete non ou ak nimewo telefòn ou',
@@ -917,7 +920,7 @@ var translations = {
     emailWhyTicket: 'Si vous mettez votre email, nous vous enverrons aussi le billet.',
     findTicketLater: '📌 Après le paiement, retrouvez votre billet à tout moment sur tikelakay.com/my-tickets.html avec votre numéro de téléphone.',
     finalSale: '☑️ Je comprends que tout achat de billet est une VENTE FINALE, sans remboursement, sauf si l’événement est annulé.', finalNeed: 'Veuillez cocher la case « vente finale » avant de payer.', askCode: 'Votre code Ajan (ex : KB-ABC12) :', badCode: 'Ce code n’est pas valide ou pas actif.', myLink: '🔗 Votre lien pour cet événement (copiez-le, partagez-le) :',
-    creditCard: 'Carte de Crédit',
+    creditCard: 'Carte de Crédit', inclFees: 'frais inclus', intlSoon: 'La vente des billets pour cet événement ouvre bientôt.',
     freeTitle: 'Inscription Gratuite',
     freeConfirm: 'Confirmer mon inscription',
     needNamePhone: 'Entrez votre nom et votre numéro de téléphone',
@@ -985,7 +988,7 @@ var translations = {
     emailWhyTicket: 'If you add your email, we will send you the ticket there too.',
     findTicketLater: '📌 After paying, you can always find your ticket at tikelakay.com/my-tickets.html with your phone number.',
     finalSale: '☑️ I understand every ticket purchase is a FINAL SALE, with no refund, unless the event is cancelled.', finalNeed: 'Please tick the \"final sale\" box before paying.', askCode: 'Your Ajan code (e.g. KB-ABC12):', badCode: 'This code is not valid or not active.', myLink: '🔗 Your own link for this event (copy it, share it):',
-    creditCard: 'Credit Card',
+    creditCard: 'Credit Card', inclFees: 'incl. fees', intlSoon: 'Ticket sales for this event open soon.',
     freeTitle: 'Free Registration',
     freeConfirm: 'Confirm my registration',
     needNamePhone: 'Enter your name and phone number',
@@ -1053,7 +1056,7 @@ var translations = {
     emailWhyTicket: 'Se puser o seu email, enviamos o bilhete para lá também.',
     findTicketLater: '📌 Depois de pagar, você sempre encontra o seu ingresso em tikelakay.com/my-tickets.html com o seu número de telefone.',
     finalSale: '☑️ Entendo que toda compra de ingresso é VENDA FINAL, sem reembolso, salvo se o evento for cancelado.', finalNeed: 'Marque a caixa \"venda final\" antes de pagar.', askCode: 'Seu código Ajan (ex.: KB-ABC12):', badCode: 'Este código não é válido ou não está ativo.', myLink: '🔗 Seu link para este evento (copie e compartilhe):',
-    creditCard: 'Cartão de crédito',
+    creditCard: 'Cartão de crédito', inclFees: 'taxas incluídas', intlSoon: 'A venda de ingressos para este evento abre em breve.',
     freeTitle: 'Inscrição Gratuita',
     freeConfirm: 'Confirmar minha inscrição',
     needNamePhone: 'Digite seu nome e seu número de telefone',
@@ -1121,7 +1124,7 @@ var translations = {
     emailWhyTicket: 'Si pones tu correo, también te enviaremos el boleto.',
     findTicketLater: '📌 Después de pagar, siempre puedes encontrar tu boleto en tikelakay.com/my-tickets.html con tu número de teléfono.',
     finalSale: '☑️ Entiendo que toda compra de boleto es VENTA FINAL, sin reembolso, salvo si el evento se cancela.', finalNeed: 'Marque la casilla \"venta final\" antes de pagar.', askCode: 'Su código Ajan (ej.: KB-ABC12):', badCode: 'Este código no es válido o no está activo.', myLink: '🔗 Su enlace para este evento (cópielo y compártalo):',
-    creditCard: 'Tarjeta de Crédito',
+    creditCard: 'Tarjeta de Crédito', inclFees: 'cargos incluidos', intlSoon: 'La venta de boletos para este evento abre pronto.',
     freeTitle: 'Inscripción Gratuita',
     freeConfirm: 'Confirmar mi inscripción',
     needNamePhone: 'Escribe tu nombre y tu número de teléfono',
@@ -1217,6 +1220,9 @@ function formatDate(dateStr) {
   if (!dateStr) return '';
   var d = new Date(dateStr + 'T00:00:00');
   if (isNaN(d.getTime())) return '';
+  /* Dec 2026: an event in the USA, read in English, uses the US date order */
+  if (currentLang === 'en' && typeof event !== 'undefined' && event && event.country === 'US')
+    return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
   var days = dayNames[currentLang] || dayNames.ht;
   var months = monthNames[currentLang] || monthNames.ht;
   return days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
@@ -1240,8 +1246,18 @@ function formatTime(t) {
   return h + ':' + m + ' ' + ampm;
 }
 
+/* Dec 2026 (Tikè Lakay USA): an event outside Haiti is priced and paid in USD (2 decimals), card only */
+function isUSD() { return !!(typeof event !== 'undefined' && event && (event.currency === 'USD' || (event.country && event.country !== 'HT'))); }
+function CUR() { return isUSD() ? '$' : 'HTG'; }
+/* Dec 2026: "$45.00" in the USA (Jeffery: "$ symbol"), "HTG 1,500" in Haiti */
+function PRICE(n) { return isUSD() ? '$' + formatPrice(n) : 'HTG ' + formatPrice(n); }
+/* USD events: the advertised ticket price INCLUDES the 7.5% buyer fee (US FTC fee rule for live-event tickets).
+   Same rounding as the server and the checkout, so what is shown is what is charged. */
+function c2(n) { return Math.round(n * 100) / 100; }
+function ALLIN(n) { return isUSD() ? c2(c2(n) + c2(n * 0.075)) : n; }
 function formatPrice(p) {
-  return p.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+  var s = isUSD() ? (Math.round(Number(p) * 100) / 100).toFixed(2) : p.toString();
+  return s.replace(/\B(?=(\d{3})+(?!\d))/g, ',');
 }
 
 /* ═══ TICKET STATE ═══ */
@@ -1396,6 +1412,9 @@ function renderPage() {
     var kd = document.querySelector('#koutyeBanner [data-i18n="koutyeDesc"]');
     if (kd) kd.textContent = t(event.training30 ? 'koutyeDesc30' : 'koutyeDesc');
   }
+
+  /* Partners (hotels, rides...) for events outside Haiti - links managed by Jennifer */
+  try { if (window.TLPartners) TLPartners.render(document.getElementById('partnersCard'), { event: event, context: 'event', lang: currentLang, api: API_URL }); } catch (e) {}
 
   /* Similar Events */
   renderSimilar();
@@ -1675,7 +1694,7 @@ function renderTickets() {
     if (tk.price === 0) {
       html += '<div class="ticket-price free">GRATIS</div>';
     } else {
-      html += '<div class="ticket-price"><span class="currency">HTG</span> ' + formatPrice(tk.price) + '</div>';
+      html += '<div class="ticket-price"><span class="currency">' + CUR() + '</span>' + (isUSD() ? '' : ' ') + formatPrice(ALLIN(tk.price)) + (isUSD() && tk.price > 0 ? '<small style="display:block;font-size:.66rem;font-weight:700;color:var(--text-muted)">' + (t('inclFees') || 'incl. fees') + '</small>' : '') + '</div>';
     }
     html += '</div>';
     /* 🚨 4 Oct, event day: tk.desc is optional and this printed the literal
@@ -1731,7 +1750,8 @@ function updateOrderBar() {
   if (totalQty > 0) {
     bar.classList.add('visible');
     document.getElementById('orderCount').textContent = totalQty + ' ' + t('ticketSuffix');
-    document.getElementById('orderTotal').textContent = formatPrice(totalPrice);
+    document.getElementById('orderTotal').textContent = formatPrice(ALLIN(totalPrice));
+    try { document.querySelector('.order-total .currency').textContent = CUR(); } catch (e) {}
   } else {
     bar.classList.remove('visible');
   }
@@ -1894,8 +1914,8 @@ function showPaymentModal(ticket, total) {
   /* 🔑 MUST MATCH THE SERVER. haitibiznis-backend/routes/payments.js charges
      PLATFORM_FEE_PCT and adds it on top; if this number drifts from that one
      the buyer is quoted one figure and charged another. */
-  var fee = Math.round(total * 0.075);
-  var grandTotal = total + fee;
+  var fee = isUSD() ? Math.round(total * 0.075 * 100) / 100 : Math.round(total * 0.075);
+  var grandTotal = isUSD() ? Math.round((total + fee) * 100) / 100 : total + fee;
   var modal = document.createElement('div');
   modal.id = 'paymentModal';
   modal.style.cssText = 'position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px';
@@ -1903,10 +1923,10 @@ function showPaymentModal(ticket, total) {
     '<button onclick="this.closest(\'#paymentModal\').remove()" style="position:absolute;top:12px;right:12px;font-size:1.2rem;background:none;border:none;cursor:pointer">✕</button>' +
     '<h3 style="font-family:var(--display);margin-bottom:16px">💳 ' + (t('choosePayment') || 'Chwazi Metòd Peman') + '</h3>' +
     '<div style="background:var(--off-white);border-radius:10px;padding:12px;margin-bottom:16px">' +
-    '<div style="display:flex;justify-content:space-between;font-size:.9rem"><span>' + ticket.qty + 'x ' + ticket.name + '</span><span>HTG ' + formatPrice(total) + '</span></div>' +
-    '<div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--text-muted);margin-top:4px"><span>' + (t('platformFee') || 'Frè platfòm (7.5%)') + '</span><span>HTG ' + formatPrice(fee) + '</span></div>' +
+    '<div style="display:flex;justify-content:space-between;font-size:.9rem"><span>' + ticket.qty + 'x ' + ticket.name + '</span><span>' + PRICE(total) + '</span></div>' +
+    '<div style="display:flex;justify-content:space-between;font-size:.8rem;color:var(--text-muted);margin-top:4px"><span>' + (t('platformFee') || 'Frè platfòm (7.5%)') + '</span><span>' + PRICE(fee) + '</span></div>' +
     '<hr style="border:none;border-top:1px solid var(--border);margin:8px 0">' +
-    '<div style="display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span>HTG ' + formatPrice(grandTotal) + '</span></div></div>' +
+    '<div style="display:flex;justify-content:space-between;font-weight:700"><span>Total</span><span>' + PRICE(grandTotal) + '</span></div></div>' +
     '<div style="margin-bottom:12px"><input id="buyerName" placeholder="' + (t('yourName') || 'Non ou') + '" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;font-family:var(--body)">' +
     '<input id="buyerPhone" placeholder="' + (t('yourPhone') || 'Nimewo telefòn') + '" type="tel" style="width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;margin-bottom:8px;font-family:var(--body)">' +
     /* OPTIONAL, and it says so. The server can now email a ticket, but this
@@ -1929,7 +1949,20 @@ function showPaymentModal(ticket, total) {
     '<button onclick="processPayment(\'card\')" style="padding:12px;border-radius:10px;font-weight:700;font-size:.95rem;border:none;background:#1a2a4a;color:#fff;cursor:pointer;font-family:var(--body)">💳 ' + (t('creditCard') || 'Kat Kredi') + '</button>' +
     '</div><div id="payError" style="color:#D21034;font-size:.85rem;margin-top:8px;display:none"></div></div>';
   document.body.appendChild(modal);
-  window._selectedTicket = ticket;
+  window._selectedTicket = ticket;  intlButtons();
+}
+
+/* events outside Haiti: card only, and nothing to pay while international sales are closed (server refuses anyway) */
+function intlButtons() {
+  if (!isUSD()) return;
+  var pmb = document.getElementById('payMethodBtns');
+  if (!pmb || document.getElementById('freeConfirmBtn')) return;
+  if (event.salesOpen === false) {
+    pmb.innerHTML = '<div style="padding:12px;border-radius:10px;background:#FFF4E5;border:1.5px solid #F3B36B;font-weight:700;font-size:.9rem;line-height:1.45">🌎 ' +
+      (t('intlSoon') || 'Lavant tikè pou evènman sa a ap louvri byento.') + '</div>';
+  } else {
+    Array.prototype.forEach.call(pmb.querySelectorAll('button'), function (b) { if (!/'card'/.test(b.getAttribute('onclick') || '')) b.remove(); });
+  }
 }
 
 function processPayment(method, freeTicket) {
@@ -2055,7 +2088,8 @@ function renderSimilar() {
       if (!list.length) return;
       box.innerHTML = list.map(function (ev) {
         var ps = (ev.tickets || []).map(function (x) { return Number(x.price) || 0; }).filter(function (p) { return p > 0; });
-        var priceText = ps.length ? '<span class="sim-price">HTG ' + formatPrice(Math.min.apply(null, ps)) + '</span>' : '<span class="sim-price free">GRATIS</span>';
+        var evUsd = ev.currency === 'USD' || (ev.country && ev.country !== 'HT'), mn = Math.min.apply(null, ps);
+        var priceText = ps.length ? '<span class="sim-price">' + (evUsd ? '$' + (Math.round((Math.round(mn*100)/100 + Math.round(mn*0.075*100)/100)*100)/100).toFixed(2) : 'HTG ' + String(mn).replace(/\B(?=(\d{3})+(?!\d))/g, ',')) + '</span>' : '<span class="sim-price free">GRATIS</span>';
         var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(ev.date || '');
         var grad = /^linear-gradient\([#(),.%\s\w-]+\)$/.test(ev.gradient || '') ? ev.gradient : 'linear-gradient(135deg,#00209F,#D21034)';
         return '<a href="event.html?id=' + encodeURIComponent(ev._id) + '" class="sim-card">' +
@@ -2089,5 +2123,6 @@ if (needsAsyncLoad) {
 </script>
 <script src="js/msw-return.js?v=1" defer></script>
 <script src="js/pwa.js" defer></script>
+<script src="js/partners.js?v=2"></script>
 </body>
 </html>

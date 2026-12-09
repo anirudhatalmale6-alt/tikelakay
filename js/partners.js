@@ -44,9 +44,25 @@
       .catch(function () { delete inflight[k]; return []; });
     return inflight[k];
   }
-  function linkFor(p, where) {
+  /* Dec 2026 (Jeffery's test): Expedia's approved link is ONE fixed page (Miami Beach hotels) - every "Book a hotel"
+     went there whatever the event city. Partners we know how to search now open a search for the event's city + date:
+     the right place, and fast (no app-redirect page). Jennifer's city links still win when she has set one. */
+  var CTRY = { US: 'United States', CA: 'Canada', FR: 'France', DO: 'Dominican Republic', HT: 'Haiti', BS: 'Bahamas', TC: 'Turks and Caicos', PA: 'Panama', BR: 'Brazil', CL: 'Chile' };
+  function day(d, add) { var x = new Date(d); if (isNaN(x)) return ''; x.setDate(x.getDate() + (add || 0)); function z(n) { return (n < 10 ? '0' : '') + n; } return x.getFullYear() + '-' + z(x.getMonth() + 1) + '-' + z(x.getDate()); }  /* the event's day where the visitor is (an evening event stays on its day) */
+  var DEEP = {
+    expedia: function (city, country, date) {
+      city = String(city || '').trim();
+      if (!city) return 'https://www.expedia.com/Hotels';
+      var q = 'destination=' + encodeURIComponent(city + (CTRY[country] ? ', ' + CTRY[country] : ''));
+      var d0 = date ? day(date, 0) : '';
+      if (d0 && d0 >= day(Date.now(), 0)) q += '&startDate=' + d0 + '&endDate=' + day(date, 1);
+      return 'https://www.expedia.com/Hotel-Search?' + q + '&adults=2&rooms=1';
+    }
+  };
+  function linkFor(p, where, country, date) {
     var loc = norm(where), keys = Object.keys(p.cities || {});
     for (var i = 0; i < keys.length; i++) if (keys[i] && loc.indexOf(norm(keys[i])) !== -1 && p.cities[keys[i]]) return p.cities[keys[i]];
+    if (DEEP[p.key]) return DEEP[p.key](where, country, date);
     return p.url;
   }
   /* active partners for one homepage category (the tile shows only when this is not empty) */
@@ -58,8 +74,8 @@
       else fetch(api + '/api/partners/click', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: body, keepalive: true });
     } catch (e) { /* the click itself is never blocked */ }
   }
-  function rowHtml(p, cat, t, where) {
-    return '<a class="tl-partner" data-partner="' + esc(p.key) + '" data-cat="' + esc(cat) + '" href="' + esc(linkFor(p, where)) + '" target="_blank" rel="sponsored noopener" ' +
+  function rowHtml(p, cat, t, ev) {
+    return '<a class="tl-partner" data-partner="' + esc(p.key) + '" data-cat="' + esc(cat) + '" href="' + esc(linkFor(p, ev.city || '', ev.country, ev.date)) + '" target="_blank" rel="sponsored noopener" ' +
       'style="display:flex;align-items:center;gap:12px;border:1.5px solid #E2E8F0;border-radius:14px;padding:12px;margin-top:10px;text-decoration:none;color:inherit;background:#fff">' +
       '<span style="flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.35rem;background:#F1F5FF">' + esc(p.icon) + '</span>' +
       '<span style="flex:1;min-width:0"><b style="display:block;font-size:.95rem;color:#0A0E1A">' + esc(t[cat] || p.name) + '</b><small style="color:#5A6B8A;font-size:.8rem">' + esc(p.name) + '</small></span>' +
@@ -74,7 +90,7 @@
     load(opts.api, ev.country).then(function (list) {
       var t = L[opts.lang] || L.en, rows = [], seen = {};
       EVENT_CATS.forEach(function (cat) {
-        forCategory(list, cat).forEach(function (p) { if (!seen[p.key]) { seen[p.key] = 1; rows.push(rowHtml(p, cat, t, (ev.city || '') + ' ' + (ev.location || ''))); } });
+        forCategory(list, cat).forEach(function (p) { if (!seen[p.key]) { seen[p.key] = 1; rows.push(rowHtml(p, cat, t, ev)); } });
       });
       if (!rows.length) return;
       el.innerHTML = '<div class="card-title" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:800;font-size:1.1rem;color:#0A0E1A;margin-bottom:10px;display:flex;align-items:center;gap:8px">' +

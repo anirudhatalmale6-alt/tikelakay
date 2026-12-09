@@ -364,7 +364,7 @@ footer small{font-size:.75rem;color:#7F8BB0}
 </nav>
 
 <script src="event-types.js"></script>
-<script src="js/partners.js?v=3"></script>
+<script src="js/partners.js?v=4"></script>
 <script>
 /* ═══ LANGUAGES (27 Oct 2026) ═══════════════════════════════════════════════
    Kreyòl is written in the page. Each other language is looked up by the
@@ -1033,7 +1033,7 @@ function drawTiles(){
     var title=cs.slice(0,2).map(function(c){return tr(SHORT[c]);}).join(' & ');
     var img=null; cs.forEach(function(c){ if(!img&&IMG[c]&&!usedImg[IMG[c]]){img=IMG[c];} }); if(img)usedImg[img]=1;
     var g=GR[(k++)%GR.length];
-    cards.push('<a class="pc" data-p="'+esc(pt.key)+'" data-cat="'+cs[0]+'" href="'+esc(TLPartners.linkFor(pt,CITY))+'" target="_blank" rel="sponsored noopener"><div class="ph"'+(img?'':' style="background:linear-gradient(135deg,'+g+')"')+'>'
+    cards.push('<a class="pc" data-p="'+esc(pt.key)+'" data-cat="'+cs[0]+'" href="'+esc(TLPartners.linkFor(pt,CITY,COUNTRY==='ALL'?'':COUNTRY))+'" target="_blank" rel="sponsored noopener"><div class="ph"'+(img?'':' style="background:linear-gradient(135deg,'+g+')"')+'>'
       +(img?'<img src="assets/home/'+img+'.webp" alt="" loading="lazy" width="640" height="400">':(IC[PICON[cs[0]]||cs[0]]||IC.travel))+'</div>'
       +'<div class="bd"><b>'+esc(title)+'</b><small>'+esc(tr('Sou'))+' '+esc(pt.name)+' ↗</small></div></a>');
   });

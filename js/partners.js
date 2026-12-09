@@ -39,7 +39,7 @@
     var k = country || '*';
     if (cache[k]) return Promise.resolve(cache[k]);
     if (inflight[k]) return inflight[k];
-    inflight[k] = fetch(api + '/api/partners' + (country ? '?country=' + encodeURIComponent(country) : ''))
+    inflight[k] = fetch(api + '/api/partners?site=tikelakay' + (country ? '&country=' + encodeURIComponent(country) : ''))
       .then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) { cache[k] = (d && d.partners) || []; return cache[k]; })
       .catch(function () { delete inflight[k]; return []; });
     return inflight[k];

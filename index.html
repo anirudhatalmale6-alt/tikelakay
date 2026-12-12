@@ -77,7 +77,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .adv span{display:block;margin-top:3px;font-size:.78rem;color:var(--light);line-height:1.4}
 .ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .btn{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 10px;border-radius:12px;font-weight:800;font-size:.9rem;white-space:nowrap;border:0;cursor:pointer;text-align:center;line-height:1.15}
-.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:var(--red-d)}
+.btn.red{background:var(--red);color:#fff}
+.btn.tp{grid-column:1/-1;gap:8px;background:linear-gradient(135deg,#0B1F5C,#00209F);color:#fff;border:1.5px solid #C9A96E}.btn.tp .tpn{color:#E8D3A2;font-weight:700}.btn.red:hover{background:var(--red-d)}
 .btn.ghost{border:1.5px solid rgba(255,255,255,.8);color:#fff;background:transparent}
 .btn.navy{background:var(--navy);color:#fff}
 .btn.full{width:100%}
@@ -242,7 +243,9 @@ footer small{font-size:.75rem;color:#7F8BB0}
       <h1 id="heroH">Mond Evènman ak Eksperyans Ou</h1>
       <p class="tagline">Dekouvri. Aprann. Konekte. Viv eksperyans lan.</p>
       <p class="born">Fèt ann Ayiti. N ap konekte kominote atravè lemond.</p>
-      <div class="ctas"><a class="btn red" href="#evenman">ACHTE TIKÈ</a><a class="btn ghost" href="create-event.html">KREYE EVÈNMAN GRATIS</a></div>
+      <div class="ctas"><a class="btn red" href="#evenman">ACHTE TIKÈ</a><a class="btn ghost" href="create-event.html">KREYE EVÈNMAN GRATIS</a>
+        <!-- Jeffery 12 Dec: TouPaTou.global = the official travel & luxury gateway of Tikè Lakay -->
+        <a class="btn tp" href="https://toupatou.global/?from=tikelakay"><span>✈️</span><span>VWAYAJ & LIKS</span><span class="tpn">· TouPaTou ↗</span></a></div>
     </div>
   </section>
 
@@ -364,7 +367,7 @@ footer small{font-size:.75rem;color:#7F8BB0}
 </nav>
 
 <script src="event-types.js"></script>
-<script src="js/partners.js?v=4"></script>
+<script src="js/partners.js?v=5"></script>
 <script>
 /* ═══ LANGUAGES (27 Oct 2026) ═══════════════════════════════════════════════
    Kreyòl is written in the page. Each other language is looked up by the
@@ -411,6 +414,11 @@ if (!LANG) {
 }
 if (['ht','fr','en','es','pt'].indexOf(LANG) === -1) LANG = 'ht';
 var TR = {
+ 'VWAYAJ & LIKS':{fr:'VOYAGE & LUXE',en:'TRAVEL & LUXURY',es:'VIAJES Y LUJO',pt:'VIAGEM & LUXO'},
+ 'Vwayaj ak TouPaTou':{fr:'Voyage avec TouPaTou',en:'Travel with TouPaTou',es:'Viajes con TouPaTou',pt:'Viagem com TouPaTou'},
+ 'Liks ak TouPaTou':{fr:'Luxe avec TouPaTou',en:'Luxury with TouPaTou',es:'Lujo con TouPaTou',pt:'Luxo com TouPaTou'},
+ 'Vòl, otèl ak eksperyans':{fr:'Vols, hôtels et activités',en:'Flights, hotels & experiences',es:'Vuelos, hoteles y experiencias',pt:'Voos, hotéis e experiências'},
+ 'Jèt prive, yot ak vila':{fr:'Jets privés, yachts et villas',en:'Private jets, yachts & villas',es:'Jets privados, yates y villas',pt:'Jatos, iates e vilas'},
  'Akèy':{fr:'Accueil',en:'Home',es:'Inicio',pt:'Início'},
  'Evènman':{fr:'Événements',en:'Events',es:'Eventos',pt:'Eventos'},
  'Tikè Mwen':{fr:'Mes billets',en:'My tickets',es:'Mis boletos',pt:'Meus ingressos'},
@@ -1027,9 +1035,14 @@ function drawTiles(){
       cards.push('<a class="pc" href="'+e[0]+'"><div class="ph" style="background:linear-gradient(135deg,'+e[4]+')">'+IC[e[3]]+'</div><div class="bd"><b>'+esc(tr(e[1]))+'</b><small>'+esc(tr('Sou'))+' '+e[2]+' ↗</small></div></a>');
     });
   }
-  var nEco=cards.length;
+  /* Jeffery 12 Dec: international travel goes through TouPaTou (one place for all travel partners); only local
+     services (rides, dining, concerts, courses, shopping) stay as partner cards here */
+  cards.unshift(
+    '<a class="pc" href="https://toupatou.global/?from=tikelakay"><div class="ph" style="background:linear-gradient(135deg,#0B1F5C,#00209F);display:grid;place-items:center"><img src="https://toupatou.global/assets/toupatou-logo-v3.webp" alt="TouPaTou" loading="lazy" style="height:72%;width:auto"></div><div class="bd"><b>'+esc(tr('Vwayaj ak TouPaTou'))+'</b><small>'+esc(tr('Vòl, otèl ak eksperyans'))+' ↗</small></div></a>',
+    '<a class="pc" href="https://toupatou.global/?go=lux&from=tikelakay"><div class="ph" style="background:linear-gradient(135deg,#05070F,#0A1230);display:grid;place-items:center;color:#E8D3A2;font-size:2.4rem">◆</div><div class="bd"><b>'+esc(tr('Liks ak TouPaTou'))+'</b><small>'+esc(tr('Jèt prive, yot ak vila'))+' ↗</small></div></a>');
+  var nEco=cards.length, TRAVEL_VIA_TP={hotels:1,travel:1,experiences:1,car_rental:1};
   if(window.TLPartners)(PARTNERS||[]).forEach(function(pt){
-    var cs=(pt.categories||[]).filter(function(c){return SHORT[c];}); if(!cs.length)return;
+    var cs=(pt.categories||[]).filter(function(c){return SHORT[c]&&!TRAVEL_VIA_TP[c];}); if(!cs.length)return;
     var title=cs.slice(0,2).map(function(c){return tr(SHORT[c]);}).join(' & ');
     var img=null; cs.forEach(function(c){ if(!img&&IMG[c]&&!usedImg[IMG[c]]){img=IMG[c];} }); if(img)usedImg[img]=1;
     var g=GR[(k++)%GR.length];

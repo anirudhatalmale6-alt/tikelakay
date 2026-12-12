@@ -9,27 +9,27 @@
 (function () {
   'use strict';
   var L = {
-    ht: { tpT: 'Vwayaj & Liks ak TouPaTou', tpS: 'Vòl, otèl, eksperyans ak liks pou {c}, ak dat evènman an deja ranpli.', tpF: 'Vòl', tpH: 'Otèl', tpL: 'Liks', msw: 'Ou deja sou plas? Pou deplase ann Ayiti, sèvi ak MsouWout.',
+    ht: { tpS0: 'Vòl, otèl, eksperyans ak liks pou {c}.', tpT: 'Vwayaj & Liks ak TouPaTou', tpS: 'Vòl, otèl, eksperyans ak liks pou {c}, ak dat evènman an deja ranpli.', tpF: 'Vòl', tpH: 'Otèl', tpL: 'Liks', msw: 'Ou deja sou plas? Pou deplase ann Ayiti, sèvi ak MsouWout.',
           title: 'Planifye vwayaj ou', conf: 'Ou soti lwen? Men kèk bagay ki ka ede w.', open: 'Louvri',
           disc: 'Lyen afilye: ou rezève dirèkteman sou sit patnè a. Tikè Lakay ka touche yon komisyon, san okenn frè anplis pou ou.',
           hotels: 'Rezève yon otèl', travel: 'Vòl ak vwayaj', rides: 'Pran yon machin pou ale', dining: 'Rezève yon tab nan yon restoran',
           experiences: 'Aktivite ak vizit', entertainment: 'Konsè ak espò', training: 'Fòmasyon sou entènèt', shopping: 'Fè makèt', car_rental: 'Lwe yon machin' },
-    fr: { tpT: 'Voyage & Luxe avec TouPaTou', tpS: 'Vols, hôtels, activités et luxe pour {c}, avec les dates de l’événement déjà remplies.', tpF: 'Vols', tpH: 'Hôtels', tpL: 'Luxe', msw: 'Déjà sur place ? Pour vous déplacer en Haïti, utilisez MsouWout.',
+    fr: { tpS0: 'Vols, hôtels, activités et luxe pour {c}.', tpT: 'Voyage & Luxe avec TouPaTou', tpS: 'Vols, hôtels, activités et luxe pour {c}, avec les dates de l’événement déjà remplies.', tpF: 'Vols', tpH: 'Hôtels', tpL: 'Luxe', msw: 'Déjà sur place ? Pour vous déplacer en Haïti, utilisez MsouWout.',
           title: 'Planifiez votre voyage', conf: 'Vous venez de loin ? Voici de quoi vous aider.', open: 'Ouvrir',
           disc: 'Liens affiliés : vous réservez directement sur le site du partenaire. Tikè Lakay peut toucher une commission, sans frais supplémentaires pour vous.',
           hotels: 'Réserver un hôtel', travel: 'Vols et voyages', rides: 'Commander une course', dining: 'Réserver une table au restaurant',
           experiences: 'Activités et visites', entertainment: 'Concerts et sports', training: 'Formations en ligne', shopping: 'Shopping', car_rental: 'Louer une voiture' },
-    en: { tpT: 'Travel & Luxury with TouPaTou', tpS: 'Flights, hotels, experiences and luxury for {c}, with the event dates already filled in.', tpF: 'Flights', tpH: 'Hotels', tpL: 'Luxury', msw: 'Already there? To get around in Haiti, use MsouWout.',
+    en: { tpS0: 'Flights, hotels, experiences and luxury for {c}.', tpT: 'Travel & Luxury with TouPaTou', tpS: 'Flights, hotels, experiences and luxury for {c}, with the event dates already filled in.', tpF: 'Flights', tpH: 'Hotels', tpL: 'Luxury', msw: 'Already there? To get around in Haiti, use MsouWout.',
           title: 'Plan your trip', conf: 'Coming from out of town? Here is some help.', open: 'Open',
           disc: 'Affiliate links: you book directly on the partner’s site. Tikè Lakay may earn a commission, at no extra cost to you.',
           hotels: 'Book a hotel', travel: 'Flights & travel', rides: 'Get a ride', dining: 'Reserve a table',
           experiences: 'Tours & activities', entertainment: 'Concerts & sports', training: 'Online courses', shopping: 'Shopping', car_rental: 'Rent a car' },
-    es: { tpT: 'Viajes y Lujo con TouPaTou', tpS: 'Vuelos, hoteles, experiencias y lujo para {c}, con las fechas del evento ya puestas.', tpF: 'Vuelos', tpH: 'Hoteles', tpL: 'Lujo', msw: '¿Ya estás allí? Para moverte en Haití, usa MsouWout.',
+    es: { tpS0: 'Vuelos, hoteles, experiencias y lujo para {c}.', tpT: 'Viajes y Lujo con TouPaTou', tpS: 'Vuelos, hoteles, experiencias y lujo para {c}, con las fechas del evento ya puestas.', tpF: 'Vuelos', tpH: 'Hoteles', tpL: 'Lujo', msw: '¿Ya estás allí? Para moverte en Haití, usa MsouWout.',
           title: 'Planifica tu viaje', conf: '¿Vienes de lejos? Aquí tienes ayuda.', open: 'Abrir',
           disc: 'Enlaces de afiliado: reservas directamente en el sitio del socio. Tikè Lakay puede recibir una comisión, sin costo adicional para ti.',
           hotels: 'Reserva un hotel', travel: 'Vuelos y viajes', rides: 'Pide un viaje', dining: 'Reserva una mesa',
           experiences: 'Tours y actividades', entertainment: 'Conciertos y deportes', training: 'Cursos en línea', shopping: 'Compras', car_rental: 'Alquila un auto' },
-    pt: { tpT: 'Viagem & Luxo com TouPaTou', tpS: 'Voos, hotéis, experiências e luxo para {c}, com as datas do evento já preenchidas.', tpF: 'Voos', tpH: 'Hotéis', tpL: 'Luxo', msw: 'Já está lá? Para se deslocar no Haiti, use o MsouWout.',
+    pt: { tpS0: 'Voos, hotéis, experiências e luxo para {c}.', tpT: 'Viagem & Luxo com TouPaTou', tpS: 'Voos, hotéis, experiências e luxo para {c}, com as datas do evento já preenchidas.', tpF: 'Voos', tpH: 'Hotéis', tpL: 'Luxo', msw: 'Já está lá? Para se deslocar no Haiti, use o MsouWout.',
           title: 'Planeje sua viagem', conf: 'Vem de longe? Aqui vai uma ajuda.', open: 'Abrir',
           disc: 'Links de afiliado: você reserva diretamente no site do parceiro. O Tikè Lakay pode receber uma comissão, sem custo extra para você.',
           hotels: 'Reserve um hotel', travel: 'Voos e viagens', rides: 'Peça uma corrida', dining: 'Reserve uma mesa',
@@ -66,7 +66,7 @@
     function b(go, ic, label, bg, fg) { return '<a class="tl-tp" data-go="' + go + '" href="' + esc(tpLink(go, ev)) + '" style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:12px;text-decoration:none;font-weight:800;font-size:.86rem;background:' + bg + ';color:' + fg + '">' + '<span style="font-size:1.25rem">' + ic + '</span>' + esc(label) + '</a>'; }
     return '<div style="border-radius:16px;padding:14px;background:linear-gradient(135deg,#0B1F5C,#00209F);color:#fff">' +
       '<div style="display:flex;align-items:center;gap:10px"><img src="' + TP + 'assets/toupatou-logo-v3.webp" alt="TouPaTou" width="88" height="44" style="height:44px;width:auto"><b style="font-size:1.02rem;line-height:1.2">' + esc(t.tpT) + '</b></div>' +
-      '<div style="font-size:.84rem;opacity:.9;margin:8px 0 10px;line-height:1.4">' + esc(t.tpS.replace('{c}', city || '…')) + '</div>' +
+      '<div style="font-size:.84rem;opacity:.9;margin:8px 0 10px;line-height:1.4">' + esc((/&start=/.test(tpLink('hotels', ev)) ? t.tpS : t.tpS0).replace('{c}', city || '…')) + '</div>' +
       '<div style="display:flex;gap:8px">' + b('flights', '✈️', t.tpF, '#fff', '#0B1F5C') + b('hotels', '🏨', t.tpH, '#fff', '#0B1F5C') + b('lux', '◆', t.tpL, 'linear-gradient(135deg,#E8D3A2,#C9A96E)', '#05070F') + '</div></div>';
   }
   var cache = {}, inflight = {};          /* per country: the list differs when a partner is limited to some countries */

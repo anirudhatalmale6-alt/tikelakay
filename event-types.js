@@ -68,6 +68,7 @@
     'bòks':         { emoji: '🥊', gradient: 'linear-gradient(135deg,#4a0a0a,#8a1a1a,#cc2a2a)', tagBg: 'rgba(138,26,26,.85)' },
     'karate':       { emoji: '🥋', gradient: 'linear-gradient(135deg,#1a1a1a,#4a4a4a,#7a7a7a)', tagBg: 'rgba(74,74,74,.85)' },
     'spò':          { emoji: '🏆', gradient: 'linear-gradient(135deg,#0a2a2a,#1a6a6a,#2aaa9a)', tagBg: 'rgba(26,106,106,.85)' },
+    'festival':     { emoji: '🎪', gradient: 'linear-gradient(135deg,#3a0a4a,#9a1a8a,#FF7A1A)', tagBg: 'rgba(154,26,138,.85)' },   /* 13 Dec 2026 */
     'lòt':          { emoji: '📌', gradient: 'linear-gradient(135deg,#2a2a4a,#4a4a8a,#6a6abd)', tagBg: 'rgba(74,74,138,.85)' }
   };
 
@@ -81,7 +82,7 @@
       'valentinn': 'Sen Valanten', 'nwèl': 'Nwèl', 'nouvel-ane': 'Nouvèl Ane',
       'foutbòl': 'Foutbòl', 'baskètbòl': 'Baskètbòl', 'volebòl': 'Volebòl',
       'tenis': 'Tenis', 'badmintonn': 'Badmintonn', 'bòks': 'Bòks',
-      'karate': 'Karate / Judo', 'spò': 'Lòt Spò', 'lòt': 'Lòt'
+      'karate': 'Karate / Judo', 'spò': 'Lòt Spò', 'festival': 'Festival', 'lòt': 'Lòt'
     },
     fr: {
       'konferans': 'Conférence', 'party': 'Fête / Soirée', 'gala': 'Gala / Collecte',
@@ -92,7 +93,7 @@
       'valentinn': 'Saint-Valentin', 'nwèl': 'Noël', 'nouvel-ane': 'Nouvel An',
       'foutbòl': 'Football', 'baskètbòl': 'Basketball', 'volebòl': 'Volleyball',
       'tenis': 'Tennis', 'badmintonn': 'Badminton', 'bòks': 'Boxe',
-      'karate': 'Karaté / Judo', 'spò': 'Autre sport', 'lòt': 'Autre'
+      'karate': 'Karaté / Judo', 'spò': 'Autre sport', 'festival': 'Festival', 'lòt': 'Autre'
     },
     en: {
       'konferans': 'Conference', 'party': 'Party', 'gala': 'Gala / Fundraiser',
@@ -103,7 +104,7 @@
       'valentinn': "Valentine's Day", 'nwèl': 'Christmas', 'nouvel-ane': 'New Year',
       'foutbòl': 'Football', 'baskètbòl': 'Basketball', 'volebòl': 'Volleyball',
       'tenis': 'Tennis', 'badmintonn': 'Badminton', 'bòks': 'Boxing',
-      'karate': 'Karate / Judo', 'spò': 'Other sport', 'lòt': 'Other'
+      'karate': 'Karate / Judo', 'spò': 'Other sport', 'festival': 'Festival', 'lòt': 'Other'
     },
     es: {
       'konferans': 'Conferencia', 'party': 'Fiesta', 'gala': 'Gala / Recaudación',
@@ -114,7 +115,7 @@
       'valentinn': 'San Valentín', 'nwèl': 'Navidad', 'nouvel-ane': 'Año Nuevo',
       'foutbòl': 'Fútbol', 'baskètbòl': 'Baloncesto', 'volebòl': 'Voleibol',
       'tenis': 'Tenis', 'badmintonn': 'Bádminton', 'bòks': 'Boxeo',
-      'karate': 'Kárate / Judo', 'spò': 'Otro deporte', 'lòt': 'Otro'
+      'karate': 'Kárate / Judo', 'spò': 'Otro deporte', 'festival': 'Festival', 'lòt': 'Otro'
     },
     pt: {
       'konferans': 'Conferência', 'party': 'Festa', 'gala': 'Gala / Arrecadação',
@@ -125,14 +126,14 @@
       'valentinn': 'Dia dos Namorados', 'nwèl': 'Natal', 'nouvel-ane': 'Ano Novo',
       'foutbòl': 'Futebol', 'baskètbòl': 'Basquete', 'volebòl': 'Vôlei',
       'tenis': 'Tênis', 'badmintonn': 'Badminton', 'bòks': 'Boxe',
-      'karate': 'Karatê / Judô', 'spò': 'Outro esporte', 'lòt': 'Outro'
+      'karate': 'Karatê / Judô', 'spò': 'Outro esporte', 'festival': 'Festival', 'lòt': 'Outro'
     }
   };
 
   /* The order the dropdown is built in. Kept here so the list and the labels
      cannot get out of step. */
   var ORDER = ['konferans', 'party', 'gala', 'seminè', 'maryaj', 'legliz', 'biznis',
-    'konsè', 'fòmasyon', 'kominyon', 'batèm', 'gradyasyon', 'bàl', 'fèt-manman',
+    'konsè', 'festival', 'fòmasyon', 'kominyon', 'batèm', 'gradyasyon', 'bàl', 'fèt-manman',
     'fèt-papa', 'jmj', 'valentinn', 'nwèl', 'nouvel-ane', 'foutbòl', 'baskètbòl',
     'volebòl', 'tenis', 'badmintonn', 'bòks', 'karate', 'spò', 'lòt'];
 

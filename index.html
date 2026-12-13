@@ -92,7 +92,7 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .sec-row .link{margin-top:0}
 /* category tiles */
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
-@media(min-width:760px){.tiles{grid-template-columns:repeat(6,1fr)}}
+@media(min-width:760px){.tiles{grid-template-columns:repeat(9,1fr)}}
 .tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:700;font-size:.76rem;line-height:1.2;color:var(--ink);cursor:pointer;min-height:76px;transition:border-color .15s,transform .15s}
 .tile svg{width:24px;height:24px;color:var(--blue)}
 .tile:hover{border-color:var(--blue)}
@@ -142,6 +142,8 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pc .ph svg{width:40px;height:40px;stroke-width:1.5}
 .pc .bd{padding:10px 12px 12px}
+.pc .lgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pc .lgs img{height:16px;width:auto;max-width:72px;object-fit:contain}
+.pc .plogo{background:#fff;border-radius:12px;padding:8px 12px;display:grid;place-items:center}.pc .plogo img{position:static;width:auto;height:auto;max-width:120px;max-height:34px;object-fit:contain}
 .pc b{display:block;font-weight:800;font-size:.95rem;color:var(--ink)}
 .pc small{display:block;color:var(--light);font-size:.78rem;margin-top:2px}
 .disc{font-size:.76rem;color:var(--light);margin-top:10px}
@@ -235,7 +237,9 @@ footer small{font-size:.75rem;color:#7F8BB0}
     <!-- banner: Haitian culture, entertainment, business networking, Haiti - the first loads at once, the others after the page -->
     <div class="hero-img" id="slides">
       <img class="on" src="assets/home/b-culture.webp" alt="" width="960" height="640" fetchpriority="high">
+      <img data-src="assets/home/b-festival.webp" alt="" width="1100" height="733">
       <img data-src="assets/home/hero-b.webp" alt="" width="1200" height="800">
+      <img data-src="assets/home/b-sports.webp" alt="" width="1100" height="733">
       <img data-src="assets/home/b-network.webp" alt="" width="1100" height="733">
       <img data-src="assets/home/b-haiti.webp" alt="" width="900" height="600">
     </div>
@@ -390,8 +394,8 @@ function tlShareSite() {
 /* ═══ Dec 2026 (Tikè Lakay USA): the visitor's COUNTRY. Their choice is kept (tl_country); otherwise the phone's
    time zone tells (Haiti, USA, Canada...), then its language region; anything else sees all countries.
    Jeffery: "English by default in the USA, Kreyòl in Haiti" - a first visit with no saved language follows the country. */
-var TL_COUNTRIES = [['HT','🇭🇹','Ayiti'],['US','🇺🇸','Etazini'],['CA','🇨🇦','Kanada'],['FR','🇫🇷','Lafrans'],['DO','🇩🇴','Repiblik Dominikèn'],
-  ['BS','🇧🇸','Bahamas'],['TC','🇹🇨','Tik ak Kayik'],['CL','🇨🇱','Chili'],['BR','🇧🇷','Brezil'],['ALL','🌎','Tout peyi']];
+var TL_COUNTRIES = [['ALL','🌎','Atravè lemond'],['HT','🇭🇹','Ayiti'],['US','🇺🇸','Etazini'],['CA','🇨🇦','Kanada'],['FR','🇫🇷','Lafrans'],['DO','🇩🇴','Repiblik Dominikèn'],
+  ['BS','🇧🇸','Bahamas'],['TC','🇹🇨','Tik ak Kayik'],['CL','🇨🇱','Chili'],['BR','🇧🇷','Brezil']];
 function tlDetectCountry() {
   try { var c = localStorage.getItem('tl_country'); if (c && TL_COUNTRIES.some(function (x) { return x[0] === c; })) return c; } catch (e) {}
   var tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
@@ -521,6 +525,14 @@ var TR = {
  'Otèl':{fr:'Hôtels',en:'Hotels',es:'Hoteles',pt:'Hotéis'},
  'Vwayaj':{fr:'Voyages',en:'Travel',es:'Viajes',pt:'Viagens'},
  'Kreye yon evènman':{fr:'Créer un événement',en:'Create an Event',es:'Crear un evento',pt:'Criar um evento'},
+ 'Atravè lemond':{fr:'Monde entier',en:'Worldwide',es:'Todo el mundo',pt:'Mundo inteiro'},
+ 'Konsè':{fr:'Concerts',en:'Concerts',es:'Conciertos',pt:'Shows'},
+ 'Festival':{fr:'Festivals',en:'Festivals',es:'Festivales',pt:'Festivais'},
+ 'Espò':{fr:'Sports',en:'Sports',es:'Deportes',pt:'Esportes'},
+ 'TouPaTou Vwayaj':{fr:'TouPaTou Voyage',en:'TouPaTou Travel',es:'TouPaTou Viajes',pt:'TouPaTou Viagem'},
+ 'TouPaTou Liks':{fr:'TouPaTou Luxe',en:'TouPaTou Luxury',es:'TouPaTou Lujo',pt:'TouPaTou Luxo'},
+ 'Transfè ayewopò':{fr:'Transferts aéroport',en:'Airport Transfers',es:'Traslados al aeropuerto',pt:'Transfers do aeroporto'},
+ 'Restoran & Manje':{fr:'Restaurants & Gastronomie',en:'Restaurants & Dining',es:'Restaurantes y Gastronomía',pt:'Restaurantes e Gastronomia'},
  'Tout peyi':{fr:'Tous les pays',en:'All countries',es:'Todos los países',pt:'Todos os países'},
  'Tout vil':{fr:'Toutes les villes',en:'All cities',es:'Todas las ciudades',pt:'Todas as cidades'},
  'Ayiti':{fr:'Haïti',en:'Haiti',es:'Haití',pt:'Haiti'},
@@ -578,7 +590,7 @@ var TR = {
  'Evènman, vwayaj ak plis':{fr:'Événements, voyages et plus',en:'Events, travel & more',es:'Eventos, viajes y más',pt:'Eventos, viagens e mais'},
  'Otèl, transpò, restoran ak eksperyans, nan yon sèl kote.':{fr:'Hôtels, transport, restaurants et expériences, au même endroit.',en:'Hotels, rides, restaurants and experiences, all in one place.',es:'Hoteles, transporte, restaurantes y experiencias, en un solo lugar.',pt:'Hotéis, transporte, restaurantes e experiências, num só lugar.'},
  'Kreye evènman ou gratis':{fr:'Créez votre événement gratuitement',en:'Create your event free',es:'Crea tu evento gratis',pt:'Crie seu evento grátis'},
- 'Transpò ak livrezon':{fr:'Transport et livraison',en:'Rides & deliveries',es:'Transporte y entregas',pt:'Transporte e entregas'},
+ 'Transpò ak livrezon':{fr:'Transport et livraison',en:'Rides & Deliveries',es:'Transporte y entregas',pt:'Transporte e entregas'},
  'Restoran ak makèt':{fr:'Restaurants et boutiques',en:'Restaurants & shops',es:'Restaurantes y tiendas',pt:'Restaurantes e lojas'},
  'Sou':{fr:'Sur',en:'On',es:'En',pt:'No'},
  'Lyen afilye: ou rezève dirèkteman sou sit patnè a. Tikè Lakay ka touche yon komisyon, san okenn frè anplis pou ou.':{fr:'Liens affiliés : vous réservez directement sur le site du partenaire. Tikè Lakay peut toucher une commission, sans frais supplémentaires pour vous.',en:'Affiliate links: you book directly on the partner’s site. Tikè Lakay may earn a commission, at no extra cost to you.',es:'Enlaces de afiliado: reservas directamente en el sitio del socio. Tikè Lakay puede recibir una comisión, sin costo adicional para ti.',pt:'Links de afiliado: você reserva diretamente no site do parceiro. O Tikè Lakay pode receber uma comissão, sem custo extra para você.'},
@@ -846,7 +858,7 @@ function priceInfo(e){
 }
 function groupOf(type){for(var i=0;i<GROUPS.length;i++)if(GROUPS[i].t.indexOf(type)>=0)return GROUPS[i];return null;}
 /* Dec 2026 premium cards: the event's own flyer when it has one, else a photo for its kind of event (never an emoji) */
-var PHOTO={concert:['konsè','bàl','bal','concert'],party:['party','kanaval','nouvel-ane','valentinn','nwèl','fèt-manman','fèt-papa','jounen_nasyonal','foutbòl','baskètbòl','volebòl','tenis','badmintonn','bòks','karate','spò'],
+var PHOTO={concert:['konsè','bàl','bal','concert'],party:['party','festival','kanaval','nouvel-ane','valentinn','nwèl','fèt-manman','fèt-papa','jounen_nasyonal','foutbòl','baskètbòl','volebòl','tenis','badmintonn','bòks','karate','spò'],
   gala:['gala','maryaj'],training:['fòmasyon','seminè','gradyasyon'],business:['biznis','konferans'],church:['legliz','batèm','kominyon','jmj']};
 function photoFor(type){for(var k in PHOTO)if(PHOTO[k].indexOf(type)>=0)return 'assets/home/c-'+k+'.webp';return 'assets/home/c-concert.webp';}
 /* $45 / $25.50 in the USA (Jeffery: "$ symbol"), HTG 1,500 in Haiti */
@@ -890,14 +902,14 @@ function loadFlyers(root){
     }).catch(function(){});
   });
 }
-var upcoming=[], past=[], all=[], activeTypes=null, activeName='', SHOW_ALL=false;
+var upcoming=[], past=[], all=[], activeTypes=null, activeRx=null, activeName='', SHOW_ALL=false;
 function render(){
   var area=document.getElementById('evArea');
   var q=(document.getElementById('q').value||'').trim().toLowerCase();
   var list=upcoming.filter(function(e){
     if(!inCity(e))return false;
     if(activeVip&&!isVip(e))return false;
-    if(activeTypes&&activeTypes.indexOf(e.type)<0)return false;
+    if(activeTypes&&activeTypes.indexOf(e.type)<0&&!(activeRx&&activeRx.test((e.title||'')+' '+(e.typeCustom||''))))return false;
     if(q&&((e.title||'')+' '+(e.location||'')+' '+(e.city||'')+' '+(e.organizer||'')).toLowerCase().indexOf(q)<0)return false;
     return true;
   });
@@ -918,7 +930,7 @@ function pastHtml(q){
   var l=past.filter(function(e){
     if(!inCity(e))return false;
     if(activeVip&&!isVip(e))return false;
-    if(activeTypes&&activeTypes.indexOf(e.type)<0)return false;
+    if(activeTypes&&activeTypes.indexOf(e.type)<0&&!(activeRx&&activeRx.test((e.title||'')+' '+(e.typeCustom||''))))return false;
     if(q&&((e.title||'')+' '+(e.location||'')+' '+(e.organizer||'')).toLowerCase().indexOf(q)<0)return false;
     return true;
   });
@@ -993,6 +1005,9 @@ var IC={
  business:'<svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/><path d="M3 12.5h18"/><path d="M11 12.5h2v2h-2z"/></svg>',
  nightlife:'<svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>',
  community:'<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9" r="2.6"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 14.3c.6-.2 1.3-.3 2-.3 2.8 0 5 2.2 5 5"/></svg>',
+ concerts:'<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4M8 22h8"/></svg>',
+ festivals:'<svg viewBox="0 0 24 24"><path d="M12 3L3 20h18z"/><path d="M12 3v17M8.5 20l3.5-6 3.5 6"/><path d="M12 3l3-1.5"/></svg>',
+ sports:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7.5l4.3 3.1-1.6 5h-5.4l-1.6-5z"/><path d="M12 3v4.5M20.6 9.3l-4.3 1.3M17.3 19.4l-2.6-3.8M6.7 19.4l2.6-3.8M3.4 9.3l4.3 1.3"/></svg>',
  vip:'<svg viewBox="0 0 24 24"><path d="M3 7l4.5 4L12 5l4.5 6L21 7l-2 10H5z"/><path d="M5 20h14"/></svg>',
  hotels:'<svg viewBox="0 0 24 24"><path d="M3 18V8"/><path d="M21 18v-5a3 3 0 0 0-3-3H3"/><path d="M3 14h18"/><path d="M6.5 10V8.5A1.5 1.5 0 0 1 8 7h3a1.5 1.5 0 0 1 1.5 1.5V10"/></svg>',
  travel:'<svg viewBox="0 0 24 24"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
@@ -1008,10 +1023,14 @@ var IC={
 /* the six main categories filter the events below */
 var TILES=[
  {k:'events',n:'Evènman',all:true},
+ /* Jeffery 13 Dec: Concerts, Festivals and Sports as their own categories */
+ {k:'concerts',n:'Konsè',t:['konsè','bàl','bal','concert']},
+ {k:'festivals',n:'Festival',t:['festival','kanaval'],rx:/festival|\bfest\b|kanaval|carnaval|carnival|rara\b|fèt chanpèt|fete champetre|fête champêtre/i},
+ {k:'sports',n:'Espò',t:['foutbòl','baskètbòl','volebòl','tenis','badmintonn','bòks','karate','spò','futbol','volibòl','badminton']},
  {k:'training',n:'Fòmasyon',t:['fòmasyon','seminè','gradyasyon']},
  {k:'business',n:'Biznis & Rezo',t:['biznis','konferans']},
  {k:'nightlife',n:'Lavi lannwit',t:['konsè','bàl','bal','concert','party','gala','kanaval','nouvel-ane','valentinn']},
- {k:'community',n:'Kominote & Kilti',t:['legliz','batèm','kominyon','maryaj','jmj','jounen_nasyonal','fèt-manman','fèt-papa','nwèl','kanaval','foutbòl','baskètbòl','volebòl','tenis','badmintonn','bòks','karate','spò','futbol','volibòl','badminton']},
+ {k:'community',n:'Kominote & Kilti',t:['legliz','batèm','kominyon','maryaj','jmj','jounen_nasyonal','fèt-manman','fèt-papa','nwèl','kanaval']},
  {k:'vip',n:'Eksperyans VIP',vip:true}
 ];
 /* Travel & Lifestyle: one card per active partner per category (Expedia = hotels + travel). Inactive = not shown. */
@@ -1028,26 +1047,34 @@ function drawTiles(){
      an affiliate link, not an official integration. A photo for the first partner of a kind, varied colours after. */
   var cards=[], usedImg={}, k=0, SHORT={hotels:'Otèl',travel:'Vwayaj',rides:'Transpò',dining:'Restoran',experiences:'Aktivite & Vizit',entertainment:'Konsè & Espò',car_rental:'Lwe machin',training:'Kou sou entènèt',shopping:'Fè makèt'};
   var IMG={hotels:'p-hotels',travel:'p-travel'}, GR=['#0B1F5C,#00209F','#B00D2B,#D21034','#0F5E5A,#14897F','#5B3A00,#B7791F','#3B1F5C,#6B3FA0'];
-  /* HaitiBiznis services in Haiti (Jeffery 9 Dec): rides/deliveries on MsouWout, restaurants and shops on MyPlopPlop */
-  if(COUNTRY==='HT'){
-    [['https://msouwout.com/?from=tikelakay','Transpò ak livrezon','MsouWout','rides','#D21034,#00209F'],
-     ['https://myplopplop.com/?from=tikelakay','Restoran ak makèt','MyPlopPlop','dining','#1B8C3D,#0F5E28']].forEach(function(e){
-      cards.push('<a class="pc" href="'+e[0]+'"><div class="ph" style="background:linear-gradient(135deg,'+e[4]+')">'+IC[e[3]]+'</div><div class="bd"><b>'+esc(tr(e[1]))+'</b><small>'+esc(tr('Sou'))+' '+e[2]+' ↗</small></div></a>');
-    });
+  /* Jeffery 13 Dec (his mockup): Travel & Lifestyle = six cards, always shown -
+     TouPaTou Travel, TouPaTou Luxury, Airport Transfers (TouPaTou's transfer partners), Rides & Deliveries (MsouWout, Haiti),
+     Restaurants & Dining and Shopping (MyPlopPlop). Then any other partner Jennifer switches ON (Uber, OpenTable…). */
+  var trs=(PARTNERS||[]).filter(function(p){return (p.categories||[]).indexOf('transfers')>=0;}), seen={};
+  trs=trs.filter(function(p){var n=p.name;if(seen[n])return false;seen[n]=1;return true;});
+  var trNames=trs.length?trs.map(function(p){return p.name;}):['GetTransfer','Intui','Kiwitaxi','Welcome Pickups'];
+  var trLogos=trs.filter(function(p){return p.logo;}).map(function(p){return '<img src="'+esc(p.logo)+'" alt="'+esc(p.name)+'" loading="lazy">';}).join('');
+  var trSub=trNames.length>1?trNames.slice(0,-1).join(', ')+' & '+trNames[trNames.length-1]:trNames[0];
+  var TPB='https://toupatou.global/?from=tikelakay';
+  function card(href,img,title,sub,extra,ext){
+    return '<a class="pc"'+(ext?' data-eco="'+ext+'"':'')+' href="'+esc(href)+'"><div class="ph"><img src="assets/home/'+img+'.webp" alt="" loading="lazy" width="640" height="400"></div>'
+      +'<div class="bd"><b>'+esc(title)+'</b><small>'+esc(sub)+' ↗</small>'+(extra||'')+'</div></a>';
   }
-  /* Jeffery 12 Dec: international travel goes through TouPaTou (one place for all travel partners); only local
-     services (rides, dining, concerts, courses, shopping) stay as partner cards here */
-  cards.unshift(
-    '<a class="pc" href="https://toupatou.global/?from=tikelakay"><div class="ph" style="background:linear-gradient(135deg,#0B1F5C,#00209F);display:grid;place-items:center"><img src="https://toupatou.global/assets/toupatou-logo-v3.webp" alt="TouPaTou" loading="lazy" style="height:72%;width:auto"></div><div class="bd"><b>'+esc(tr('Vwayaj ak TouPaTou'))+'</b><small>'+esc(tr('Vòl, otèl ak eksperyans'))+' ↗</small></div></a>',
-    '<a class="pc" href="https://toupatou.global/?go=lux&from=tikelakay"><div class="ph" style="background:linear-gradient(135deg,#05070F,#0A1230);display:grid;place-items:center;color:#E8D3A2;font-size:2.4rem">◆</div><div class="bd"><b>'+esc(tr('Liks ak TouPaTou'))+'</b><small>'+esc(tr('Jèt prive, yot ak vila'))+' ↗</small></div></a>');
-  var nEco=cards.length, TRAVEL_VIA_TP={hotels:1,travel:1,experiences:1,car_rental:1};
+  cards.push(
+    card(TPB,'p-travel',tr('TouPaTou Vwayaj'),tr('Vòl, otèl ak eksperyans'),'','tp'),
+    card('https://toupatou.global/?go=lux&from=tikelakay','p-lux',tr('TouPaTou Liks'),tr('Jèt prive, yot ak vila'),'','lux'),
+    card('https://toupatou.global/?go=transfers&from=tikelakay'+(CITY?'&to='+encodeURIComponent(CITY):''),'p-transfers',tr('Transfè ayewopò'),trSub,trLogos?'<span class="lgs">'+trLogos+'</span>':'','transfers'),
+    card('https://msouwout.com/?from=tikelakay','p-rides',tr('Transpò ak livrezon'),'MsouWout · '+tr('Ayiti'),'','msouwout'),
+    card('https://myplopplop.com/?from=tikelakay','p-dining',tr('Restoran & Manje'),'MyPlopPlop · '+tr('Ayiti'),'','mpp-dining'),
+    card('https://myplopplop.com/?from=tikelakay','p-shopping',tr('Fè makèt'),'MyPlopPlop','','mpp-shop'));
+  var nEco=cards.length, TRAVEL_VIA_TP={hotels:1,travel:1,experiences:1,car_rental:1,transfers:1};
   if(window.TLPartners)(PARTNERS||[]).forEach(function(pt){
     var cs=(pt.categories||[]).filter(function(c){return SHORT[c]&&!TRAVEL_VIA_TP[c];}); if(!cs.length)return;
     var title=cs.slice(0,2).map(function(c){return tr(SHORT[c]);}).join(' & ');
     var img=null; cs.forEach(function(c){ if(!img&&IMG[c]&&!usedImg[IMG[c]]){img=IMG[c];} }); if(img)usedImg[img]=1;
     var g=GR[(k++)%GR.length];
     cards.push('<a class="pc" data-p="'+esc(pt.key)+'" data-cat="'+cs[0]+'" href="'+esc(TLPartners.linkFor(pt,CITY,COUNTRY==='ALL'?'':COUNTRY))+'" target="_blank" rel="sponsored noopener"><div class="ph"'+(img?'':' style="background:linear-gradient(135deg,'+g+')"')+'>'
-      +(img?'<img src="assets/home/'+img+'.webp" alt="" loading="lazy" width="640" height="400">':(IC[PICON[cs[0]]||cs[0]]||IC.travel))+'</div>'
+      +(img?'<img src="assets/home/'+img+'.webp" alt="" loading="lazy" width="640" height="400">':(pt.logo?'<span class="plogo"><img src="'+esc(pt.logo)+'" alt="'+esc(pt.name)+'" loading="lazy"></span>':(IC[PICON[cs[0]]||cs[0]]||IC.travel)))+'</div>'
       +'<div class="bd"><b>'+esc(title)+'</b><small>'+esc(tr('Sou'))+' '+esc(pt.name)+' ↗</small></div></a>');
   });
   document.getElementById('pgrid').innerHTML=cards.join('');
@@ -1066,13 +1093,13 @@ document.getElementById('tiles9').addEventListener('click',function(ev){
   var t=TILES.filter(function(x){return x.k===b.getAttribute('data-tile');})[0];
   document.querySelectorAll('.cat.on,.allcats button.on').forEach(function(x){x.classList.remove('on');});
   var on=activeTile!==t.k&&!t.all;
-  activeTile=on?t.k:''; activeTypes=on&&t.t?t.t:null; activeVip=!!(on&&t.vip); activeName=on?tr(t.n):''; SHOW_ALL=!!t.all;
+  activeTile=on?t.k:''; activeTypes=on&&t.t?t.t:null; activeRx=on&&t.rx?t.rx:null; activeVip=!!(on&&t.vip); activeName=on?tr(t.n):''; SHOW_ALL=!!t.all;
   drawTiles(); render(); document.getElementById('evenman').scrollIntoView();
 });
 document.getElementById('viewAll').addEventListener('click',function(){SHOW_ALL=true;render();});
 /* "View all events" (Jeffery 8 Dec): every upcoming event, filters cleared */
 document.getElementById('allEvBtn').addEventListener('click',function(){
-  SHOW_ALL=true; activeTile=''; activeTypes=null; activeVip=false; activeName=''; document.getElementById('q').value='';
+  SHOW_ALL=true; activeTile=''; activeTypes=null; activeRx=null; activeVip=false; activeName=''; document.getElementById('q').value='';
   document.querySelectorAll('.cat.on,.allcats button.on').forEach(function(x){x.classList.remove('on');});
   drawTiles(); render(); document.getElementById('evenman').scrollIntoView();
 });
@@ -1115,7 +1142,7 @@ document.getElementById('q').addEventListener('input',render);
 document.getElementById('langBar').addEventListener('click',function(ev){
   var a=ev.target.closest('a[data-l]'); if(!a) return;
   LANG=a.getAttribute('data-l'); try{localStorage.setItem('tl_lang',LANG);}catch(e){}
-  activeTypes=null; activeName=''; activeTile=''; activeVip=false;
+  activeTypes=null; activeRx=null; activeName=''; activeTile=''; activeVip=false;
   applyLang(); setHero(); drawCountry(); drawCities(); drawTiles(); drawCats(); drawAll(); if(all.length||upcoming.length) render(); renderMine();
 });
 applyLang();

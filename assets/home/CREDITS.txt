@@ -3,3 +3,12 @@ hero / c-party: unsplash.com/photos/8XLapfNMW04 · hero-b / c-concert: V6dNU_BuH
 c-business: rg1y72eKw6o · c-church: 8__esxuic9Q · p-hotels: h-jQ46qYUWk · p-travel: 7wkdPOjTwKM
 b-culture: unsplash.com/photos/9-Mt_kNlj9Y · b-haiti: P8ZZ0aofrXI · b-network: K_ZazhJHbnA
 i-wedding: jbvd1Vi6jwU · i-birthday: As8zq82LBpw · i-graduation: sI1mbxJFFpU · i-baptism: LN4q-rtPCSo
+
+Added 13 Dec 2026 (Unsplash License, https://unsplash.com/license):
+p-transfers.webp  - Andre Tan, https://unsplash.com/photos/uqzhyfKOXl0
+p-rides.webp      - Giusy Iaria, https://unsplash.com/photos/3vRmeWfxtu0
+p-dining.webp     - Tomi Saputra, https://unsplash.com/photos/R_4tmxKZMIE
+p-shopping.webp   - Luca, https://unsplash.com/photos/a-_PeeYVfQk
+b-festival.webp   - Tanya Prodaan, https://unsplash.com/photos/KycDD2l0Uqk
+b-sports.webp     - Piero Huerto Gago, https://unsplash.com/photos/2rjjnfdlwGY
+p-lux.webp        - copy of toupatou.global/assets/lux-jets.webp (see TouPaTou assets/CREDITS.txt)

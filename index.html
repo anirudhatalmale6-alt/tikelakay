@@ -14,7 +14,7 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/home/b-culture.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/home/b-haiti-bay.webp" fetchpriority="high">
 <style>
 /* ═══ Tikè Lakay - premium layout (Dec 2026). One font, navy / red / white. Light: no framework, photos in WebP. ═══ */
 :root{--navy:#0B1F5C;--blue:#00209F;--red:#D21034;--red-d:#B00D2B;--ink:#0E1630;--text:#1F2A44;--light:#5B6782;--muted:#8A94AA;--line:#E4E8F0;--bg:#F6F7FA;--card:#fff;--green:#1B8C3D;--r:16px}
@@ -142,6 +142,17 @@ svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-l
 .pc .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pc .ph svg{width:40px;height:40px;stroke-width:1.5}
 .pc .bd{padding:10px 12px 12px}
+/* 15 Dec: official logo badge on the Travel & Lifestyle photos */
+.pc .ph .bdg{position:absolute;left:8px;bottom:8px;z-index:2;display:block;padding:4px 8px;border-radius:10px;background:#fff;box-shadow:0 4px 14px -6px rgba(0,0,0,.5);line-height:0}
+.pc .ph .bdg img{position:static;inset:auto;width:auto;height:30px;max-width:104px;object-fit:contain;display:block;opacity:1}
+.pc .ph .bdg.dk{background:#0B1F5C}.pc .ph .bdg.lx{background:#05070F}.pc .ph .bdg.sq{padding:3px}.pc .ph .bdg.sq img{width:32px;height:32px;border-radius:8px}
+/* services grid + compact category row */
+.tiles.svc .tile{min-height:70px;text-decoration:none}
+.tiles.svc .tile svg{color:var(--red,#D21034)}
+.tiles.row{display:flex;overflow-x:auto;gap:8px;margin:4px -2px 12px;padding:2px 2px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tiles.row::-webkit-scrollbar{display:none}
+.tiles.row .tile{flex:0 0 auto;min-width:86px;min-height:62px;padding:8px 10px;font-size:.72rem}
+@media(min-width:760px){.tiles.svc{grid-template-columns:repeat(9,1fr)}.tiles.row{display:grid;grid-template-columns:repeat(9,1fr);overflow:visible}.tiles.row .tile{min-width:0}}
 .pc .lgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.pc .lgs img{height:16px;width:auto;max-width:72px;object-fit:contain}
 .pc .plogo{background:#fff;border-radius:12px;padding:8px 12px;display:grid;place-items:center}.pc .plogo img{position:static;width:auto;height:auto;max-width:120px;max-height:34px;object-fit:contain}
 .pc b{display:block;font-weight:800;font-size:.95rem;color:var(--ink)}
@@ -235,13 +246,17 @@ footer small{font-size:.75rem;color:#7F8BB0}
   <!-- intro: shorter, with photography -->
   <section class="hero">
     <!-- banner: Haitian culture, entertainment, business networking, Haiti - the first loads at once, the others after the page -->
+    <!-- Jeffery 15 Dec: 8 slides - born in Haiti first, then carnival/culture, concerts, sports, VIP, business, weddings, travel.
+         The first loads at once, the others after the page; headline + buttons below stay still. -->
     <div class="hero-img" id="slides">
-      <img class="on" src="assets/home/b-culture.webp" alt="" width="960" height="640" fetchpriority="high">
-      <img data-src="assets/home/b-festival.webp" alt="" width="1100" height="733">
-      <img data-src="assets/home/hero-b.webp" alt="" width="1200" height="800">
+      <img class="on" src="assets/home/b-haiti-bay.webp" alt="" width="1200" height="800" fetchpriority="high">
+      <img data-src="assets/home/b-culture.webp" alt="" width="960" height="640">
+      <img data-src="assets/home/b-concert.webp" alt="" width="1200" height="800">
       <img data-src="assets/home/b-sports.webp" alt="" width="1100" height="733">
-      <img data-src="assets/home/b-network.webp" alt="" width="1100" height="733">
-      <img data-src="assets/home/b-haiti.webp" alt="" width="900" height="600">
+      <img data-src="assets/home/b-vip.webp" alt="" width="1200" height="800">
+      <img data-src="assets/home/b-business.webp" alt="" width="1200" height="800">
+      <img data-src="assets/home/b-wedding.webp" alt="" width="1200" height="800">
+      <img data-src="assets/home/b-travel.webp" alt="" width="1200" height="800">
     </div>
     <div class="hero-body">
       <h1 id="heroH">Mond Evènman ak Eksperyans Ou</h1>
@@ -253,20 +268,29 @@ footer small{font-size:.75rem;color:#7F8BB0}
     </div>
   </section>
 
-  <!-- six main categories: small, consistent -->
-  <section class="sec">
-    <h2 class="sec-h">Eksplore kategori yo</h2>
-    <div class="tiles" id="tiles9"></div>
+  <!-- Jeffery 15 Dec: "Explore Our Services" right under the headline - every service in one compact grid -->
+  <section class="sec" id="svc">
+    <h2 class="sec-h">Eksplore sèvis nou yo</h2>
+    <div class="tiles svc" id="svcGrid"></div>
   </section>
 
   <!-- upcoming / featured events, high on the page -->
   <section class="sec" id="evenman"><span id="events"></span>
     <div class="sec-row"><h2 class="sec-h" id="evH">Evènman k ap vini</h2><button class="link" id="viewAll" type="button" hidden>Wè tout</button></div>
+    <!-- the event categories: one compact row (scrolls sideways on phones) -->
+    <div class="tiles row" id="tiles9" aria-label="Kategori"></div>
     <div class="results-note" id="resNote"></div>
     <div id="evArea"><div class="loading"><span class="spin"></span>Ap chaje evènman yo… (sa ka pran yon ti moman)</div></div>
     <div class="cats" id="cats" hidden></div>
     <button class="btn outline" id="allEvBtn" type="button">Wè tout evènman yo</button>
     <button id="allBtn" type="button" hidden></button><div class="allcats" id="allcats" hidden></div>
+  </section>
+
+  <!-- affiliate partners: only the ones Jennifer has switched ON -->
+  <section class="sec" id="travel" hidden>
+    <h2 class="sec-h">Vwayaj & Lavi</h2>
+    <div class="pgrid" id="pgrid"></div>
+    <p class="disc" id="pdisc">Lyen afilye: ou rezève dirèkteman sou sit patnè a. Tikè Lakay ka touche yon komisyon, san okenn frè anplis pou ou.</p>
   </section>
 
   <!-- WHY TIKÈ LAKAY (Jeffery 9 Dec: prominent, his points first) -->
@@ -286,13 +310,6 @@ footer small{font-size:.75rem;color:#7F8BB0}
     </div>
   </section>
 
-  <!-- affiliate partners: only the ones Jennifer has switched ON -->
-  <section class="sec" id="travel" hidden>
-    <h2 class="sec-h">Vwayaj & Lavi</h2>
-    <div class="pgrid" id="pgrid"></div>
-    <p class="disc" id="pdisc">Lyen afilye: ou rezève dirèkteman sou sit patnè a. Tikè Lakay ka touche yon komisyon, san okenn frè anplis pou ou.</p>
-  </section>
-
   <!-- organizers -->
   <section class="sec">
     <div class="org">
@@ -303,6 +320,9 @@ footer small{font-size:.75rem;color:#7F8BB0}
       <div class="org-links"><a href="flyer-ai.html">Flyer ak AI</a><a href="tutorials/">Tutoryèl</a><a href="https://wa.me/50946859702?text=Bonjou%20Tik%C3%A8%20Lakay%2C%20mwen%20bezwen%20%C3%A8d%20pou%20evenman%20mwen.">Bezwen Èd?</a></div>
     </div>
   </section>
+
+  <!-- past events (Jeffery 15 Dec: further down) -->
+  <section class="sec" id="pastSec"><div id="pastArea"></div></section>
 
   <!-- invitations -->
   <section class="sec">
@@ -562,6 +582,11 @@ var TR = {
  'KREYE EVÈNMAN GRATIS':{fr:'CRÉER UN ÉVÉNEMENT GRATUIT',en:'CREATE AN EVENT FREE',es:'CREAR EVENTO GRATIS',pt:'CRIAR EVENTO GRÁTIS'},
  'Wè evènman yo':{fr:'Explorer les événements',en:'Explore Events',es:'Explorar eventos',pt:'Explorar eventos'},
  '+ Kreye evènman':{fr:'+ Créer un événement',en:'+ Create Event',es:'+ Crear evento',pt:'+ Criar evento'},
+ 'Eksplore sèvis nou yo':{fr:'Découvrez nos services',en:'Explore Our Services',es:'Explora nuestros servicios',pt:'Explore nossos serviços'},
+ 'Liks':{fr:'Luxe',en:'Luxury',es:'Lujo',pt:'Luxo'},
+ 'Transpò & Livrezon':{fr:'Transport & Livraison',en:'Rides & Delivery',es:'Transporte y Entregas',pt:'Transporte e Entregas'},
+ 'Restoran yo':{fr:'Restaurants',en:'Restaurants',es:'Restaurantes',pt:'Restaurantes'},
+ 'Kategori':{fr:'Catégories',en:'Categories',es:'Categorías',pt:'Categorias'},
  'Eksplore kategori yo':{fr:'Explorer les catégories',en:'Explore Categories',es:'Explorar categorías',pt:'Explorar categorias'},
  'Evènman k ap vini':{fr:'Événements à venir',en:'Upcoming Events',es:'Próximos eventos',pt:'Próximos eventos'},
  'Fèt ann Ayiti. N ap konekte kominote atravè lemond.':{fr:'Né en Haïti. Nous connectons les communautés du monde entier.',en:'Born in Haiti. Connecting Communities Worldwide.',es:'Nacido en Haití. Conectando comunidades en todo el mundo.',pt:'Nascido no Haiti. Conectando comunidades no mundo todo.'},
@@ -917,14 +942,15 @@ function render(){
   var note=document.getElementById('resNote');
   note.textContent=(q||activeTypes||activeVip)?(list.length?list.length+' '+tr('evènman k ap vini')+(activeName?' · '+activeName:''):tr('Pa gen evènman k ap vini pou sa kounye a.')):'';
   if(!upcoming.length){
-    document.getElementById('viewAll').hidden=true;
+    document.getElementById('viewAll').hidden=true; document.getElementById('pastArea').innerHTML=pastHtml(q);
     area.innerHTML='<div class="empty"><b>'+tr('BYENTO SOU TIKÈ LAKAY!')+'</b><p style="margin-bottom:0">'+(COUNTRY!=='HT'&&COUNTRY!=='ALL'?tr('Pa gen evènman k ap vini nan peyi sa a pou kounye a.')+' ':'')+tr('Nouvo konsè, fòmasyon ak lòt evènman ap vini. Ou gen yon evènman?')+' <a class="lnk" href="'+CREATE+'">'+tr('Pibliye l gratis!')+'</a></p></div>'+pastHtml(q);
     return;
   }
   /* first 8 on the homepage (light for Haiti's connections); "View all" shows the rest */
   var shown=SHOW_ALL||q||activeTypes||activeVip?list:list.slice(0,8), va=document.getElementById('viewAll');
   va.hidden=shown.length>=list.length; va.textContent=tr('Wè tout')+' ('+list.length+')';
-  area.innerHTML='<div class="grid">'+shown.map(card).join('')+'</div>'+(list.length?'':'<p class="results-note">'+tr('Pa gen evènman k ap vini pou rechèch sa a.')+'</p>')+pastHtml(q);
+  area.innerHTML='<div class="grid">'+shown.map(card).join('')+'</div>'+(list.length?'':'<p class="results-note">'+tr('Pa gen evènman k ap vini pou rechèch sa a.')+'</p>');
+  document.getElementById('pastArea').innerHTML=pastHtml(q);
   loadFlyers(area);
 }
 function pastHtml(q){
@@ -1019,6 +1045,7 @@ var IC={
  courses:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M10 8l4 2-4 2z"/></svg>',
  shopping:'<svg viewBox="0 0 24 24"><path d="M6 7h12l-1 13H7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
  car_rental:'<svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 13l9-9M17 7l2 2M15 9l2 2"/></svg>',
+ transfers:'<svg viewBox="0 0 24 24"><rect x="6" y="7" width="12" height="13" rx="2"/><path d="M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7M9 20v1.5M15 20v1.5M10 11v5M14 11v5"/></svg>',
  create:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/><path d="M12 13v5M9.5 15.5h5"/></svg>'
 };
 /* the six main categories filter the events below */
@@ -1047,7 +1074,7 @@ function drawTiles(){
   /* one card per partner (Jeffery 9 Dec: no duplicate hotel cards). Title = what it is for; "On Expedia ↗" =
      an affiliate link, not an official integration. A photo for the first partner of a kind, varied colours after. */
   var cards=[], usedImg={}, k=0, SHORT={hotels:'Otèl',travel:'Vwayaj',rides:'Transpò',dining:'Restoran',experiences:'Aktivite & Vizit',entertainment:'Konsè & Espò',car_rental:'Lwe machin',training:'Kou sou entènèt',shopping:'Fè makèt'};
-  var IMG={hotels:'p-hotels',travel:'p-travel'}, GR=['#0B1F5C,#00209F','#B00D2B,#D21034','#0F5E5A,#14897F','#5B3A00,#B7791F','#3B1F5C,#6B3FA0'];
+  var IMG={hotels:'p-hotels',travel:'p-travel',car_rental:'p-carrental'}, GR=['#0B1F5C,#00209F','#B00D2B,#D21034','#0F5E5A,#14897F','#5B3A00,#B7791F','#3B1F5C,#6B3FA0'];
   /* Jeffery 13 Dec (his mockup): Travel & Lifestyle = six cards, always shown -
      TouPaTou Travel, TouPaTou Luxury, Airport Transfers (TouPaTou's transfer partners), Rides & Deliveries (MsouWout, Haiti),
      Restaurants & Dining and Shopping (MyPlopPlop). Then any other partner Jennifer switches ON (Uber, OpenTable…). */
@@ -1057,17 +1084,20 @@ function drawTiles(){
   var trLogos=trs.filter(function(p){return p.logo;}).map(function(p){return '<img src="'+esc(p.logo)+'" alt="'+esc(p.name)+'" loading="lazy">';}).join('');
   var trSub=trNames.length>1?trNames.slice(0,-1).join(', ')+' & '+trNames[trNames.length-1]:trNames[0];
   var TPB='https://toupatou.global/?from=tikelakay';
-  function card(href,img,title,sub,extra,ext){
-    return '<a class="pc"'+(ext?' data-eco="'+ext+'"':'')+' href="'+esc(href)+'"><div class="ph"><img src="assets/home/'+img+'.webp" alt="" loading="lazy" width="640" height="400"></div>'
+  function card(href,img,title,sub,extra,ext,logo){
+    return '<a class="pc"'+(ext?' data-eco="'+ext+'"':'')+' href="'+esc(href)+'"><div class="ph"><img src="assets/home/'+img+'.webp" alt="" loading="lazy" width="640" height="400">'+(logo||'')+'</div>'
       +'<div class="bd"><b>'+esc(title)+'</b><small>'+esc(sub)+' ↗</small>'+(extra||'')+'</div></a>';
   }
+  function bdg(src,alt,cls){return '<span class="bdg '+(cls||'')+'"><img src="'+esc(src)+'" alt="'+esc(alt)+'" loading="lazy"></span>';}
+  var LG={tp:bdg('assets/logos/toupatou.webp','TouPaTou','dk'),lux:bdg('assets/logos/toupatou-lux.webp','TouPaTou Luxury','lx'),
+    msw:bdg('assets/logos/msouwout.webp','MsouWout','sq'),mpp:bdg('assets/logos/myplopplop.webp','MyPlopPlop','sq')};
   cards.push(
-    card(TPB,'p-travel',tr('TouPaTou Vwayaj'),tr('Vòl, otèl ak eksperyans'),'','tp'),
-    card('https://toupatou.global/?go=lux&from=tikelakay','p-lux',tr('TouPaTou Liks'),tr('Jèt prive, yot ak vila'),'','lux'),
-    card('https://toupatou.global/?go=transfers&from=tikelakay'+(CITY?'&to='+encodeURIComponent(CITY):''),'p-transfers',tr('Transfè ayewopò'),trSub,trLogos?'<span class="lgs">'+trLogos+'</span>':'','transfers'),
-    card('https://msouwout.com/?from=tikelakay','p-rides',tr('Transpò ak livrezon'),'MsouWout · '+tr('Ayiti'),'','msouwout'),
-    card('https://myplopplop.com/?from=tikelakay','p-dining',tr('Restoran & Manje'),'MyPlopPlop · '+tr('Ayiti'),'','mpp-dining'),
-    card('https://myplopplop.com/?from=tikelakay','p-shopping',tr('Fè makèt'),'MyPlopPlop','','mpp-shop'));
+    card(TPB,'p-travel',tr('TouPaTou Vwayaj'),tr('Vòl, otèl ak eksperyans'),'','tp',LG.tp),
+    card('https://toupatou.global/?go=lux&from=tikelakay','p-lux',tr('TouPaTou Liks'),tr('Jèt prive, yot ak vila'),'','lux',LG.lux),
+    card('https://toupatou.global/?go=transfers&from=tikelakay'+(CITY?'&to='+encodeURIComponent(CITY):''),'p-transfers2',tr('Transfè ayewopò'),trSub,trLogos?'<span class="lgs">'+trLogos+'</span>':'','transfers',LG.tp),
+    card('https://msouwout.com/?from=tikelakay','p-rides',tr('Transpò ak livrezon'),'MsouWout · '+tr('Ayiti'),'','msouwout',LG.msw),
+    card('https://myplopplop.com/?from=tikelakay','p-dining',tr('Restoran & Manje'),'MyPlopPlop · '+tr('Ayiti'),'','mpp-dining',LG.mpp),
+    card('https://myplopplop.com/?from=tikelakay','p-shopping',tr('Fè makèt'),'MyPlopPlop','','mpp-shop',LG.mpp));
   var nEco=cards.length, TRAVEL_VIA_TP={hotels:1,travel:1,experiences:1,transfers:1};   /* 15 Dec: car rental (DiscoverCars) shown on Tikè Lakay too */
   if(window.TLPartners)(PARTNERS||[]).forEach(function(pt){
     var cs=(pt.categories||[]).filter(function(c){return SHORT[c]&&!TRAVEL_VIA_TP[c];}); if(!cs.length)return;
@@ -1075,13 +1105,37 @@ function drawTiles(){
     var img=null; cs.forEach(function(c){ if(!img&&IMG[c]&&!usedImg[IMG[c]]){img=IMG[c];} }); if(img)usedImg[img]=1;
     var g=GR[(k++)%GR.length];
     cards.push('<a class="pc" data-p="'+esc(pt.key)+'" data-cat="'+cs[0]+'" href="'+esc(TLPartners.linkFor(pt,CITY,COUNTRY==='ALL'?'':COUNTRY))+'" target="_blank" rel="sponsored noopener"><div class="ph"'+(img?'':' style="background:linear-gradient(135deg,'+g+')"')+'>'
-      +(img?'<img src="assets/home/'+img+'.webp" alt="" loading="lazy" width="640" height="400">':(pt.logo?'<span class="plogo"><img src="'+esc(pt.logo)+'" alt="'+esc(pt.name)+'" loading="lazy"></span>':(IC[PICON[cs[0]]||cs[0]]||IC.travel)))+'</div>'
+      +(img?'<img src="assets/home/'+img+'.webp" alt="" loading="lazy" width="640" height="400">'+(pt.logo?bdg(pt.logo,pt.name):''):(pt.logo?'<span class="plogo"><img src="'+esc(pt.logo)+'" alt="'+esc(pt.name)+'" loading="lazy"></span>':(IC[PICON[cs[0]]||cs[0]]||IC.travel)))+'</div>'
       +'<div class="bd"><b>'+esc(title)+'</b><small>'+esc(tr('Sou'))+' '+esc(pt.name)+' ↗</small></div></a>');
   });
   document.getElementById('pgrid').innerHTML=cards.join('');
+  drawSvc();
   document.getElementById('travel').hidden=!cards.length;
   document.getElementById('pdisc').hidden=cards.length===nEco;          /* the affiliate notice only when affiliate links show */
 }
+/* Jeffery 15 Dec: "Explore Our Services" - every service one tap away. Car rental = the partner Jennifer has ON
+   (DiscoverCars, tracked), else TouPaTou's car search. Training opens the training events below. */
+function drawSvc(){
+  var box=document.getElementById('svcGrid'); if(!box)return;
+  var car=(PARTNERS||[]).filter(function(p){return (p.categories||[]).indexOf('car_rental')>=0&&p.url;})[0];
+  var TP='https://toupatou.global/?from=tikelakay';
+  var S=[['events','Evènman','#evenman','events'],['travel','Vwayaj',TP,'travel'],['lux','Liks','https://toupatou.global/?go=lux&from=tikelakay','vip'],
+    ['car','Lwe machin',car?car.url:'https://toupatou.global/?go=cars&from=tikelakay','car_rental'],
+    ['transfers','Transfè ayewopò','https://toupatou.global/?go=transfers&from=tikelakay'+(CITY?'&to='+encodeURIComponent(CITY):''),'transfers'],
+    ['rides','Transpò & Livrezon','https://msouwout.com/?from=tikelakay','rides'],['dining','Restoran yo','https://myplopplop.com/?from=tikelakay','dining'],
+    ['shopping','Fè makèt','https://myplopplop.com/?from=tikelakay','shopping'],['training','Fòmasyon','#evenman','training']];
+  box.innerHTML=S.map(function(x){
+    var ext=/^https?:/.test(x[2])&&!(car&&x[0]==='car');
+    return '<a class="tile" data-svc="'+x[0]+'" href="'+esc(x[2])+'"'+(car&&x[0]==='car'?' target="_blank" rel="sponsored noopener" data-p="'+esc(car.key)+'"':'')+'>'+(IC[x[3]]||IC.events)+'<span>'+esc(tr(x[1]))+'</span></a>';
+  }).join('');
+}
+document.getElementById('svcGrid').addEventListener('click',function(ev){
+  var a=ev.target.closest('a[data-svc]'); if(!a)return;
+  var k=a.getAttribute('data-svc');
+  if(a.getAttribute('data-p')&&window.TLPartners)TLPartners.beacon(API,a.getAttribute('data-p'),{context:'home',category:'car_rental'});
+  if(k==='training'){ev.preventDefault();var b=document.querySelector('#tiles9 [data-tile="training"]');if(b&&!b.classList.contains('on'))b.click();else document.getElementById('evenman').scrollIntoView();}
+  else if(k==='events'){ev.preventDefault();document.getElementById('evenman').scrollIntoView();}
+});
 function loadPartners(){
   if(!window.TLPartners)return;
   TLPartners.load(API,COUNTRY==='ALL'?'':COUNTRY).then(function(l){PARTNERS=l||[];drawTiles();});
@@ -1110,7 +1164,7 @@ window.addEventListener('load',function(){
   var box=document.getElementById('slides'); if(!box)return;
   var im=box.querySelectorAll('img'); im.forEach(function(x){var d=x.getAttribute('data-src');if(d){x.src=d;x.removeAttribute('data-src');}});
   if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  var i=0; setInterval(function(){ if(document.hidden)return; im[i].classList.remove('on'); i=(i+1)%im.length; im[i].classList.add('on'); },5000);
+  var i=0; setInterval(function(){ if(document.hidden)return; im[i].classList.remove('on'); i=(i+1)%im.length; im[i].classList.add('on'); },5500);
 });
 
 /* categories */

@@ -12,3 +12,14 @@ p-shopping.webp   - Luca, https://unsplash.com/photos/a-_PeeYVfQk
 b-festival.webp   - Tanya Prodaan, https://unsplash.com/photos/KycDD2l0Uqk
 b-sports.webp     - Piero Huerto Gago, https://unsplash.com/photos/2rjjnfdlwGY
 p-lux.webp        - copy of toupatou.global/assets/lux-jets.webp (see TouPaTou assets/CREDITS.txt)
+
+Added 15 Dec 2026 (Unsplash License):
+b-haiti-bay.webp  - Claudia Altamimi (Wahoo Bay, Haiti), https://unsplash.com/photos/jqu1-SonbYI
+b-concert.webp    - ActionVance, https://unsplash.com/photos/eXVd7gDPO9A
+b-vip.webp        - Alexander Naglestad, https://unsplash.com/photos/xzKtOI1Cnxo
+b-business.webp   - Headway, https://unsplash.com/photos/F2KRf_QfCqw
+b-wedding.webp    - Daniel Hobiera, https://unsplash.com/photos/x7tmep-Yd5w
+b-travel.webp     - Meg von Haartman, https://unsplash.com/photos/h-jQ46qYUWk
+p-transfers2.webp - Zahir Namane, https://unsplash.com/photos/AfDAYZRwzb0
+p-carrental.webp  - Samuel Overla, https://unsplash.com/photos/26HuPQmnDLw
+Logos (assets/logos): TouPaTou, MsouWout, MyPlopPlop = HaitiBiznis's own; Discover Cars = official logo from discovercars.com (affiliate partner).

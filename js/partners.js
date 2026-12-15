@@ -39,7 +39,7 @@
   /* Jeffery 12 Dec: "make TouPaTou.global the official travel and luxury gateway for Tikè Lakay … instead of duplicating
      international affiliate integrations". Travel (hotels, flights, cars, experiences) now goes through TouPaTou with the
      event's city + dates; only LOCAL event services (rides, dining) stay here as partner rows. */
-  var EVENT_CATS = ['transfers', 'rides', 'dining'];   /* 13 Dec: airport transfers (Travelpayouts links made for tikelakay.com) */
+  var EVENT_CATS = ['transfers', 'car_rental', 'rides', 'dining'];   /* 15 Dec: + car rental (DiscoverCars) */   /* 13 Dec: airport transfers (Travelpayouts links made for tikelakay.com) */
   var TP = 'https://toupatou.global/';
   /* most events have no `city`, only a free-text location ("Centre…, Avenue des Dattes, Gonaïves, …"): find a known town in it */
   var TOWNS = [['port-au-prince', 'Port-au-Prince'], ['potoprens', 'Port-au-Prince'], ['petion-ville', 'Port-au-Prince'], ['petionville', 'Port-au-Prince'], ['delmas', 'Port-au-Prince'],

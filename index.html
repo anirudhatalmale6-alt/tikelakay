@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ht"><head><meta charset="UTF-8"><meta name="impact-site-verification" value="526e0fbc-dde4-4ccb-b34d-12e55bdde7d7"><meta name="impact-site-verification" value="0e5141d8-b989-4c39-b69c-07b3aae96744"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="ht"><head><meta charset="UTF-8"><meta name="impact-site-verification" value="526e0fbc-dde4-4ccb-b34d-12e55bdde7d7"><meta name="impact-site-verification" value="0e5141d8-b989-4c39-b69c-07b3aae96744"><meta name="impact-site-verification" value="50b8e05e-6fc5-4063-b17f-3224d2345603"><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tikè Lakay — Kreye Evènman. Invite Moun. Vann Tikè.</title>
 <meta name="description" content="Desine bèl envitasyon, vann tikè, ak jere envite ou nan yon sèl plas. Premye platfòm evènman Ayiti.">
 <meta name="theme-color" content="#00209F">
@@ -361,6 +361,7 @@ footer small{font-size:.75rem;color:#7F8BB0}
     <a href="tutorials/">Tutoryèl</a><a href="#" onclick="tlShareSite();return false">Pataje Tikè Lakay</a><a href="https://wa.me/50946859702">Kontakte Nou</a>
   </div>
   <small>© 2026 HaitiBiznis Technologies.</small>
+  <small class="iv" style="display:block;margin-top:6px;font-size:.6rem;opacity:.45;word-break:break-all">Impact-Site-Verification: 526e0fbc-dde4-4ccb-b34d-12e55bdde7d7 · Impact-Site-Verification: 0e5141d8-b989-4c39-b69c-07b3aae96744 · Impact-Site-Verification: 50b8e05e-6fc5-4063-b17f-3224d2345603</small>
 </div></footer>
 
 <nav class="bnav">
@@ -371,7 +372,7 @@ footer small{font-size:.75rem;color:#7F8BB0}
 </nav>
 
 <script src="event-types.js"></script>
-<script src="js/partners.js?v=7"></script>
+<script src="js/partners.js?v=8"></script>
 <script>
 /* ═══ LANGUAGES (27 Oct 2026) ═══════════════════════════════════════════════
    Kreyòl is written in the page. Each other language is looked up by the
@@ -1067,7 +1068,7 @@ function drawTiles(){
     card('https://msouwout.com/?from=tikelakay','p-rides',tr('Transpò ak livrezon'),'MsouWout · '+tr('Ayiti'),'','msouwout'),
     card('https://myplopplop.com/?from=tikelakay','p-dining',tr('Restoran & Manje'),'MyPlopPlop · '+tr('Ayiti'),'','mpp-dining'),
     card('https://myplopplop.com/?from=tikelakay','p-shopping',tr('Fè makèt'),'MyPlopPlop','','mpp-shop'));
-  var nEco=cards.length, TRAVEL_VIA_TP={hotels:1,travel:1,experiences:1,car_rental:1,transfers:1};
+  var nEco=cards.length, TRAVEL_VIA_TP={hotels:1,travel:1,experiences:1,transfers:1};   /* 15 Dec: car rental (DiscoverCars) shown on Tikè Lakay too */
   if(window.TLPartners)(PARTNERS||[]).forEach(function(pt){
     var cs=(pt.categories||[]).filter(function(c){return SHORT[c]&&!TRAVEL_VIA_TP[c];}); if(!cs.length)return;
     var title=cs.slice(0,2).map(function(c){return tr(SHORT[c]);}).join(' & ');

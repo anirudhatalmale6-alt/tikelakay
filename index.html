@@ -14,7 +14,7 @@
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/home/b-haiti-bay.webp" fetchpriority="high">
+<link rel="preload" as="image" href="assets/home/b-ile-amoureux.webp" fetchpriority="high">
 <style>
 /* ═══ Tikè Lakay - premium layout (Dec 2026). One font, navy / red / white. Light: no framework, photos in WebP. ═══ */
 :root{--navy:#0B1F5C;--blue:#00209F;--red:#D21034;--red-d:#B00D2B;--ink:#0E1630;--text:#1F2A44;--light:#5B6782;--muted:#8A94AA;--line:#E4E8F0;--bg:#F6F7FA;--card:#fff;--green:#1B8C3D;--r:16px}
@@ -249,7 +249,8 @@ footer small{font-size:.75rem;color:#7F8BB0}
     <!-- Jeffery 15 Dec: 8 slides - born in Haiti first, then carnival/culture, concerts, sports, VIP, business, weddings, travel.
          The first loads at once, the others after the page; headline + buttons below stay still. -->
     <div class="hero-img" id="slides">
-      <img class="on" src="assets/home/b-haiti-bay.webp" alt="" width="1200" height="800" fetchpriority="high">
+      <!-- 16 Dec: Jeffery's own Ile des Amoureux picture ("fine to publish"); text sits top-right, keep it in frame -->
+      <img class="on" src="assets/home/b-ile-amoureux.webp" alt="Ile des Amoureux, Haiti" width="1400" height="667" fetchpriority="high" style="object-position:70% 18%">
       <img data-src="assets/home/b-culture.webp" alt="" width="960" height="640">
       <img data-src="assets/home/b-concert.webp" alt="" width="1200" height="800">
       <img data-src="assets/home/b-sports.webp" alt="" width="1100" height="733">
@@ -1092,12 +1093,13 @@ function drawTiles(){
   var LG={tp:bdg('assets/logos/toupatou.webp','TouPaTou','dk'),lux:bdg('assets/logos/toupatou-lux.webp','TouPaTou Luxury','lx'),
     msw:bdg('assets/logos/msouwout.webp','MsouWout','sq'),mpp:bdg('assets/logos/myplopplop.webp','MyPlopPlop','sq')};
   cards.push(
-    card(TPB,'p-travel',tr('TouPaTou Vwayaj'),tr('Vòl, otèl ak eksperyans'),'','tp',LG.tp),
-    card('https://toupatou.global/?go=lux&from=tikelakay','p-lux',tr('TouPaTou Liks'),tr('Jèt prive, yot ak vila'),'','lux',LG.lux),
-    card('https://toupatou.global/?go=transfers&from=tikelakay'+(CITY?'&to='+encodeURIComponent(CITY):''),'p-transfers2',tr('Transfè ayewopò'),trSub,trLogos?'<span class="lgs">'+trLogos+'</span>':'','transfers',LG.tp),
-    card('https://msouwout.com/?from=tikelakay','p-rides',tr('Transpò ak livrezon'),'MsouWout · '+tr('Ayiti'),'','msouwout',LG.msw),
-    card('https://myplopplop.com/?from=tikelakay','p-dining',tr('Restoran & Manje'),'MyPlopPlop · '+tr('Ayiti'),'','mpp-dining',LG.mpp),
-    card('https://myplopplop.com/?from=tikelakay','p-shopping',tr('Fè makèt'),'MyPlopPlop','','mpp-shop',LG.mpp));
+    /* 16 Dec: Jeffery - no logos on the photos ("doesn't look good") */
+    card(TPB,'p-travel',tr('TouPaTou Vwayaj'),tr('Vòl, otèl ak eksperyans'),'','tp'),
+    card('https://toupatou.global/?go=lux&from=tikelakay','p-lux',tr('TouPaTou Liks'),tr('Jèt prive, yot ak vila'),'','lux'),
+    card('https://toupatou.global/?go=transfers&from=tikelakay'+(CITY?'&to='+encodeURIComponent(CITY):''),'p-transfers2',tr('Transfè ayewopò'),trSub,trLogos?'<span class="lgs">'+trLogos+'</span>':'','transfers'),
+    card('https://msouwout.com/?from=tikelakay','p-rides',tr('Transpò ak livrezon'),'MsouWout · '+tr('Ayiti'),'','msouwout'),
+    card('https://myplopplop.com/?from=tikelakay','p-dining',tr('Restoran & Manje'),'MyPlopPlop · '+tr('Ayiti'),'','mpp-dining'),
+    card('https://myplopplop.com/?from=tikelakay','p-shopping',tr('Fè makèt'),'MyPlopPlop','','mpp-shop'));
   var nEco=cards.length, TRAVEL_VIA_TP={hotels:1,travel:1,experiences:1,transfers:1};   /* 15 Dec: car rental (DiscoverCars) shown on Tikè Lakay too */
   if(window.TLPartners)(PARTNERS||[]).forEach(function(pt){
     var cs=(pt.categories||[]).filter(function(c){return SHORT[c]&&!TRAVEL_VIA_TP[c];}); if(!cs.length)return;
@@ -1105,7 +1107,7 @@ function drawTiles(){
     var img=null; cs.forEach(function(c){ if(!img&&IMG[c]&&!usedImg[IMG[c]]){img=IMG[c];} }); if(img)usedImg[img]=1;
     var g=GR[(k++)%GR.length];
     cards.push('<a class="pc" data-p="'+esc(pt.key)+'" data-cat="'+cs[0]+'" href="'+esc(TLPartners.linkFor(pt,CITY,COUNTRY==='ALL'?'':COUNTRY))+'" target="_blank" rel="sponsored noopener"><div class="ph"'+(img?'':' style="background:linear-gradient(135deg,'+g+')"')+'>'
-      +(img?'<img src="assets/home/'+img+'.webp" alt="" loading="lazy" width="640" height="400">'+(pt.logo?bdg(pt.logo,pt.name):''):(pt.logo?'<span class="plogo"><img src="'+esc(pt.logo)+'" alt="'+esc(pt.name)+'" loading="lazy"></span>':(IC[PICON[cs[0]]||cs[0]]||IC.travel)))+'</div>'
+      +(img?'<img src="assets/home/'+img+'.webp" alt="" loading="lazy" width="640" height="400">':(pt.logo?'<span class="plogo"><img src="'+esc(pt.logo)+'" alt="'+esc(pt.name)+'" loading="lazy"></span>':(IC[PICON[cs[0]]||cs[0]]||IC.travel)))+'</div>'
       +'<div class="bd"><b>'+esc(title)+'</b><small>'+esc(tr('Sou'))+' '+esc(pt.name)+' ↗</small></div></a>');
   });
   document.getElementById('pgrid').innerHTML=cards.join('');
